@@ -321,7 +321,7 @@ const Login = () => {
       className="min-vh-100 d-flex flex-column justify-content-center align-items-center py-4 px-3"
       style={{
         background: 'linear-gradient(135deg, #f0f4ff 0%, #f8fafc 45%, #eef2ff 100%)',
-        fontFamily: "'Kanit', 'Sarabun', sans-serif",
+        fontFamily: 'var(--lmss-font-sans)',
       }}
     >
       <div className="container" style={{ maxWidth: '980px' }}>
@@ -497,19 +497,9 @@ const Login = () => {
                 </div>
 
                 <div className="form-group mb-3">
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <label htmlFor="login_password" className="small font-weight-bold text-dark mb-0">
-                      รหัสผ่าน
-                    </label>
-                    <button
-                      type="button"
-                      className="btn btn-link btn-sm p-0 text-primary font-weight-bold"
-                      style={{ fontSize: '0.82rem' }}
-                      onClick={() => setShowForgotModal(true)}
-                    >
-                      <i className="fa-solid fa-key mr-1"></i>ลืมรหัสผ่าน? (รีเซ็ตเอง)
-                    </button>
-                  </div>
+                  <label htmlFor="login_password" className="small font-weight-bold text-dark mb-1">
+                    รหัสผ่าน
+                  </label>
                   <div className="input-group">
                     <div className="input-group-prepend">
                       <span className="input-group-text bg-light border-right-0">

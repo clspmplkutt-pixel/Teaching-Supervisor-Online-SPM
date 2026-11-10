@@ -33,12 +33,12 @@ const Sidebar = () => {
             </span>
             <span
               className="badge badge-primary font-weight-bold ml-1"
-              style={{ fontSize: '9px', padding: '2px 5px', borderRadius: '6px' }}
+              style={{ fontSize: '12px', padding: '1px 5px', borderRadius: '6px' }}
             >
               v3.0
             </span>
           </div>
-          <small style={{ fontSize: '0.7rem', color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <small style={{ fontSize: '0.78rem', color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             สพม.พิษณุโลก อุตรดิตถ์
           </small>
         </div>

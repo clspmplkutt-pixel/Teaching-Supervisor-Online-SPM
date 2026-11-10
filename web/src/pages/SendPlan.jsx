@@ -12,6 +12,7 @@ import StatusBadge from '../components/StatusBadge';
 import { uploadToDrive } from '../utils/driveUpload';
 import { showToast } from '../utils/toast';
 import { generateTeacherToDirectorMessage, showLineShareDialog } from '../utils/lineNotifyHelper';
+import ProfileMissing from '../components/ProfileMissing';
 import './SendPlan.css';
 
 const MAX_PDF_MB = 25;
@@ -97,7 +98,7 @@ const SendPlan = () => {
   // Support both ?planid= and ?edit= seamlessly
   const planid = query.get('planid') || query.get('edit') || '';
 
-  const { profile, loading: profileLoading } = useUserProfile();
+  const { profile, loading: profileLoading, error: profileError, reloadProfile } = useUserProfile();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadStage, setUploadStage] = useState(0); // 0: idle, 1: reading, 2: uploading PDF, 3: saving DB
@@ -998,7 +999,7 @@ const SendPlan = () => {
   }
 
   if (!profile) {
-    return <EmptyState title="ไม่พบข้อมูลผู้ใช้งาน" message="กรุณาเข้าสู่ระบบใหม่อีกครั้งเพื่อจัดส่งแผนการจัดการเรียนรู้" type="warning" />;
+    return <ProfileMissing error={profileError} onRetry={reloadProfile} purpose="จัดส่งแผนการจัดการเรียนรู้" />;
   }
 
   const isRevisionMode = Boolean(planid && (String(existingPlanStatus) === '3' || existingDsComment.trim()));

@@ -369,7 +369,7 @@ const Register = () => {
       className="min-vh-100 py-4 px-3"
       style={{
         background: 'linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eef2ff 100%)',
-        fontFamily: "'Kanit', 'Sarabun', sans-serif",
+        fontFamily: 'var(--lmss-font-sans)',
       }}
     >
       <div className="container" style={{ maxWidth: '960px' }}>
@@ -406,7 +406,7 @@ const Register = () => {
                           height: '38px',
                           flexShrink: 0,
                           backgroundColor: isDone ? '#10b981' : isActive ? '#2563eb' : '#e2e8f0',
-                          color: isDone || isActive ? '#ffffff' : '#64748b',
+                          color: isDone || isActive ? '#ffffff' : '#475569',
                           boxShadow: isActive ? '0 0 0 4px rgba(37, 99, 235, 0.16)' : 'none',
                         }}
                       >
@@ -521,8 +521,8 @@ const Register = () => {
                 </div>
               </div>
               <div className="card-footer bg-light border-top py-3 px-4 d-flex justify-content-between align-items-center">
-                <Link to="/login" className="btn btn-outline-secondary font-weight-bold">
-                  <i className="fa-solid fa-arrow-left mr-1"></i> กลับหน้าเข้าสู่ระบบ
+                <Link to="/login" className="btn btn-outline-secondary font-weight-bold text-nowrap">
+                  <i className="fa-solid fa-arrow-left mr-1"></i> กลับ
                 </Link>
                 <button
                   type="submit"

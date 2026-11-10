@@ -17,9 +17,9 @@ const EmptyState = ({
 }) => {
   const palette = {
     info: { bg: '#f8fafc', iconBg: '#eef2ff', iconColor: '#4f46e5', border: '#e2e8f0' },
-    warning: { bg: '#fffbeb', iconBg: '#fef3c7', iconColor: '#d97706', border: '#fde68a' },
-    danger: { bg: '#fef2f2', iconBg: '#fee2e2', iconColor: '#dc2626', border: '#fecaca' },
-    success: { bg: '#ecfdf5', iconBg: '#d1fae5', iconColor: '#059669', border: '#a7f3d0' },
+    warning: { bg: '#fffbeb', iconBg: '#fef3c7', iconColor: '#b45309', border: '#fde68a' },
+    danger: { bg: '#fef2f2', iconBg: '#fee2e2', iconColor: '#b91c1c', border: '#fecaca' },
+    success: { bg: '#ecfdf5', iconBg: '#d1fae5', iconColor: '#047857', border: '#a7f3d0' },
   };
   const theme = palette[type] || palette.info;
 

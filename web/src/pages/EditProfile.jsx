@@ -8,6 +8,7 @@ import { showToast } from '../utils/toast';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ThaiDatePicker from '../components/ThaiDatePicker';
 import SearchableSelect from '../components/SearchableSelect';
+import ProfileMissing from '../components/ProfileMissing';
 
 const isValidPeopleId = (value) => /^\d{13}$/.test(value || '');
 const NON_TEACHING_ROLES = ['directorschool', 'supervisor', 'districdirector'];
@@ -16,7 +17,7 @@ const DISTRICT_POSITIONS = ['10008', '10009', '10010'];
 
 const EditProfile = () => {
   const { user } = useAuth();
-  const { profile, loading: profileLoading, reloadProfile } = useUserProfile();
+  const { profile, loading: profileLoading, error: profileError, reloadProfile } = useUserProfile();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -268,12 +269,7 @@ const EditProfile = () => {
   }
 
   if (!profile) {
-    return (
-      <div className="alert alert-warning m-3">
-        <i className="fa-solid fa-triangle-exclamation mr-2"></i>
-        ไม่พบข้อมูลผู้ใช้งานในระบบ กรุณาเข้าสู่ระบบใหม่อีกครั้ง
-      </div>
-    );
+    return <ProfileMissing error={profileError} onRetry={reloadProfile} purpose="แก้ไขข้อมูลส่วนตัว" />;
   }
 
   return (

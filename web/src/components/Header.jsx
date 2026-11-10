@@ -324,7 +324,7 @@ const Header = () => {
               <span className="d-block font-weight-bold text-dark" style={{ fontSize: '12.5px' }}>
                 {displayName}
               </span>
-              <span className="d-block text-primary" style={{ fontSize: '10.5px', fontWeight: 600 }}>
+              <span className="d-block text-primary" style={{ fontSize: '12px', fontWeight: 600 }}>
                 {roleLabel}
               </span>
             </span>

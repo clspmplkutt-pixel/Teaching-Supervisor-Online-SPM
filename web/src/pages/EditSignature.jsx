@@ -4,6 +4,7 @@ import { supabase } from '../supabaseClient';
 import { uploadToDrive } from '../utils/driveUpload';
 import { useUserProfile } from '../hooks/useUserProfile';
 import LoadingSpinner from '../components/LoadingSpinner';
+import ProfileMissing from '../components/ProfileMissing';
 
 /**
  * Removes near-white paper background from a scanned/photographed signature image
@@ -62,7 +63,7 @@ const removeWhiteBackgroundFromDataUrl = (dataUrl, fileNameBase = 'signature') =
   });
 
 const EditSignature = () => {
-  const { profile, loading: profileLoading, reloadProfile } = useUserProfile();
+  const { profile, loading: profileLoading, error: profileError, reloadProfile } = useUserProfile();
   const [activeTab, setActiveTab] = useState('draw'); // 'draw' | 'upload'
   const [rawUploadFile, setRawUploadFile] = useState(null);
   const [rawUploadDataUrl, setRawUploadDataUrl] = useState('');
@@ -407,7 +408,7 @@ const EditSignature = () => {
   }
 
   if (!profile) {
-    return <div className="alert alert-warning m-4">ไม่พบข้อมูลผู้ใช้งานในระบบ</div>;
+    return <ProfileMissing error={profileError} onRetry={reloadProfile} purpose="จัดการลายเซ็นดิจิทัล" />;
   }
 
   const fullName = `${prefixLabel}${profile?.name || ''} ${profile?.lastname || ''}`.trim();

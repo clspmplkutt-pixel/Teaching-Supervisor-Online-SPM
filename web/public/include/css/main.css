@@ -21,7 +21,17 @@
   --lmss-surface: #ffffff;
   --lmss-border: #e2e8f0;
   --lmss-text: #0f172a;
+  --lmss-text-secondary: #475569;
   --lmss-text-muted: #64748b;
+  /* Text-safe variants: 4.5:1 or better on white and on the matching -soft tint */
+  --lmss-success-text: #047857;
+  --lmss-success-hover: #065f46;
+  --lmss-warning-text: #b45309;
+  --lmss-danger-text: #b91c1c;
+  --lmss-info-text: #0369a1;
+  --lmss-focus: #4f46e5;
+  --lmss-focus-on-dark: #c7d2fe;
+  color-scheme: light;
   --lmss-radius-sm: 8px;
   --lmss-radius-md: 12px;
   --lmss-radius-lg: 16px;
@@ -107,6 +117,198 @@ h1, h2, h3, h4, h5, h6, .card-title, .btn, .nav-link, .badge, th {
   padding: 0;
   width: 100%;
   cursor: default;
+}
+
+/* ==========================================================================
+   Design foundation (LMSS v3.1)
+   One colour system: Bootstrap 4 / AdminLTE colour classes resolve to the
+   --lmss-* tokens, so existing markup picks up colours that pass 4.5:1.
+   ========================================================================== */
+a {
+  color: var(--lmss-primary);
+}
+a:hover {
+  color: var(--lmss-primary-hover);
+}
+
+.text-primary {
+  color: var(--lmss-primary) !important;
+}
+a.text-primary:hover,
+a.text-primary:focus {
+  color: var(--lmss-primary-hover) !important;
+}
+.bg-primary {
+  background-color: var(--lmss-primary) !important;
+}
+.badge-primary {
+  background-color: var(--lmss-primary);
+  color: #ffffff;
+}
+.btn-link {
+  color: var(--lmss-primary);
+}
+.btn-link:hover {
+  color: var(--lmss-primary-hover);
+}
+
+.btn-primary,
+.btn-primary.disabled,
+.btn-primary:disabled {
+  background-color: var(--lmss-primary);
+  border-color: var(--lmss-primary);
+  color: #ffffff;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active,
+.show > .btn-primary.dropdown-toggle {
+  background-color: var(--lmss-primary-hover);
+  border-color: var(--lmss-primary-hover);
+  color: #ffffff;
+}
+.btn-outline-primary {
+  color: var(--lmss-primary);
+  border-color: var(--lmss-primary);
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:not(:disabled):not(.disabled):active,
+.btn-outline-primary:not(:disabled):not(.disabled).active,
+.show > .btn-outline-primary.dropdown-toggle {
+  background-color: var(--lmss-primary);
+  border-color: var(--lmss-primary);
+  color: #ffffff;
+}
+.page-link {
+  color: var(--lmss-primary);
+}
+.page-item.active .page-link {
+  background-color: var(--lmss-primary);
+  border-color: var(--lmss-primary);
+}
+.content-wrapper .nav-pills .nav-link.active,
+.content-wrapper .nav-pills .show > .nav-link {
+  background-color: var(--lmss-primary);
+}
+.custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--lmss-primary);
+  border-color: var(--lmss-primary);
+}
+
+.btn-success,
+.btn-success.disabled,
+.btn-success:disabled {
+  background-color: var(--lmss-success-text);
+  border-color: var(--lmss-success-text);
+  color: #ffffff;
+}
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:not(:disabled):not(.disabled):active,
+.btn-success:not(:disabled):not(.disabled).active {
+  background-color: var(--lmss-success-hover);
+  border-color: var(--lmss-success-hover);
+  color: #ffffff;
+}
+.btn-outline-success {
+  color: var(--lmss-success-text);
+  border-color: var(--lmss-success-text);
+}
+.btn-outline-success:hover,
+.btn-outline-success:not(:disabled):not(.disabled):active,
+.btn-outline-success:not(:disabled):not(.disabled).active {
+  background-color: var(--lmss-success-text);
+  border-color: var(--lmss-success-text);
+  color: #ffffff;
+}
+.badge-success {
+  background-color: var(--lmss-success-text);
+  color: #ffffff;
+}
+.text-success {
+  color: var(--lmss-success-text) !important;
+}
+
+/* Yellow and cyan only pass as text on dark surfaces. On light surfaces
+   (cards, tables, dialogs) use the text-safe variants. */
+.card .text-warning,
+.table .text-warning,
+.modal-content .text-warning {
+  color: var(--lmss-warning-text) !important;
+}
+.card .text-info,
+.table .text-info,
+.modal-content .text-info {
+  color: var(--lmss-info-text) !important;
+}
+
+.text-muted {
+  color: var(--lmss-text-secondary) !important;
+}
+
+/* Dark surfaces (sidebar, dark panels, white-text banners) need the light variants */
+.main-sidebar .text-muted,
+.bg-dark .text-muted,
+.text-white .text-muted {
+  color: #94a3b8 !important;
+}
+.main-sidebar .text-primary,
+.bg-dark .text-primary,
+.text-white .text-primary {
+  color: #a5b4fc !important;
+}
+.main-sidebar .text-success,
+.bg-dark .text-success,
+.text-white .text-success {
+  color: #34d399 !important;
+}
+.main-sidebar .text-purple {
+  color: #c4b5fd !important;
+}
+
+/* Keyboard focus: one visible ring everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--lmss-focus) !important;
+  outline-offset: 2px !important;
+}
+.main-sidebar a:focus-visible,
+.main-sidebar button:focus-visible,
+.main-sidebar input:focus-visible {
+  outline-color: var(--lmss-focus-on-dark) !important;
+}
+main:focus {
+  outline: none;
+}
+
+/* Skip link: first Tab stop, visible only while focused */
+.lmss-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--lmss-radius-sm);
+  background: var(--lmss-primary);
+  color: #ffffff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.lmss-skip-link:focus {
+  transform: translateY(0);
+  color: #ffffff;
+}
+
+/* Shell text never below 12 px */
+.main-footer .badge {
+  font-size: 0.78rem;
 }
 
 /* ==========================================================================
@@ -277,9 +479,9 @@ h1, h2, h3, h4, h5, h6, .card-title, .btn, .nav-link, .badge, th {
 
 /* Sidebar Section Headers */
 .sidebar-section-header {
-  font-size: 0.7rem;
-  letter-spacing: 0.7px;
-  color: #64748b;
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+  color: #94a3b8;
   font-weight: 700;
   text-transform: uppercase;
   padding: 0.85rem 0.65rem 0.3rem;

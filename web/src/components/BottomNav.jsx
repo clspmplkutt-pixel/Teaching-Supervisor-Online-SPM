@@ -258,7 +258,7 @@ const BottomNav = () => {
           height: 56px;
           color: #64748b;
           text-decoration: none !important;
-          font-size: 11px;
+          font-size: 12px;
           position: relative;
           transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }

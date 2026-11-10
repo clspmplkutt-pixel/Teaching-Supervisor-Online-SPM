@@ -156,10 +156,13 @@ const AppLayout = () => {
   }
 
   const showStandardHeader = !CUSTOM_HERO_MODULES.has(moduleName);
+  // The school dashboard (director / school admin home) renders its own visible h1
+  const pageOwnsH1 = moduleName === 'info' && (roleId === 'directorschool' || isAdminSchool);
 
   return (
     <NotificationProvider>
       <div className="wrapper">
+        <a href="#main" className="lmss-skip-link no-print">ข้ามไปยังเนื้อหา</a>
         <Header />
         <Sidebar />
         <button
@@ -170,7 +173,8 @@ const AppLayout = () => {
           onClick={() => document.body.classList.remove('sidebar-open')}
         />
 
-        <div className="content-wrapper">
+        <main id="main" className="content-wrapper" tabIndex={-1}>
+          {!showStandardHeader && !pageOwnsH1 && <h1 className="sr-only">{pageTitle}</h1>}
           {showStandardHeader && (
             <div className="content-header pb-2">
               <div className="container-fluid">
@@ -197,7 +201,7 @@ const AppLayout = () => {
               <Outlet />
             </div>
           </section>
-        </div>
+        </main>
 
         <Footer />
         <BottomNav />
