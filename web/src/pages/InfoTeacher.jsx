@@ -12,6 +12,8 @@ import {
   getYouTubeWatchUrl,
   getYouTubeEmbedUrl,
 } from '../utils/scoreCalculator';
+import LoadError from '../components/LoadError';
+import { toThaiError } from '../utils/errorMessage';
 import './TeacherDashboard.css';
 
 const CertificateModal = lazy(() => import('../components/CertificateModal'));
@@ -254,7 +256,7 @@ const InfoTeacher = () => {
       }
     } catch (err) {
       console.error('InfoTeacher load error:', err);
-      setLoadError(err.message || 'เกิดข้อผิดพลาดในการโหลดข้อมูล');
+      setLoadError(toThaiError(err, 'โหลดข้อมูลแผนการจัดการเรียนรู้ไม่สำเร็จ กรุณาลองอีกครั้ง'));
     } finally {
       setLoading(false);
     }
@@ -566,13 +568,7 @@ const InfoTeacher = () => {
 
       {/* ─── ERROR RECOVERY ─── */}
       {loadError && (
-        <div className="tw-error-banner no-print">
-          <i className="fa-solid fa-circle-exclamation"></i>
-          <span>{loadError}</span>
-          <button type="button" onClick={loadTeacherData} className="tw-btn-retry">
-            <i className="fa-solid fa-rotate-right"></i> ลองอีกครั้ง
-          </button>
-        </div>
+        <LoadError message={loadError} onRetry={loadTeacherData} />
       )}
 
       {/* ─── KPI CARDS (Show only when data exists) ─── */}

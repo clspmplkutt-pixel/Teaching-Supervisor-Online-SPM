@@ -267,42 +267,6 @@
 }
 
 /* ==========================================
-   ERROR BANNER
-   ========================================== */
-.tw-error-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: var(--tw-radius);
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  color: #dc2626;
-  font-size: 0.88rem;
-  font-weight: 500;
-}
-
-.tw-btn-retry {
-  margin-left: auto;
-  background: #dc2626;
-  color: #fff;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: var(--tw-transition);
-  font-family: var(--tw-font-sans);
-}
-
-.tw-btn-retry:hover { background: #b91c1c; }
-
-/* ==========================================
    2. KPI CARDS (Compact Grid)
    ========================================== */
 .tw-kpi-grid {

@@ -333,16 +333,17 @@ const Login = () => {
           }}
         >
           <div className="row no-gutters">
-            {/* Left Branding Panel */}
+            {/* Left Branding Panel: full panel from 992 px up, a compact header below that
+                so the sign-in form starts on the first screen of a phone */}
             <div
-              className="col-lg-5 text-white p-4 p-md-5 d-flex flex-column justify-content-between"
+              className="col-lg-5 text-white p-3 p-lg-5 d-flex flex-column justify-content-between"
               style={{
                 background: 'linear-gradient(160deg, #1e3a8a 0%, #1d4ed8 55%, #0f172a 100%)',
                 position: 'relative',
               }}
             >
               <div>
-                <div className="d-flex align-items-center mb-4">
+                <div className="d-flex align-items-center mb-0 mb-lg-4">
                   <div
                     className="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm mr-3"
                     style={{ width: '68px', height: '68px', flexShrink: 0, padding: '6px' }}
@@ -371,12 +372,12 @@ const Login = () => {
                   </div>
                 </div>
 
-                <p className="mb-3" style={{ color: '#dbeafe', fontSize: '0.93rem', lineHeight: 1.65 }}>
+                <p className="mb-3 d-none d-lg-block" style={{ color: '#dbeafe', fontSize: '0.93rem', lineHeight: 1.65 }}>
                   Learning Management &amp; Supervision System สำหรับการบริหารจัดการแผนการจัดการเรียนรู้ คลิปการสอน และการประเมินผลการนิเทศอย่างครบวงจร
                 </p>
 
                 <div
-                  className="p-3 rounded mb-4"
+                  className="p-3 rounded mb-4 d-none d-lg-block"
                   style={{
                     backgroundColor: 'rgba(255, 255, 255, 0.1)',
                     border: '1px solid rgba(255, 255, 255, 0.16)',
@@ -403,7 +404,7 @@ const Login = () => {
                 </div>
               </div>
 
-              <div className="pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.15)' }}>
+              <div className="pt-3 d-none d-lg-block" style={{ borderTop: '1px solid rgba(255,255,255,0.15)' }}>
                 <div className="font-weight-bold" style={{ fontSize: '0.88rem' }}>
                   <i className="fa-solid fa-building-columns mr-2 text-info"></i>
                   สพม.พิษณุโลก อุตรดิตถ์
@@ -605,6 +606,27 @@ const Login = () => {
                   </div>
                 </div>
               </form>
+
+              {/* Sign-in tips on small screens (the brand panel shows them from 992 px up) */}
+              <details className="d-lg-none mt-3 small text-dark">
+                <summary className="font-weight-bold text-secondary" style={{ cursor: 'pointer', padding: '10px 0' }}>
+                  <i className="fa-solid fa-circle-info mr-1 text-primary"></i> คำแนะนำการเข้าสู่ระบบ
+                </summary>
+                <ul className="list-unstyled mb-0 pt-1" style={{ lineHeight: 1.75 }}>
+                  <li>
+                    <strong>ชื่อผู้ใช้:</strong> เลขประจำตัวประชาชน 13 หลัก
+                  </li>
+                  <li>
+                    <strong>รหัสผ่านเริ่มต้น:</strong> วันเกิด ค.ศ. รูปแบบ YYYYMMDD (เช่น 19820930)
+                  </li>
+                  <li>
+                    <strong>ระดับผู้ใช้งาน:</strong> ระบบตรวจจับสิทธิ์ให้อัตโนมัติ
+                  </li>
+                </ul>
+                <div className="text-muted mt-2">
+                  สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาพิษณุโลก อุตรดิตถ์
+                </div>
+              </details>
 
               {/* User Manuals */}
               <div className="mt-4 pt-3 border-top">

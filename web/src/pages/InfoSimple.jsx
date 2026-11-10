@@ -5,6 +5,8 @@ import { useAuth } from '../contexts/AuthContext';
 import { useUserProfile } from '../hooks/useUserProfile';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import LoadError from '../components/LoadError';
+import { toThaiError, throwIfAnyError } from '../utils/errorMessage';
 import roleModules, { roleLabels } from '../config/roleModules';
 
 const getRoleTitle = (level) => {
@@ -37,6 +39,8 @@ const InfoSimple = () => {
   const { user } = useAuth();
   const { profile } = useUserProfile();
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [activeTab, setActiveTab] = useState('khet'); // 'khet', 'size', 'dmc', 'tools'
 
   const [khetStats, setKhetStats] = useState([]);
@@ -67,6 +71,7 @@ const InfoSimple = () => {
 
     const loadData = async () => {
       setLoading(true);
+      setLoadError(null);
       try {
         const [
           khetRes,
@@ -89,6 +94,9 @@ const InfoSimple = () => {
         ]);
 
         if (!mounted) return;
+
+        // A failed request must never be read as "zero schools"
+        throwIfAnyError([khetRes, provinceRes, sizeRes, schoolRes, usersCountRes, planRes, scoreRes, prefixRes]);
 
         // Lookup mappings
         const khetMap = {};
@@ -177,6 +185,7 @@ const InfoSimple = () => {
         });
       } catch (err) {
         console.error('InfoSimple load error:', err);
+        if (mounted) setLoadError(toThaiError(err, 'โหลดข้อมูลภาพรวมไม่สำเร็จ กรุณาลองอีกครั้ง'));
       } finally {
         if (mounted) setLoading(false);
       }
@@ -185,7 +194,7 @@ const InfoSimple = () => {
     loadData();
 
     return () => { mounted = false; };
-  }, [userId]);
+  }, [userId, reloadKey]);
 
   // Load DMC student summary on demand when tab changes
   useEffect(() => {
@@ -289,6 +298,14 @@ const InfoSimple = () => {
         message="กำลังโหลดข้อมูลศูนย์บัญชาการนิเทศการศึกษา..."
         fullPage={false}
       />
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="container-fluid p-0">
+        <LoadError message={loadError} onRetry={() => setReloadKey((k) => k + 1)} />
+      </div>
     );
   }
 

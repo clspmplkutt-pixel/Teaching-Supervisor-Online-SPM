@@ -162,6 +162,13 @@ const AppLayout = () => {
       <div className="wrapper">
         <Header />
         <Sidebar />
+        <button
+          type="button"
+          className="lmss-sidebar-backdrop no-print"
+          aria-label="ปิดเมนู"
+          tabIndex={-1}
+          onClick={() => document.body.classList.remove('sidebar-open')}
+        />
 
         <div className="content-wrapper">
           {showStandardHeader && (

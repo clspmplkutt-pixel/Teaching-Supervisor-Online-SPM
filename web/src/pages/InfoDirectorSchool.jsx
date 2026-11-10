@@ -4,10 +4,12 @@ import Swal from 'sweetalert2';
 import { supabase } from '../supabaseClient';
 import { useUserProfile } from '../hooks/useUserProfile';
 import useUserLookups from '../hooks/useUserLookups';
+import LoadError from '../components/LoadError';
+import { toThaiError } from '../utils/errorMessage';
 import './SchoolExecutiveDashboard.css';
 
 const InfoDirectorSchool = () => {
-  const { profile, loading: profileLoading } = useUserProfile();
+  const { profile, loading: profileLoading, error: profileError, reloadProfile } = useUserProfile();
   const { lookups, loading: lookupsLoading } = useUserLookups();
 
   const [loading, setLoading] = useState(true);
@@ -90,7 +92,7 @@ const InfoDirectorSchool = () => {
       }
     } catch (err) {
       console.error('Executive Dashboard load error:', err);
-      setFetchError(err.message || 'ไม่สามารถโหลดข้อมูลสารสนเทศสถานศึกษาได้');
+      setFetchError(toThaiError(err, 'โหลดข้อมูลสารสนเทศสถานศึกษาไม่สำเร็จ กรุณาลองอีกครั้ง'));
     } finally {
       setLoading(false);
     }
@@ -401,6 +403,23 @@ const InfoDirectorSchool = () => {
     window.print();
   };
 
+  // The profile failed to load, or the account has no school: the dashboard query
+  // never starts, so say so instead of showing a skeleton that never ends.
+  if (!profileLoading && !profile?.school) {
+    return (
+      <div className="executive-dashboard-container">
+        <LoadError
+          message={
+            profileError
+              ? toThaiError(profileError, 'โหลดข้อมูลบัญชีผู้ใช้ไม่สำเร็จ กรุณาลองอีกครั้ง')
+              : 'ไม่พบข้อมูลสถานศึกษาของบัญชีนี้ กรุณาติดต่อผู้ดูแลระบบ'
+          }
+          onRetry={reloadProfile}
+        />
+      </div>
+    );
+  }
+
   const isLoading = profileLoading || lookupsLoading || loading;
 
   if (isLoading) {
@@ -541,15 +560,7 @@ const InfoDirectorSchool = () => {
       </header>
 
       {fetchError && (
-        <div className="alert alert-danger d-flex justify-content-between align-items-center mb-4 rounded-lg shadow-sm">
-          <div>
-            <i className="fa-solid fa-triangle-exclamation mr-2"></i>
-            <strong>เกิดข้อผิดพลาด:</strong> {fetchError}
-          </div>
-          <button type="button" className="btn btn-sm btn-outline-danger font-weight-bold" onClick={loadDashboardData}>
-            <i className="fa-solid fa-arrows-rotate mr-1"></i> ลองใหม่อีกครั้ง
-          </button>
-        </div>
+        <LoadError message={fetchError} onRetry={loadDashboardData} />
       )}
 
       {/* Print-only Formal Header */}

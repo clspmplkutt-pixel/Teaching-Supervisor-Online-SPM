@@ -4,7 +4,7 @@ import SidebarRole from './SidebarRole';
 
 const Sidebar = () => {
   return (
-    <aside className="main-sidebar sidebar-dark-primary elevation-4 main-sidebar-custom no-print">
+    <aside id="lmss-main-sidebar" className="main-sidebar sidebar-dark-primary elevation-4 main-sidebar-custom no-print">
       {/* ── Brand Logo Header ── */}
       <Link to="/" className="brand-link d-flex align-items-center">
         <div

@@ -8,6 +8,8 @@ import useActiveYears from '../hooks/useActiveYears';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import { showToast } from '../utils/toast';
+import LoadError from '../components/LoadError';
+import { toThaiError } from '../utils/errorMessage';
 
 const toNum = (value) => {
   const n = Number(value);
@@ -21,6 +23,7 @@ const School = () => {
   const { educationYear, loading: yearLoading } = useActiveYears();
 
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [rows, setRows] = useState([]);
   const [search, setSearch] = useState('');
   const [provinceFilter, setProvinceFilter] = useState(searchParams.get('province_id') || '');
@@ -34,6 +37,7 @@ const School = () => {
 
   const loadData = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [schoolRes, dmcRes, userRes] = await Promise.all([
         supabase.from('tbl_school').select('*').order('school_id', { ascending: true }),
@@ -134,7 +138,7 @@ const School = () => {
       setRows(mapped);
     } catch (err) {
       console.error('School load error:', err);
-      Swal.fire('ข้อผิดพลาด', err.message || 'ไม่สามารถโหลดข้อมูลสถานศึกษาได้', 'error');
+      setLoadError(toThaiError(err, 'โหลดข้อมูลสถานศึกษาไม่สำเร็จ กรุณาลองอีกครั้ง'));
     } finally {
       setLoading(false);
     }
@@ -247,12 +251,21 @@ const School = () => {
       );
     } catch (err) {
       console.error(err);
-      Swal.fire('ข้อผิดพลาด', err.message || 'ไม่สามารถเปลี่ยนสถานะสถานศึกษาได้', 'error');
+      Swal.fire({
+        icon: 'error',
+        title: 'เปลี่ยนสถานะไม่สำเร็จ',
+        text: toThaiError(err, 'ไม่สามารถเปลี่ยนสถานะสถานศึกษาได้ กรุณาลองอีกครั้ง'),
+        confirmButtonText: 'ตกลง',
+      });
     }
   };
 
   if (loading || schoolLookupLoading || userLookupLoading || yearLoading) {
     return <LoadingSpinner message="กำลังโหลดข้อมูลสถานศึกษาและสถิตินักเรียน..." />;
+  }
+
+  if (loadError) {
+    return <LoadError message={loadError} onRetry={loadData} />;
   }
 
   return (

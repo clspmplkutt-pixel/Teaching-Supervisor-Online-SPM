@@ -64,13 +64,43 @@ const Header = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const toggleSidebar = (e) => {
-    e.preventDefault();
+  // The sidebar is driven by body classes (AdminLTE's CSS). This component is the
+  // only thing that toggles them: do not add data-widget="pushmenu" back, or
+  // AdminLTE's own handler toggles a second time and cancels the click.
+  const isSidebarShown = () => {
+    const cls = document.body.classList;
+    return window.innerWidth < 992 ? cls.contains('sidebar-open') : !cls.contains('sidebar-collapse');
+  };
+  const [sidebarShown, setSidebarShown] = useState(isSidebarShown);
+
+  useEffect(() => {
+    const sync = () => setSidebarShown(isSidebarShown());
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', sync);
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape' && window.innerWidth < 992) {
+        document.body.classList.remove('sidebar-open');
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', sync);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, []);
+
+  const toggleSidebar = () => {
+    const cls = document.body.classList;
     if (window.innerWidth < 992) {
-      document.body.classList.toggle('sidebar-open');
-      document.body.classList.remove('sidebar-collapse');
+      cls.remove('sidebar-collapse', 'sidebar-closed');
+      cls.toggle('sidebar-open');
     } else {
-      document.body.classList.toggle('sidebar-collapse');
+      cls.remove('sidebar-open', 'sidebar-closed');
+      cls.toggle('sidebar-collapse');
     }
   };
 
@@ -79,16 +109,16 @@ const Header = () => {
       {/* Left navbar links */}
       <ul className="navbar-nav align-items-center">
         <li className="nav-item">
-          <a
-            className="nav-link"
-            data-widget="pushmenu"
-            href="#toggle-menu"
+          <button
+            type="button"
+            className="nav-link btn btn-link"
             onClick={toggleSidebar}
-            role="button"
             aria-label="เปิด/ปิดเมนูด้านซ้าย"
+            aria-expanded={sidebarShown}
+            aria-controls="lmss-main-sidebar"
           >
-            <i className="fas fa-bars"></i>
-          </a>
+            <i className="fas fa-bars" aria-hidden="true"></i>
+          </button>
         </li>
         <li className="nav-item d-none d-sm-inline-block">
           <Link to="/" className="nav-link font-weight-bold text-primary">

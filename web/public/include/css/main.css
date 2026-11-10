@@ -83,6 +83,84 @@ h1, h2, h3, h4, h5, h6, .card-title, .btn, .nav-link, .badge, th {
   body.sidebar-open .main-sidebar::before {
     margin-left: 0 !important;
   }
+  /* The closed sidebar sits just off-screen; its shadow must not reach into the page */
+  body:not(.sidebar-open) .main-sidebar {
+    box-shadow: none !important;
+  }
+  body.sidebar-open .lmss-sidebar-backdrop {
+    display: block;
+  }
+  /* The bottom nav (z-index 1040) would cover the sidebar's sign-out button */
+  body.sidebar-open .mobile-bottom-nav {
+    display: none;
+  }
+}
+
+/* Tap-to-close layer behind the open mobile sidebar */
+.lmss-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1037;
+  background: rgba(15, 23, 42, 0.45);
+  border: 0;
+  padding: 0;
+  width: 100%;
+  cursor: default;
+}
+
+/* ==========================================================================
+   Load error banner (shared: data failed to load)
+   ========================================================================== */
+.lmss-load-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  background: var(--lmss-danger-soft);
+  border: 1px solid #fecaca;
+  border-radius: var(--lmss-radius-md);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  color: #b91c1c;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.lmss-load-error__icon {
+  flex-shrink: 0;
+}
+
+.lmss-load-error__text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.lmss-load-error__retry {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--lmss-radius-sm);
+  background: #b91c1c;
+  color: #ffffff;
+  font-family: var(--lmss-font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lmss-load-error__retry:hover {
+  background: #991b1b;
+}
+
+.lmss-load-error__retry:focus-visible {
+  outline: 2px solid #b91c1c;
+  outline-offset: 2px;
 }
 
 .content-wrapper {

@@ -4,6 +4,8 @@ import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import StatusBadge from '../components/StatusBadge';
+import LoadError from '../components/LoadError';
+import { toThaiError, throwIfAnyError } from '../utils/errorMessage';
 import {
     showLineShareDialog,
     generateSchoolFollowUpMessage,
@@ -28,6 +30,7 @@ const fetchAllFromTable = async (queryBuilder, step = 1000) => {
 
 const AdminMonitor = () => {
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(null);
     const [schools, setSchools] = useState([]);
     const [committeeStats, setCommitteeStats] = useState([]);
     const [lookups, setLookups] = useState({ khet: {}, prefix: {}, province: {} });
@@ -57,6 +60,7 @@ const AdminMonitor = () => {
 
     const loadData = useCallback(async () => {
         setLoading(true);
+        setLoadError(null);
         try {
             const [
                 schoolRes,
@@ -75,6 +79,9 @@ const AdminMonitor = () => {
                 fetchAllFromTable(supabase.from('tbl_sendplan').select('planid, people_id, school_code, edu_year, edu_term, subject_name, subject_name_plan, subject_content, plan_status, plan_senddate, committee1, committee2, committee3, committee4, committee5')),
                 fetchAllFromTable(supabase.from('tbl_sendplan_score').select('planid, supervision'))
             ]);
+
+            // A failed request must never be read as "zero schools"
+            throwIfAnyError([schoolRes, khetRes, provinceRes, prefixRes]);
 
             const khetMap = {};
             khetRes.data?.forEach(k => { khetMap[k.khet_code] = k.khet_name; });
@@ -226,6 +233,7 @@ const AdminMonitor = () => {
 
         } catch (err) {
             console.error("Error loading monitor data:", err);
+            setLoadError(toThaiError(err, 'โหลดข้อมูลกำกับติดตามไม่สำเร็จ กรุณาลองอีกครั้ง'));
         } finally {
             setLoading(false);
         }
@@ -474,6 +482,14 @@ const AdminMonitor = () => {
 
     if (loading) {
         return <LoadingSpinner title="กำกับติดตามการใช้งาน" message="กำลังประมวลผลข้อมูลระดับเขตพื้นที่การศึกษา กรุณารอสักครู่..." />;
+    }
+
+    if (loadError) {
+        return (
+            <div className="admin-monitor admin-monitor-container">
+                <LoadError message={loadError} onRetry={loadData} />
+            </div>
+        );
     }
 
     return (
