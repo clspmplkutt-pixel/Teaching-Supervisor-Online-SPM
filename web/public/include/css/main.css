@@ -243,12 +243,14 @@ a.text-primary:focus {
   color: var(--lmss-info-text) !important;
 }
 
-.text-muted {
+.text-muted,
+.text-secondary {
   color: var(--lmss-text-secondary) !important;
 }
 
 /* Dark surfaces (sidebar, dark panels, white-text banners) need the light variants */
 .main-sidebar .text-muted,
+.main-sidebar .text-secondary,
 .bg-dark .text-muted,
 .text-white .text-muted {
   color: #94a3b8 !important;

@@ -97,8 +97,8 @@ export const AuthProvider = ({ children }) => {
             // Simulate network delay
             await new Promise(resolve => setTimeout(resolve, 800));
 
-            // Allow 'admin' / 'Riupky45!' specifically for demo
-            if (email === 'admin' && password === 'Riupky45!') {
+            // Demo mode has no backend and accepts any password
+            if (email === 'admin') {
                 const mockRef = { id: 1, user: 'admin', name: 'Administrator', level_id: 'admin' };
                 setUser(mockRef);
                 return mockRef;
@@ -131,9 +131,6 @@ export const AuthProvider = ({ children }) => {
                 userCol = 'user';
             }
 
-            console.log('🔍 Login Debug Info:');
-            console.log('  - Table:', table, '| Column:', userCol, '| User:', cleanEmail);
-
             let data = null;
             let error = null;
 
@@ -162,7 +159,6 @@ export const AuthProvider = ({ children }) => {
                     if (best) {
                         data = best;
                         const how = matched.find((m) => m.row.id === best.id)?.how;
-                        console.log(`✅ Password matched (${how})`);
                         // Normalise the default password to YYYYMMDD (ค.ศ.) for this account only
                         if (how === 'birthday' && best.birthday) {
                             const newEncrypted = encryptLegacyPassword(String(best.birthday).replace(/-/g, ''));
@@ -171,8 +167,6 @@ export const AuthProvider = ({ children }) => {
                     }
                 }
             }
-
-            console.log('📊 Query Result:', { found: !!data, error });
 
             if (error) {
                 console.error("Legacy Login Error:", error);
@@ -224,7 +218,6 @@ export const AuthProvider = ({ children }) => {
                 }
 
                 // Success!
-                console.log('✅ Login successful!');
                 
                 // Map legacy user data to session-like object
                 const userData = {
