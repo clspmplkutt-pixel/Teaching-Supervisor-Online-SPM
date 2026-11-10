@@ -1,0 +1,1931 @@
+{
+  "v": 1,
+  "url": "http://localhost:5174/statusplan",
+  "title": "ระบบนิเทศการจัดการเรียนรู้ (LMSS) • สพม.พิษณุโลก อุตรดิตถ์",
+  "at": "2026-11-10T03:14:23.165Z",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "innerW": 390,
+    "innerH": 844,
+    "dpr": 2,
+    "docW": 390,
+    "docH": 1059,
+    "scale": 1
+  },
+  "media": {
+    "colorScheme": "dark",
+    "reducedMotion": false,
+    "forcedColors": false,
+    "pointer": "coarse",
+    "hover": false
+  },
+  "doc": {
+    "lang": "th",
+    "dir": "ltr",
+    "viewportMeta": "width=device-width, initial-scale=1.0, viewport-fit=cover",
+    "blocksZoom": false,
+    "dataTheme": null,
+    "colorScheme": "light",
+    "hOverflow": 0,
+    "rootClipsX": false,
+    "elements": 218,
+    "truncated": false
+  },
+  "type": {
+    "sizes": {
+      "12": {
+        "n": 6,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)"
+        ],
+        "chars": 44
+      },
+      "13": {
+        "n": 1,
+        "ex": [
+          "div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn > span"
+        ],
+        "chars": 10
+      },
+      "13.6": {
+        "n": 18,
+        "ex": [
+          "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text"
+        ],
+        "chars": 266
+      },
+      "12.4": {
+        "n": 7,
+        "ex": [
+          "ol.breadcrumb.m-0 > li.breadcrumb-item:nth-of-type(1) > a.text-primary"
+        ],
+        "chars": 209
+      },
+      "10.2": {
+        "n": 6,
+        "ex": [
+          "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(1) > span.badge.ml-1"
+        ],
+        "chars": 6
+      },
+      "12.1": {
+        "n": 4,
+        "ex": [
+          "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+        ],
+        "chars": 73
+      },
+      "15.5": {
+        "n": 1,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ],
+        "chars": 16
+      },
+      "16.3": {
+        "n": 1,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.font-weight-bold.text-white:nth-of-type(1)"
+        ],
+        "chars": 11
+      },
+      "14.3": {
+        "n": 1,
+        "ex": [
+          "div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1) > div.sidebar-avatar:nth-of-type(1)"
+        ],
+        "chars": 1
+      },
+      "13.3": {
+        "n": 1,
+        "ex": [
+          "div.sidebar-user-card:nth-of-type(1) > div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-name:nth-of-type(1)"
+        ],
+        "chars": 9
+      },
+      "11.2": {
+        "n": 1,
+        "ex": [
+          "div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2) > span.text-truncate:nth-of-type(2)"
+        ],
+        "chars": 9
+      },
+      "20.9": {
+        "n": 1,
+        "ex": [
+          "div.container-fluid > div.d-flex.justify-content-between > h1.m-0"
+        ],
+        "chars": 24
+      },
+      "18.6": {
+        "n": 1,
+        "ex": [
+          "div.d-flex.justify-content-between > div:nth-of-type(1) > h4.font-weight-bold.m-0"
+        ],
+        "chars": 38
+      },
+      "19.4": {
+        "n": 1,
+        "ex": [
+          "div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2) > h5.font-weight-bold.text-dark"
+        ],
+        "chars": 31
+      },
+      "15.2": {
+        "n": 1,
+        "ex": [
+          "div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2) > p.font-weight-semibold.text-dark"
+        ],
+        "chars": 36
+      }
+    },
+    "lineHeights": {
+      "12": {
+        "n": 1,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)"
+        ],
+        "chars": 4
+      },
+      "18": {
+        "n": 5,
+        "ex": [
+          "nav.mobile-bottom-nav.no-print:nth-of-type(2) > a.bottom-nav-item:nth-of-type(1) > span"
+        ],
+        "chars": 40
+      },
+      "20.3": {
+        "n": 11,
+        "ex": [
+          "div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type(2) > a.btn.btn-primary"
+        ],
+        "chars": 120
+      },
+      "18.4": {
+        "n": 7,
+        "ex": [
+          "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text"
+        ],
+        "chars": 146
+      },
+      "10.2": {
+        "n": 6,
+        "ex": [
+          "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(1) > span.badge.ml-1"
+        ],
+        "chars": 6
+      },
+      "18.6": {
+        "n": 4,
+        "ex": [
+          "div.d-flex.justify-content-between > div:nth-of-type(1) > p.text-muted.small"
+        ],
+        "chars": 169
+      },
+      "18.1": {
+        "n": 3,
+        "ex": [
+          "nav.mt-1.pb-3 > ul.nav.nav-pills > li.sidebar-section-header:nth-of-type(1)"
+        ],
+        "chars": 51
+      },
+      "23.3": {
+        "n": 2,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ],
+        "chars": 47
+      },
+      "19.5": {
+        "n": 2,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.font-weight-bold.text-white:nth-of-type(1)"
+        ],
+        "chars": 21
+      },
+      "16.7": {
+        "n": 2,
+        "ex": [
+          "div.sidebar-user-card:nth-of-type(1) > div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-name:nth-of-type(1)"
+        ],
+        "chars": 18
+      },
+      "27.9": {
+        "n": 2,
+        "ex": [
+          "ol.breadcrumb.m-0 > li.breadcrumb-item:nth-of-type(1) > a.text-primary"
+        ],
+        "chars": 32
+      },
+      "14.5": {
+        "n": 1,
+        "ex": [
+          "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+        ],
+        "chars": 22
+      },
+      "21.4": {
+        "n": 1,
+        "ex": [
+          "div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1) > div.sidebar-avatar:nth-of-type(1)"
+        ],
+        "chars": 1
+      },
+      "25.1": {
+        "n": 1,
+        "ex": [
+          "div.container-fluid > div.d-flex.justify-content-between > h1.m-0"
+        ],
+        "chars": 24
+      },
+      "22.3": {
+        "n": 1,
+        "ex": [
+          "div.d-flex.justify-content-between > div:nth-of-type(1) > h4.font-weight-bold.m-0"
+        ],
+        "chars": 38
+      },
+      "12.4": {
+        "n": 1,
+        "ex": [
+          "div:nth-of-type(1) > h4.font-weight-bold.m-0 > span.badge.badge-primary"
+        ],
+        "chars": 8
+      },
+      "22.8": {
+        "n": 1,
+        "ex": [
+          "div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2) > p.font-weight-semibold.text-dark"
+        ],
+        "chars": 36
+      }
+    },
+    "weights": {
+      "400": {
+        "n": 17,
+        "ex": [
+          "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+        ],
+        "chars": 374
+      },
+      "500": {
+        "n": 8,
+        "ex": [
+          "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-dark:nth-of-type(1)"
+        ],
+        "chars": 74
+      },
+      "600": {
+        "n": 4,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ],
+        "chars": 59
+      },
+      "700": {
+        "n": 22,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.font-weight-bold.text-white:nth-of-type(1)"
+        ],
+        "chars": 276
+      }
+    },
+    "families": {
+      "Prompt": {
+        "n": 51,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ],
+        "chars": 783
+      }
+    },
+    "letterSpacing": {
+      "0.4": {
+        "n": 3,
+        "ex": [
+          "nav.mt-1.pb-3 > ul.nav.nav-pills > li.sidebar-section-header:nth-of-type(1)"
+        ]
+      },
+      "0.3": {
+        "n": 1,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.font-weight-bold.text-white:nth-of-type(1)"
+        ]
+      }
+    },
+    "tracking": {
+      "13.6|0|0": {
+        "n": 18,
+        "ex": [
+          "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text"
+        ],
+        "chars": 266
+      },
+      "12|0|0": {
+        "n": 6,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)"
+        ],
+        "chars": 44
+      },
+      "12.4|0|0": {
+        "n": 6,
+        "ex": [
+          "ol.breadcrumb.m-0 > li.breadcrumb-item:nth-of-type(1) > a.text-primary"
+        ],
+        "chars": 169
+      },
+      "10.2|0|0": {
+        "n": 6,
+        "ex": [
+          "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(1) > span.badge.ml-1"
+        ],
+        "chars": 6
+      },
+      "12.1|0.033|1": {
+        "n": 3,
+        "ex": [
+          "nav.mt-1.pb-3 > ul.nav.nav-pills > li.sidebar-section-header:nth-of-type(1)"
+        ],
+        "chars": 51
+      },
+      "15.5|0|0": {
+        "n": 1,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ],
+        "chars": 16
+      },
+      "16.3|0.018|0": {
+        "n": 1,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.font-weight-bold.text-white:nth-of-type(1)"
+        ],
+        "chars": 11
+      },
+      "12.1|0|0": {
+        "n": 1,
+        "ex": [
+          "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+        ],
+        "chars": 22
+      },
+      "14.3|0|0": {
+        "n": 1,
+        "ex": [
+          "div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1) > div.sidebar-avatar:nth-of-type(1)"
+        ],
+        "chars": 1
+      },
+      "13.3|0|0": {
+        "n": 1,
+        "ex": [
+          "div.sidebar-user-card:nth-of-type(1) > div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-name:nth-of-type(1)"
+        ],
+        "chars": 9
+      },
+      "11.2|0|0": {
+        "n": 1,
+        "ex": [
+          "div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2) > span.text-truncate:nth-of-type(2)"
+        ],
+        "chars": 9
+      },
+      "13|0|0": {
+        "n": 1,
+        "ex": [
+          "div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn > span"
+        ],
+        "chars": 10
+      },
+      "20.9|0|0": {
+        "n": 1,
+        "ex": [
+          "div.container-fluid > div.d-flex.justify-content-between > h1.m-0"
+        ],
+        "chars": 24
+      },
+      "18.6|0|0": {
+        "n": 1,
+        "ex": [
+          "div.d-flex.justify-content-between > div:nth-of-type(1) > h4.font-weight-bold.m-0"
+        ],
+        "chars": 38
+      },
+      "19.4|0|0": {
+        "n": 1,
+        "ex": [
+          "div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2) > h5.font-weight-bold.text-dark"
+        ],
+        "chars": 31
+      },
+      "15.2|0|0": {
+        "n": 1,
+        "ex": [
+          "div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2) > p.font-weight-semibold.text-dark"
+        ],
+        "chars": 36
+      },
+      "12.4|0|1": {
+        "n": 1,
+        "ex": [
+          "footer.main-footer.small > strong > a.text-primary"
+        ],
+        "chars": 40
+      }
+    },
+    "capsTight": [],
+    "headings": {
+      "checked": 1,
+      "long": []
+    },
+    "smallest": {
+      "px": 10.2,
+      "sel": "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(1) > span.badge.ml-1",
+      "text": "0"
+    },
+    "lineHeightTight": [],
+    "longLines": [],
+    "textElements": 51
+  },
+  "layout": {
+    "groups": 1,
+    "mixed": [],
+    "offCentre": []
+  },
+  "space": {
+    "values": {
+      "1": {
+        "n": 2,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)"
+        ]
+      },
+      "2": {
+        "n": 6,
+        "ex": [
+          "div.sidebar-user-card:nth-of-type(1) > div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2)"
+        ]
+      },
+      "3": {
+        "n": 7,
+        "ex": [
+          "ul.nav.nav-pills > li.nav-item:nth-of-type(2) > a.nav-link"
+        ]
+      },
+      "4": {
+        "n": 4,
+        "ex": [
+          "div#root > div.wrapper > nav.mobile-bottom-nav.no-print:nth-of-type(2)"
+        ]
+      },
+      "5": {
+        "n": 14,
+        "ex": [
+          "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)"
+        ]
+      },
+      "6": {
+        "n": 2,
+        "ex": [
+          "div.card-body.p-4:nth-of-type(2) > div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type("
+        ]
+      },
+      "8": {
+        "n": 2,
+        "ex": [
+          "div.card-header.bg-white:nth-of-type(1) > div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type"
+        ]
+      },
+      "10": {
+        "n": 2,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ]
+      },
+      "12": {
+        "n": 4,
+        "ex": [
+          "div.card.border-0 > div.card-header.bg-white:nth-of-type(1) > div.d-flex.justify-content-between"
+        ]
+      },
+      "14": {
+        "n": 12,
+        "ex": [
+          "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type("
+        ]
+      },
+      "15": {
+        "n": 1,
+        "ex": [
+          "main#main > div.content-header.pb-2"
+        ]
+      },
+      "16": {
+        "n": 2,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ]
+      },
+      "68": {
+        "n": 1,
+        "ex": [
+          "div#root > div.wrapper > footer.main-footer.small"
+        ]
+      },
+      "84": {
+        "n": 1,
+        "ex": [
+          "main#main"
+        ]
+      },
+      "3.88": {
+        "n": 50,
+        "ex": [
+          "nav.main-header.navbar:nth-of-type(1) > ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3)"
+        ]
+      },
+      "7.75": {
+        "n": 48,
+        "ex": [
+          "div#root > div.wrapper > nav.main-header.navbar:nth-of-type(1)"
+        ]
+      },
+      "11.63": {
+        "n": 23,
+        "ex": [
+          "aside#lmss-main-sidebar > a.brand-link.d-flex"
+        ]
+      },
+      "15.5": {
+        "n": 21,
+        "ex": [
+          "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > button.nav-link.btn"
+        ]
+      },
+      "10.07": {
+        "n": 15,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar.pt-2:nth-of-type(1)"
+        ]
+      },
+      "8.99": {
+        "n": 14,
+        "ex": [
+          "ul.nav.nav-pills > li.nav-item:nth-of-type(2) > a.nav-link"
+        ]
+      },
+      "2.54": {
+        "n": 12,
+        "ex": [
+          "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(1) > span.badge.ml-1"
+        ]
+      },
+      "4.07": {
+        "n": 12,
+        "ex": [
+          "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(1) > span.badge.ml-1"
+        ]
+      },
+      "6.2": {
+        "n": 8,
+        "ex": [
+          "nav.mt-1.pb-3 > ul.nav.nav-pills > li.sidebar-section-header:nth-of-type(1)"
+        ]
+      },
+      "23.25": {
+        "n": 8,
+        "ex": [
+          "div.container-fluid.py-2 > div.card.border-0 > div.card-header.bg-white:nth-of-type(1)"
+        ]
+      },
+      "13.18": {
+        "n": 7,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1)"
+        ]
+      },
+      "0.78": {
+        "n": 7,
+        "ex": [
+          "li.nav-item:nth-of-type(2) > a.nav-link > i.nav-icon.fa-solid"
+        ]
+      },
+      "7.5": {
+        "n": 6,
+        "ex": [
+          "main#main > div.content-header.pb-2 > div.container-fluid"
+        ]
+      },
+      "4.65": {
+        "n": 3,
+        "ex": [
+          "nav.mt-1.pb-3 > ul.nav.nav-pills > li.sidebar-section-header:nth-of-type(1)"
+        ]
+      },
+      "14.73": {
+        "n": 2,
+        "ex": [
+          "aside#lmss-main-sidebar > a.brand-link.d-flex"
+        ]
+      },
+      "2.33": {
+        "n": 2,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1)"
+        ]
+      },
+      "10.85": {
+        "n": 2,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1)"
+        ]
+      },
+      "5.43": {
+        "n": 2,
+        "ex": [
+          "div.sidebar-user-card:nth-of-type(1) > div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2)"
+        ]
+      },
+      "3.1": {
+        "n": 2,
+        "ex": [
+          "div:nth-of-type(1) > h4.font-weight-bold.m-0 > span.badge.badge-primary"
+        ]
+      },
+      "4.96": {
+        "n": 2,
+        "ex": [
+          "div:nth-of-type(1) > h4.font-weight-bold.m-0 > span.badge.badge-primary"
+        ]
+      },
+      "248.19": {
+        "n": 1,
+        "ex": [
+          "div.wrapper > nav.main-header.navbar:nth-of-type(1) > ul.navbar-nav.ml-auto:nth-of-type(2)"
+        ]
+      },
+      "19.38": {
+        "n": 1,
+        "ex": [
+          "div.container-fluid > div.container-fluid.py-2 > div.card.border-0"
+        ]
+      }
+    },
+    "negativeMargins": [
+      {
+        "sel": "aside#lmss-main-sidebar",
+        "prop": "marginLeft",
+        "v": -275
+      },
+      {
+        "sel": "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > div.input-group-append",
+        "prop": "marginLeft",
+        "v": -1
+      },
+      {
+        "sel": "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type",
+        "prop": "marginLeft",
+        "v": -1
+      },
+      {
+        "sel": "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type",
+        "prop": "marginLeft",
+        "v": -1
+      },
+      {
+        "sel": "div.d-flex.justify-content-between:nth-of-type(1) > div.input-group.input-group-sm:nth-of-type(2) > div.input-group-prep",
+        "prop": "marginRight",
+        "v": -1
+      }
+    ]
+  },
+  "radius": {
+    "6": {
+      "n": 1,
+      "ex": [
+        "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)"
+      ]
+    },
+    "8": {
+      "n": 7,
+      "ex": [
+        "div#root > div.wrapper > a.lmss-skip-link.no-print"
+      ]
+    },
+    "10": {
+      "n": 9,
+      "ex": [
+        "aside#lmss-main-sidebar > a.brand-link.d-flex > div:nth-of-type(1)"
+      ]
+    },
+    "12": {
+      "n": 2,
+      "ex": [
+        "aside#lmss-main-sidebar > div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1)"
+      ]
+    },
+    "14": {
+      "n": 5,
+      "ex": [
+        "nav.mobile-bottom-nav.no-print:nth-of-type(2) > a.bottom-nav-item:nth-of-type(1) > div.bottom-nav-icon-wrap"
+      ]
+    },
+    "16": {
+      "n": 1,
+      "ex": [
+        "div.container-fluid > div.container-fluid.py-2 > div.card.border-0"
+      ]
+    },
+    "20": {
+      "n": 1,
+      "ex": [
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light"
+      ]
+    },
+    "999": {
+      "n": 12,
+      "ex": [
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type("
+      ]
+    },
+    "50%": {
+      "n": 3,
+      "ex": [
+        "li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light > span.rounded-circle.d-inline-flex:nth-of-type(1)"
+      ]
+    },
+    "3.88": {
+      "n": 3,
+      "ex": [
+        "div.container-fluid > div.d-flex.justify-content-between > ol.breadcrumb.m-0"
+      ]
+    },
+    "3.1": {
+      "n": 2,
+      "ex": [
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-dark:nth-of-type(1)"
+      ]
+    }
+  },
+  "shadows": {
+    "rgba(0, 0, 0, 0.075) 0px 1.9375px 3.875px 0px": {
+      "n": 3,
+      "ex": [
+        "div.container-fluid > div.container-fluid.py-2 > div.card.border-0"
+      ]
+    },
+    "rgba(0, 0, 0, 0) 0px 0px 0px 0px inset": {
+      "n": 2,
+      "ex": [
+        "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar"
+      ]
+    },
+    "rgba(15, 23, 42, 0.03) 0px 1px 4px 0px": {
+      "n": 1,
+      "ex": [
+        "div#root > div.wrapper > nav.main-header.navbar:nth-of-type(1)"
+      ]
+    },
+    "rgba(0, 0, 0, 0.2) 0px 2px 8px 0px": {
+      "n": 1,
+      "ex": [
+        "aside#lmss-main-sidebar > a.brand-link.d-flex > div:nth-of-type(1)"
+      ]
+    },
+    "rgba(37, 99, 235, 0.35) 0px 2px 8px 0px": {
+      "n": 1,
+      "ex": [
+        "div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1) > div.sidebar-avatar:nth-of-type(1)"
+      ]
+    },
+    "rgb(16, 185, 129) 0px 0px 6px 0px": {
+      "n": 1,
+      "ex": [
+        "div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2) > span.sidebar-online-dot:nth-of-type(1)"
+      ]
+    },
+    "rgba(37, 99, 235, 0.4) 0px 4px 14px 0px": {
+      "n": 1,
+      "ex": [
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(5) > a.nav-link.active"
+      ]
+    },
+    "rgba(15, 23, 42, 0.06) 0px -4px 20px 0px": {
+      "n": 1,
+      "ex": [
+        "div#root > div.wrapper > nav.mobile-bottom-nav.no-print:nth-of-type(2)"
+      ]
+    }
+  },
+  "colors": {
+    "text": {
+      "#ffffff": {
+        "n": 16,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ]
+      },
+      "#6c757d": {
+        "n": 7,
+        "ex": [
+          "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type"
+        ]
+      },
+      "#cbd5e1": {
+        "n": 6,
+        "ex": [
+          "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text"
+        ]
+      },
+      "#94a3b8": {
+        "n": 5,
+        "ex": [
+          "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+        ]
+      },
+      "#475569": {
+        "n": 4,
+        "ex": [
+          "div.d-flex.justify-content-between > ol.breadcrumb.m-0 > li.breadcrumb-item.active:nth-of-type(2)"
+        ]
+      },
+      "#343a40": {
+        "n": 4,
+        "ex": [
+          "div.d-flex.justify-content-between > div:nth-of-type(1) > h4.font-weight-bold.m-0"
+        ]
+      },
+      "#64748b": {
+        "n": 4,
+        "ex": [
+          "nav.mobile-bottom-nav.no-print:nth-of-type(2) > a.bottom-nav-item:nth-of-type(1) > span"
+        ]
+      },
+      "#4f46e5": {
+        "n": 3,
+        "ex": [
+          "ol.breadcrumb.m-0 > li.breadcrumb-item:nth-of-type(1) > a.text-primary"
+        ]
+      },
+      "#f87171": {
+        "n": 1,
+        "ex": [
+          "div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn > span"
+        ]
+      },
+      "#0f172a": {
+        "n": 1,
+        "ex": [
+          "div.container-fluid > div.d-flex.justify-content-between > h1.m-0"
+        ]
+      }
+    },
+    "bg": {
+      "#ffffff": {
+        "n": 7,
+        "ex": [
+          "div#root > div.wrapper > nav.main-header.navbar:nth-of-type(1)"
+        ]
+      },
+      "#f8f9fa": {
+        "n": 6,
+        "ex": [
+          "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(1) > span.badge.ml-1"
+        ]
+      },
+      "#4f46e5": {
+        "n": 5,
+        "ex": [
+          "div#root > div.wrapper > a.lmss-skip-link.no-print"
+        ]
+      },
+      "#6c757d": {
+        "n": 5,
+        "ex": [
+          "div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(2) > span.badge.ml-1"
+        ]
+      },
+      "#f8fafc": {
+        "n": 3,
+        "ex": [
+          "body"
+        ]
+      },
+      "#0f172ad9": {
+        "n": 2,
+        "ex": [
+          "aside#lmss-main-sidebar > a.brand-link.d-flex"
+        ]
+      },
+      "#ffffff0d": {
+        "n": 2,
+        "ex": [
+          "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar"
+        ]
+      },
+      "#343a40": {
+        "n": 2,
+        "ex": [
+          "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-dark:nth-of-type(1)"
+        ]
+      },
+      "#eef2ff": {
+        "n": 2,
+        "ex": [
+          "div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2) > div.rounded-circle.d-inline-flex:nth-of-type(1)"
+        ]
+      },
+      "#f1f5f9": {
+        "n": 1,
+        "ex": [
+          "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light"
+        ]
+      },
+      "#ffffff09": {
+        "n": 1,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1)"
+        ]
+      },
+      "#10b981": {
+        "n": 1,
+        "ex": [
+          "div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2) > span.sidebar-online-dot:nth-of-type(1)"
+        ]
+      },
+      "#ef444414": {
+        "n": 1,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn"
+        ]
+      },
+      "#fffffff2": {
+        "n": 1,
+        "ex": [
+          "div#root > div.wrapper > nav.mobile-bottom-nav.no-print:nth-of-type(2)"
+        ]
+      }
+    },
+    "border": {
+      "#dee2e6": {
+        "n": 5,
+        "ex": [
+          "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type("
+        ]
+      },
+      "#e2e8f0": {
+        "n": 3,
+        "ex": [
+          "div.card.border-0 > div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2)"
+        ]
+      },
+      "#ffffff1a": {
+        "n": 2,
+        "ex": [
+          "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar"
+        ]
+      },
+      "#4f46e5": {
+        "n": 2,
+        "ex": [
+          "div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type(2) > a.btn.btn-primary"
+        ]
+      },
+      "#343a40": {
+        "n": 2,
+        "ex": [
+          "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-dark:nth-of-type(1)"
+        ]
+      },
+      "#6c757d": {
+        "n": 2,
+        "ex": [
+          "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type"
+        ]
+      },
+      "#ffffff12": {
+        "n": 1,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1)"
+        ]
+      },
+      "#ffffff14": {
+        "n": 1,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar-footer:nth-of-type(2)"
+        ]
+      },
+      "#ef44442e": {
+        "n": 1,
+        "ex": [
+          "aside#lmss-main-sidebar > div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn"
+        ]
+      },
+      "#ced4da": {
+        "n": 1,
+        "ex": [
+          "div.input-group.input-group-sm:nth-of-type(2) > div.input-group-prepend > span.input-group-text.bg-white"
+        ]
+      },
+      "#cbd5e1": {
+        "n": 1,
+        "ex": [
+          "div.d-flex.justify-content-between:nth-of-type(1) > div.input-group.input-group-sm:nth-of-type(2) > input.form-control"
+        ]
+      }
+    }
+  },
+  "contrast": {
+    "checked": 21,
+    "failing": [
+      {
+        "sel": "div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1) > div.sidebar-avatar:nth-of-type(1)",
+        "ratio": 1,
+        "fg": "#ffffff",
+        "bg": "#ffffff",
+        "fs": 14.3,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 3
+      },
+      {
+        "sel": "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text",
+        "ratio": 1.48,
+        "fg": "#cbd5e1",
+        "bg": "#ffffff",
+        "fs": 13.6,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 6
+      },
+      {
+        "sel": "div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2) > span.text-truncate:nth-of-type(2)",
+        "ratio": 2.56,
+        "fg": "#94a3b8",
+        "bg": "#ffffff",
+        "fs": 11.2,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 4
+      },
+      {
+        "sel": "div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn > span",
+        "ratio": 3.9,
+        "fg": "#f87171",
+        "bg": "#423b49",
+        "fs": 13,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 1
+      },
+      {
+        "sel": "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small",
+        "ratio": 4.45,
+        "fg": "#94a3b8",
+        "bg": "#333a4a",
+        "fs": 12.1,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 1
+      },
+      {
+        "sel": "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "ratio": 4.45,
+        "fg": "#6c757d",
+        "bg": "#f8f9fa",
+        "fs": 13.6,
+        "large": false,
+        "symbol": false,
+        "backdrop": "solid",
+        "n": 5
+      }
+    ],
+    "lowest": [
+      {
+        "sel": "div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1) > div.sidebar-avatar:nth-of-type(1)",
+        "ratio": 1,
+        "fg": "#ffffff",
+        "bg": "#ffffff",
+        "fs": 14.3,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 3
+      },
+      {
+        "sel": "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text",
+        "ratio": 1.48,
+        "fg": "#cbd5e1",
+        "bg": "#ffffff",
+        "fs": 13.6,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 6
+      },
+      {
+        "sel": "div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2) > span.text-truncate:nth-of-type(2)",
+        "ratio": 2.56,
+        "fg": "#94a3b8",
+        "bg": "#ffffff",
+        "fs": 11.2,
+        "large": false,
+        "symbol": false,
+        "backdrop": "gradient",
+        "n": 4
+      }
+    ]
+  },
+  "overflow": {
+    "list": [],
+    "clipped": [],
+    "scrollers": []
+  },
+  "content": {
+    "placeholders": []
+  },
+  "labels": {
+    "checked": 16,
+    "broken": []
+  },
+  "buttons": {
+    "checked": 31,
+    "filled": [
+      {
+        "sel": "div#root > div.wrapper > a.lmss-skip-link.no-print",
+        "text": "ข้ามไปยังเนื้อหา",
+        "fill": "#4f46e5",
+        "fg": "#ffffff",
+        "behind": "#f8fafc",
+        "ratio": 6.01,
+        "gradient": false,
+        "x": 8,
+        "y": -78.5,
+        "w": 133.69,
+        "h": 43.25,
+        "first": true,
+        "group": "div#root > div.wrapper",
+        "fs": 15.5,
+        "upper": false,
+        "word": true
+      },
+      {
+        "sel": "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light",
+        "text": "Demo Userครูผู้สอน",
+        "fill": "#f1f5f9",
+        "fg": "#1f2d3d",
+        "behind": "#ffffff",
+        "ratio": 1.1,
+        "gradient": false,
+        "x": 338.75,
+        "y": 9.25,
+        "w": 43.5,
+        "h": 35.75,
+        "first": true,
+        "group": "nav.main-header.navbar:nth-of-type(1) > ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3)",
+        "fs": 15.5,
+        "upper": false,
+        "word": true
+      },
+      {
+        "sel": "aside#lmss-main-sidebar > a.brand-link.d-flex",
+        "text": "LMSS Onlinev3.0สพม.พิษณุโลก อุตรดิตถ์",
+        "fill": "#333a4a",
+        "fg": "#d6d8db",
+        "behind": "#ffffff",
+        "ratio": 11.41,
+        "gradient": false,
+        "x": -275,
+        "y": 0,
+        "w": 250,
+        "h": 66.44,
+        "first": true,
+        "group": "aside#lmss-main-sidebar",
+        "fs": 19.4,
+        "upper": false,
+        "word": true
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(5) > a.nav-link.active",
+        "text": "สถานะแผน & ส่งคลิปการสอน",
+        "fill": "#2563eb",
+        "fg": "#ffffff",
+        "behind": "#ffffff",
+        "ratio": 5.17,
+        "gradient": true,
+        "x": -264.93,
+        "y": 345.34,
+        "w": 234.5,
+        "h": 36.38,
+        "first": true,
+        "group": "nav.mt-1.pb-3 > ul.nav.nav-pills > li.nav-item:nth-of-type(5)",
+        "fs": 13.6,
+        "upper": false,
+        "word": true
+      },
+      {
+        "sel": "div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type(2) > a.btn.btn-primary",
+        "text": "ส่งแผนการสอนใหม่",
+        "fill": "#4f46e5",
+        "fg": "#ffffff",
+        "behind": "#ffffff",
+        "ratio": 6.29,
+        "gradient": false,
+        "x": 46,
+        "y": 259.88,
+        "w": 165.92,
+        "h": 30.09,
+        "first": true,
+        "group": "div.card-header.bg-white:nth-of-type(1) > div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type",
+        "fs": 13.6,
+        "upper": false,
+        "word": true
+      },
+      {
+        "sel": "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-dark:nth-of-type(1)",
+        "text": "อัตโนมัติ",
+        "fill": "#343a40",
+        "fg": "#ffffff",
+        "behind": "#ffffff",
+        "ratio": 11.51,
+        "gradient": false,
+        "x": 46,
+        "y": 297.97,
+        "w": 66.32,
+        "h": 30.09,
+        "first": true,
+        "group": "div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm",
+        "fs": 13.6,
+        "upper": false,
+        "word": true
+      },
+      {
+        "sel": "div.text-center.py-4:nth-of-type(2) > div.mt-2:nth-of-type(2) > a.btn.btn-primary",
+        "text": "เริ่มส่งแผนการสอนแผนแรก",
+        "fill": "#4f46e5",
+        "fg": "#ffffff",
+        "behind": "#f8fafc",
+        "ratio": 6.01,
+        "gradient": false,
+        "x": 87.71,
+        "y": 725.59,
+        "w": 214.57,
+        "h": 30.09,
+        "first": true,
+        "group": "div.card-body.p-4:nth-of-type(2) > div.text-center.py-4:nth-of-type(2) > div.mt-2:nth-of-type(2)",
+        "fs": 13.6,
+        "upper": false,
+        "word": true
+      }
+    ],
+    "styles": [
+      {
+        "sel": "div#root > div.wrapper > a.lmss-skip-link.no-print",
+        "text": "ข้ามไปยังเนื้อหา",
+        "kind": "filled",
+        "h": 43.25,
+        "radius": 8,
+        "fs": 15.5,
+        "weight": "600",
+        "upper": false
+      },
+      {
+        "sel": "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light",
+        "text": "Demo Userครูผู้สอน",
+        "kind": "filled",
+        "h": 35.75,
+        "radius": "pill",
+        "fs": 15.5,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "aside#lmss-main-sidebar > a.brand-link.d-flex",
+        "text": "LMSS Onlinev3.0สพม.พิษณุโลก อุตรดิตถ์",
+        "kind": "filled",
+        "h": 66.44,
+        "radius": 0,
+        "fs": 19.4,
+        "weight": "400",
+        "upper": false
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(5) > a.nav-link.active",
+        "text": "สถานะแผน & ส่งคลิปการสอน",
+        "kind": "filled",
+        "h": 36.38,
+        "radius": 10,
+        "fs": 13.6,
+        "weight": "600",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type(2) > a.btn.btn-primary",
+        "text": "ส่งแผนการสอนใหม่",
+        "kind": "filled",
+        "h": 30.09,
+        "radius": 8,
+        "fs": 13.6,
+        "weight": "700",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-dark:nth-of-type(1)",
+        "text": "อัตโนมัติ",
+        "kind": "filled",
+        "h": 30.09,
+        "radius": 3.1,
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type",
+        "text": "การ์ด",
+        "kind": "outline",
+        "h": 30.09,
+        "radius": 0,
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type",
+        "text": "ตาราง",
+        "kind": "outline",
+        "h": 30.09,
+        "radius": 0,
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "text": "รอ ผอ.ตรวจ0",
+        "kind": "outline",
+        "h": 32.34,
+        "radius": "pill",
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "text": "รอส่งคลิป0",
+        "kind": "outline",
+        "h": 32.34,
+        "radius": "pill",
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "text": "ส่งกลับแก้ไข0",
+        "kind": "outline",
+        "h": 32.34,
+        "radius": "pill",
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "text": "กำลังประเมิน0",
+        "kind": "outline",
+        "h": 32.34,
+        "radius": "pill",
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "text": "เสร็จสมบูรณ์0",
+        "kind": "outline",
+        "h": 32.34,
+        "radius": "pill",
+        "fs": 13.6,
+        "weight": "500",
+        "upper": false
+      },
+      {
+        "sel": "div.text-center.py-4:nth-of-type(2) > div.mt-2:nth-of-type(2) > a.btn.btn-primary",
+        "text": "เริ่มส่งแผนการสอนแผนแรก",
+        "kind": "filled",
+        "h": 30.09,
+        "radius": 8,
+        "fs": 13.6,
+        "weight": "700",
+        "upper": false
+      }
+    ]
+  },
+  "fixed": [
+    {
+      "sel": "div#root > div.wrapper > a.lmss-skip-link.no-print",
+      "position": "fixed",
+      "top": -78.5,
+      "bottom": 879.25,
+      "h": 43.25,
+      "w": 133.69
+    },
+    {
+      "sel": "aside#lmss-main-sidebar",
+      "position": "fixed",
+      "top": 0,
+      "bottom": 0,
+      "h": 844,
+      "w": 275
+    },
+    {
+      "sel": "div#root > div.wrapper > nav.mobile-bottom-nav.no-print:nth-of-type(2)",
+      "position": "fixed",
+      "top": 779,
+      "bottom": 0,
+      "h": 65,
+      "w": 390
+    }
+  ],
+  "targets": {
+    "count": 34,
+    "small": [],
+    "noName": [],
+    "vague": [],
+    "hiddenFocusable": [
+      {
+        "sel": "div#root > div.wrapper > a.lmss-skip-link.no-print",
+        "why": "outside the page",
+        "x": 8,
+        "y": -78.5
+      },
+      {
+        "sel": "aside#lmss-main-sidebar > a.brand-link.d-flex",
+        "why": "outside the page",
+        "x": -275,
+        "y": 0
+      },
+      {
+        "sel": "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar",
+        "why": "outside the page",
+        "x": -261.05,
+        "y": 156.81
+      },
+      {
+        "sel": "div.input-group.input-group-sm > div.input-group-append > button.btn.btn-sidebar",
+        "why": "outside the page",
+        "x": -49.4,
+        "y": 156.81
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(2) > a.nav-link",
+        "why": "outside the page",
+        "x": -264.93,
+        "y": 230.62
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(4) > a.nav-link",
+        "why": "outside the page",
+        "x": -264.93,
+        "y": 305.96
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(5) > a.nav-link.active",
+        "why": "outside the page",
+        "x": -264.93,
+        "y": 345.34
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(6) > a.nav-link",
+        "why": "outside the page",
+        "x": -264.93,
+        "y": 384.73
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(8) > a.nav-link",
+        "why": "outside the page",
+        "x": -264.93,
+        "y": 478.48
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(9) > a.nav-link",
+        "why": "outside the page",
+        "x": -264.93,
+        "y": 517.87
+      },
+      {
+        "sel": "ul.nav.nav-pills > li.nav-item:nth-of-type(10) > a.nav-link",
+        "why": "outside the page",
+        "x": -264.93,
+        "y": 557.25
+      },
+      {
+        "sel": "aside#lmss-main-sidebar > div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn",
+        "why": "outside the page",
+        "x": -261.83,
+        "y": 798.45
+      }
+    ],
+    "coarse": true
+  },
+  "images": {
+    "total": 1,
+    "broken": [],
+    "noAlt": [],
+    "oversize": [
+      {
+        "sel": "a.brand-link.d-flex > div:nth-of-type(1) > img",
+        "natural": 700,
+        "shown": 28
+      }
+    ],
+    "blurry": [],
+    "stretched": [],
+    "lazyPending": 0
+  },
+  "media_counts": {
+    "svg": 0,
+    "canvas": 0,
+    "video": 0,
+    "iframe": 0,
+    "iframeCross": 0,
+    "audio": 0,
+    "shadowHosts": 0,
+    "smil": 0,
+    "lottie": 0,
+    "autoplayVideo": 0
+  },
+  "a11y": {
+    "headings": {
+      "levels": [
+        1,
+        4,
+        5
+      ],
+      "h1": 1,
+      "skips": [
+        {
+          "from": 1,
+          "to": 4,
+          "index": 1
+        }
+      ]
+    },
+    "landmarks": {
+      "main": 1,
+      "nav": 3
+    },
+    "duplicateIds": [],
+    "states": {
+      "noHover": [
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light",
+        "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar",
+        "div.input-group.input-group-sm > div.input-group-append > button.btn.btn-sidebar",
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-dark:nth-of-type(1)",
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type",
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-outline-secondary:nth-of-type",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type(",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.input-group.input-group-sm:nth-of-type(2) > input.form-control"
+      ],
+      "noFocusStyle": [],
+      "focusRingRemoved": [],
+      "noActive": 34,
+      "blockedSheets": 3,
+      "checked": 34
+    }
+  },
+  "fonts": {
+    "faces": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "300",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "300",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "300",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "300",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Prompt",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "failed": 0,
+    "familyState": {
+      "Prompt": "webfont"
+    },
+    "ready": "loaded",
+    "loadedFamilies": 2,
+    "unused": [],
+    "files": 0
+  },
+  "share": {
+    "image": false,
+    "icon": true,
+    "description": false,
+    "robots": null,
+    "title": "ระบบนิเทศการจัดการเรียนรู้ (LMSS) • สพม.พิษณุโลก อุตรดิตถ์",
+    "metaDescription": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "twitterTitle": null,
+    "twitterDescription": null,
+    "imageUrl": null,
+    "siteName": null,
+    "h1": "สถานะแผน & ส่งคลิปการสอน",
+    "lead": "ตรวจสอบสถานะแผนการจัดการเรียนรู้ แนบลิงก์คลิปการสอน แก้ไขแผนที่ส่งกลับ และดาวน์โหลดเกียรติบัตร ว.PA",
+    "hero": null,
+    "logo": null,
+    "logoName": null
+  },
+  "picker": {
+    "scripts": [],
+    "markup": 0,
+    "switchers": []
+  },
+  "motion": {
+    "running": 0,
+    "infinite": 0,
+    "pending": 0,
+    "pendingOn": [],
+    "animations": [],
+    "transitionDurations": {
+      "150": {
+        "n": 90,
+        "ex": [
+          "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > button.nav-link.btn"
+        ]
+      },
+      "200": {
+        "n": 10,
+        "ex": [
+          "div.wrapper > nav.mobile-bottom-nav.no-print:nth-of-type(2) > a.bottom-nav-item:nth-of-type(1)"
+        ]
+      }
+    },
+    "transitionProps": {
+      "color": 22,
+      "background-color": 22,
+      "border-color": 23,
+      "box-shadow": 23,
+      "all": 5,
+      "background": 5
+    },
+    "declared": {
+      "transitionAll": 5,
+      "layoutProps": [],
+      "willChange": 0,
+      "animatedNames": {},
+      "infiniteDeclared": []
+    },
+    "reducedMotionRules": 1,
+    "blockedSheets": 3,
+    "libs": {},
+    "note": "Only CSS and Web Animations are listed. Canvas, WebGL, video, SMIL and script-driven (requestAnimationFrame) motion is not introspectable here: sample frames instead."
+  },
+  "stress": [],
+  "mode": {
+    "theme": null,
+    "density": null,
+    "motion": null
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "kind": "focus",
+  "url": "http://localhost:5174/",
+  "viewport": {
+    "w": 1440,
+    "h": 900,
+    "dpr": 2
+  },
+  "media": {
+    "colorScheme": "dark",
+    "reducedMotion": false,
+    "forcedColors": false,
+    "pointer": "fine",
+    "hover": true
+  },
+  "mode": {
+    "theme": null
+  },
+  "stops": [
+    {
+      "active": true,
+      "sel": "div#root > div.wrapper > a.lmss-skip-link.no-print",
+      "tag": "a",
+      "role": null,
+      "name": "ข้ามไปยังเนื้อหา",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(79, 70, 229)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "w": 133.69,
+        "h": 43.25
+      },
+      "page": {
+        "x": 8,
+        "y": 8
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 0
+    },
+    {
+      "active": true,
+      "sel": "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > button.nav-link.btn",
+      "tag": "button",
+      "role": null,
+      "name": "เปิด/ปิดเมนูด้านซ้าย",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(79, 70, 229)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 282.75,
+        "y": 7.75,
+        "w": 46.56,
+        "h": 38.75
+      },
+      "page": {
+        "x": 282.75,
+        "y": 7.75
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 1
+    },
+    {
+      "active": true,
+      "sel": "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold",
+      "tag": "a",
+      "role": null,
+      "name": "หน้าหลัก",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(79, 70, 229)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 329.31,
+        "y": 7.75,
+        "w": 113.55,
+        "h": 38.75
+      },
+      "page": {
+        "x": 329.31,
+        "y": 7.75
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 2
+    },
+    {
+      "active": true,
+      "sel": "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(2) > button.nav-link.px-2",
+      "tag": "button",
+      "role": null,
+      "name": "การแจ้งเตือน",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(79, 70, 229)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 1237.11,
+        "y": 7.75,
+        "w": 32.38,
+        "h": 38.75
+      },
+      "page": {
+        "x": 1237.11,
+        "y": 7.75
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 3
+    },
+    {
+      "active": true,
+      "sel": "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light",
+      "tag": "button",
+      "role": null,
+      "name": "Demo Userผู้ดูแลระบบระดับเขต",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(79, 70, 229)",
+        "outlineOffset": "2px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 1273.36,
+        "y": 9.25,
+        "w": 158.89,
+        "h": 35.75
+      },
+      "page": {
+        "x": 1273.36,
+        "y": 9.25
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 4
+    },
+    {
+      "active": true,
+      "sel": "aside#lmss-main-sidebar > a.brand-link.d-flex",
+      "tag": "a",
+      "role": null,
+      "name": "LMSS Onlinev3.0สพม.พิษณุโลก อุตรดิตถ์",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(199, 210, 254)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 250,
+        "h": 66.44
+      },
+      "page": {
+        "x": 0,
+        "y": 0
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 5
+    },
+    {
+      "active": true,
+      "sel": "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar",
+      "tag": "input",
+      "role": null,
+      "name": "ค้นหาเมนู",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(199, 210, 254)",
+        "outlineOffset": "2px",
+        "boxShadow": "rgba(79, 70, 229, 0.14) 0px 0px 0px 3px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 13.95,
+        "y": 156.81,
+        "w": 212.66,
+        "h": 30.09
+      },
+      "page": {
+        "x": 13.95,
+        "y": 156.81
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 6
+    },
+    {
+      "active": true,
+      "sel": "div.input-group.input-group-sm > div.input-group-append > button.btn.btn-sidebar",
+      "tag": "button",
+      "role": null,
+      "name": "ล้างคำค้นหา",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(199, 210, 254)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 225.6,
+        "y": 156.81,
+        "w": 34.45,
+        "h": 30.09
+      },
+      "page": {
+        "x": 225.6,
+        "y": 156.81
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 7
+    },
+    {
+      "active": true,
+      "sel": "ul.nav.nav-pills > li.nav-item.menu-open:nth-of-type(1) > a.nav-link.d-flex",
+      "tag": "a",
+      "role": null,
+      "name": "กำกับติดตามและรายงาน",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "solid",
+        "outlineWidth": 2,
+        "outlineColor": "rgb(199, 210, 254)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 10.07,
+        "y": 194.66,
+        "w": 234.5,
+        "h": 35.55
+      },
+      "page": {
+        "x": 10.07,
+        "y": 194.66
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 8
+    }
+  ],
+  "tabbable": 28
+}
