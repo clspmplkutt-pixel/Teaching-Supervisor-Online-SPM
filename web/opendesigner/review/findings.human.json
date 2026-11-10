@@ -1,0 +1,175 @@
+{
+  "findings": [
+    {
+      "id": "H-001",
+      "case": "MS-12",
+      "severity": "error",
+      "basis": "operated",
+      "title": "Menu (hamburger) button does nothing: the sidebar never opens on a phone and never collapses on desktop",
+      "where": [
+        "all signed-in pages, 390 and 1440"
+      ],
+      "measured": null,
+      "expected": "one tap opens the sidebar at <992 px; one click collapses it at >=992 px",
+      "evidence": [
+        "opendesigner/review/shots/sendplan-390-light-menu-tap2.jpg"
+      ],
+      "fix": "Header.jsx:84-86 has both data-widget=pushmenu (AdminLTE jQuery handler) and a React onClick; they toggle the same class twice. Keep one (remove data-widget) and add aria-expanded",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:21"
+    },
+    {
+      "id": "H-002",
+      "case": "MS-12",
+      "severity": "error",
+      "basis": "operated",
+      "title": "When every data request fails, admin dashboards show real-looking zeros (0 schools, 0 people, 0%) with no error message",
+      "where": [
+        "/ (admin) and /admin_monitor, 390 and 1440"
+      ],
+      "measured": null,
+      "expected": "an error state with a retry, distinct from a true zero",
+      "evidence": [
+        "opendesigner/review/shots/home-admin-1440-light-s00.jpg"
+      ],
+      "fix": "AdminMonitor.jsx:227 and the admin home only console.error; set an error state and render the shared error banner",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:21"
+    },
+    {
+      "id": "H-003",
+      "case": "MS-12",
+      "severity": "warn",
+      "basis": "seen",
+      "title": "Raw technical error text 'TypeError: Failed to fetch' is shown to users, in three different patterns: inline banner (teacher home), blocking modal with an English OK button (school), nothing at all (admin dashboards)",
+      "where": [
+        "/, /school, /admin_monitor"
+      ],
+      "measured": null,
+      "expected": "one plain-Thai message and one pattern for load errors",
+      "evidence": [
+        "opendesigner/review/shots/school-390-light-s00-error-modal.jpg"
+      ],
+      "fix": "one shared <LoadError> component + one error-to-Thai mapper; keep modals for confirmations only",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:21"
+    },
+    {
+      "id": "H-004",
+      "case": "MS-12",
+      "severity": "warn",
+      "basis": "operated",
+      "title": "On a phone the login form starts below the fold: brand panel is 525 px tall, first field at y=690, the sign-in button at y=928 on an 844 px screen (read from getBoundingClientRect)",
+      "where": [
+        "/login, 390"
+      ],
+      "measured": null,
+      "expected": "the ID field and the sign-in button visible without scrolling",
+      "evidence": [
+        "opendesigner/review/shots/login-390-light-s00.jpg"
+      ],
+      "fix": "on <992 px shrink the brand panel to a compact header and move the sign-in tips into a collapsible below the form",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:41"
+    },
+    {
+      "id": "H-005",
+      "case": "MS-12",
+      "severity": "warn",
+      "basis": "operated",
+      "title": "A grey band runs down the left edge of every phone screen: the off-canvas sidebar sits at x=-275..0 but its shadow (4px 0 24px) reaches 28 px into the viewport (read from computed style)",
+      "where": [
+        "all signed-in pages, 390"
+      ],
+      "measured": null,
+      "expected": "no shadow while the sidebar is closed",
+      "evidence": [
+        "opendesigner/review/shots/home-390-light-s00.jpg"
+      ],
+      "fix": "main.css .main-sidebar: apply the box-shadow only under body.sidebar-open at <992 px",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:41"
+    },
+    {
+      "id": "H-006",
+      "case": "MS-12",
+      "severity": "warn",
+      "basis": "seen",
+      "title": "Same situation, two designs: 'user not found' is a pale dashed card with an icon on /sendplan and a solid yellow alert on /editprofile; neither offers a button to sign in again",
+      "where": [
+        "/sendplan, /editprofile"
+      ],
+      "measured": null,
+      "expected": "one empty/blocked-state component with an action",
+      "evidence": [
+        "opendesigner/review/shots/editprofile-1440-light-s00.jpg"
+      ],
+      "fix": "use the existing EmptyState component with a 'sign in again' button",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:41"
+    },
+    {
+      "id": "H-007",
+      "case": "MS-12",
+      "severity": "warn",
+      "basis": "operated",
+      "title": "Login offers 'forgot password' twice (link above the password field and a button under sign-in), and the link sits between the ID and password fields in the Tab order",
+      "where": [
+        "/login"
+      ],
+      "measured": null,
+      "expected": "one forgot-password control, after the password field in Tab order",
+      "evidence": [
+        "opendesigner/review/shots/login-1440-light-s00.jpg"
+      ],
+      "fix": "keep the button, remove the link (or move it after the field)",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:41"
+    },
+    {
+      "id": "H-008",
+      "case": "MS-12",
+      "severity": "info",
+      "basis": "seen",
+      "title": "Three different stat-card designs for the same job across admin home, monitor and school pages (icon right in a circle / icon left in a rounded square / small inline)",
+      "where": [
+        "/ (admin), /admin_monitor, /school"
+      ],
+      "measured": null,
+      "expected": "one StatCard component",
+      "evidence": [
+        "opendesigner/review/shots/admin_monitor-1440-light-s00.jpg"
+      ],
+      "fix": "extract a shared StatCard",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:41"
+    },
+    {
+      "id": "H-009",
+      "case": "MS-12",
+      "severity": "warn",
+      "basis": "operated",
+      "title": "No main landmark, no skip link, and no level-1 heading in the signed-in shell (landmarks read from the DOM: nav, aside, nav, footer, nav)",
+      "where": [
+        "all signed-in pages"
+      ],
+      "measured": null,
+      "expected": "a <main> around page content, a skip link, one h1 per page",
+      "evidence": [
+        "opendesigner/review/probes/home-admin-1440-light.json"
+      ],
+      "fix": "AppLayout.jsx: wrap <Outlet> in <main id=main>, render the page title as h1",
+      "standard": null,
+      "status": "confirmed",
+      "at": "2026-11-10T09:44:41"
+    }
+  ]
+}

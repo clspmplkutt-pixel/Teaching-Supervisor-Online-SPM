@@ -1,0 +1,695 @@
+{
+  "cells": {
+    "/login|390x844|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/login-390-light.json",
+        "opendesigner/review/shots/login-390-light-s00.jpg",
+        "opendesigner/review/shots/login-390-light-s01.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:41"
+    },
+    "/login|1440x900|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/login-1440-light.json",
+        "opendesigner/review/shots/login-1440-light-focus-register.jpg",
+        "opendesigner/review/shots/login-1440-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:41"
+    },
+    "/register|390x844|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/register-390-light.json",
+        "opendesigner/review/shots/register-390-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:41"
+    },
+    "/register|1440x900|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/register-1440-light.json"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/|390x844|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/home-390-light.json",
+        "opendesigner/review/shots/home-390-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/|1440x900|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/home-1440-light.json",
+        "opendesigner/review/shots/home-1440-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/sendplan|390x844|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/sendplan-390-light.json",
+        "opendesigner/review/shots/sendplan-390-light-menu-tap1.jpg",
+        "opendesigner/review/shots/sendplan-390-light-menu-tap2.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/sendplan|1440x900|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/sendplan-1440-light.json",
+        "opendesigner/review/shots/sendplan-1440-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/statusplan|390x844|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/statusplan-390-light.json",
+        "opendesigner/review/shots/statusplan-390-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/statusplan|1440x900|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/statusplan-1440-light.json",
+        "opendesigner/review/shots/statusplan-1440-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/admin_monitor|390x844|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/admin_monitor-390-light.json",
+        "opendesigner/review/shots/admin_monitor-390-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/admin_monitor|1440x900|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/admin_monitor-1440-light.json",
+        "opendesigner/review/shots/admin_monitor-1440-light-s00.jpg",
+        "opendesigner/review/shots/admin_monitor-1440-light-s01.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/school|390x844|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/school-390-light.json",
+        "opendesigner/review/shots/school-390-light-s00-error-modal.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "/school|1440x900|light": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/school-1440-light.json",
+        "opendesigner/review/shots/school-1440-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "task:/login|scroll-walk": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/shots/login-390-light-s00.jpg",
+        "opendesigner/review/shots/login-390-light-s01.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "task:/login|focus-walk": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/focus/focus-login-1440-light.json"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:42"
+    },
+    "task:/login|hover-and-press": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:42"
+    },
+    "task:/login|states-and-data": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode (no backend): only the empty and load-error states exist; one item, many items, long text and loading were not seen",
+      "at": "2026-11-10T09:44:42"
+    },
+    "task:/login|motion": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:42"
+    },
+    "task:/login|stress-text": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/login|reduced-motion": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate prefers-reduced-motion",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/login|forced-colors": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate forced colors",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/login|console-and-network": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "every backend request fails by design in demo mode; read on / and /admin_monitor only",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/login|letter-reveals": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "no letter-reveal animation on these pages",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/login|text-pixels": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "needs pixel reads from capture.py (Playwright not installed)",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/login|floating-bars": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "bars check run on / only (none hit); the bottom nav is the same component on every page",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/login|toggles": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|scroll-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode has no data, so the page is about one screen tall; top-of-page shot only",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|focus-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: Tab walk done on /login and the signed-in shell only",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|hover-and-press": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|states-and-data": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode (no backend): only the empty and load-error states exist; one item, many items, long text and loading were not seen",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|motion": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|stress-text": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|reduced-motion": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate prefers-reduced-motion",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|forced-colors": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate forced colors",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|console-and-network": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "every backend request fails by design in demo mode; read on / and /admin_monitor only",
+      "at": "2026-11-10T09:44:43"
+    },
+    "task:/register|letter-reveals": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "no letter-reveal animation on these pages",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/register|text-pixels": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "needs pixel reads from capture.py (Playwright not installed)",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/register|floating-bars": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "bars check run on / only (none hit); the bottom nav is the same component on every page",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/register|toggles": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|scroll-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode has no data, so the page is about one screen tall; top-of-page shot only",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|focus-walk": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/focus/focus-home-admin-1440-light.json"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|hover-and-press": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|states-and-data": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode (no backend): only the empty and load-error states exist; one item, many items, long text and loading were not seen",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|motion": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|stress-text": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|reduced-motion": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate prefers-reduced-motion",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|forced-colors": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate forced colors",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|console-and-network": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/shots/home-admin-1440-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|letter-reveals": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "no letter-reveal animation on these pages",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|text-pixels": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "needs pixel reads from capture.py (Playwright not installed)",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|floating-bars": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/probes/home-390-light.json"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/|toggles": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:44"
+    },
+    "task:/sendplan|scroll-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode has no data, so the page is about one screen tall; top-of-page shot only",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|focus-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: Tab walk done on /login and the signed-in shell only",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|hover-and-press": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|states-and-data": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode (no backend): only the empty and load-error states exist; one item, many items, long text and loading were not seen",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|motion": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|stress-text": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|reduced-motion": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate prefers-reduced-motion",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|forced-colors": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate forced colors",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|console-and-network": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "every backend request fails by design in demo mode; read on / and /admin_monitor only",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|letter-reveals": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "no letter-reveal animation on these pages",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|text-pixels": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "needs pixel reads from capture.py (Playwright not installed)",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|floating-bars": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "bars check run on / only (none hit); the bottom nav is the same component on every page",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/sendplan|toggles": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/statusplan|scroll-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode has no data, so the page is about one screen tall; top-of-page shot only",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/statusplan|focus-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: Tab walk done on /login and the signed-in shell only",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/statusplan|hover-and-press": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:45"
+    },
+    "task:/statusplan|states-and-data": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode (no backend): only the empty and load-error states exist; one item, many items, long text and loading were not seen",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|motion": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|stress-text": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|reduced-motion": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate prefers-reduced-motion",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|forced-colors": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate forced colors",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|console-and-network": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "every backend request fails by design in demo mode; read on / and /admin_monitor only",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|letter-reveals": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "no letter-reveal animation on these pages",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|text-pixels": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "needs pixel reads from capture.py (Playwright not installed)",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|floating-bars": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "bars check run on / only (none hit); the bottom nav is the same component on every page",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/statusplan|toggles": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:46"
+    },
+    "task:/admin_monitor|scroll-walk": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/shots/admin_monitor-1440-light-s00.jpg",
+        "opendesigner/review/shots/admin_monitor-1440-light-s01.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|focus-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: Tab walk done on /login and the signed-in shell only",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|hover-and-press": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|states-and-data": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode (no backend): only the empty and load-error states exist; one item, many items, long text and loading were not seen",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|motion": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|stress-text": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|reduced-motion": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate prefers-reduced-motion",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|forced-colors": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate forced colors",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|console-and-network": {
+      "status": "done",
+      "evidence": [
+        "opendesigner/review/shots/admin_monitor-1440-light-s00.jpg"
+      ],
+      "why": "",
+      "at": "2026-11-10T09:44:47"
+    },
+    "task:/admin_monitor|letter-reveals": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "no letter-reveal animation on these pages",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/admin_monitor|text-pixels": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "needs pixel reads from capture.py (Playwright not installed)",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/admin_monitor|floating-bars": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "bars check run on / only (none hit); the bottom nav is the same component on every page",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/admin_monitor|toggles": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|scroll-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode has no data, so the page is about one screen tall; top-of-page shot only",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|focus-walk": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: Tab walk done on /login and the signed-in shell only",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|hover-and-press": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|states-and-data": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "demo mode (no backend): only the empty and load-error states exist; one item, many items, long text and loading were not seen",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|motion": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|stress-text": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|reduced-motion": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate prefers-reduced-motion",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|forced-colors": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "the in-app browser cannot emulate forced colors",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|console-and-network": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "every backend request fails by design in demo mode; read on / and /admin_monitor only",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|letter-reveals": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "no letter-reveal animation on these pages",
+      "at": "2026-11-10T09:44:48"
+    },
+    "task:/school|text-pixels": {
+      "status": "blocked",
+      "evidence": [],
+      "why": "needs pixel reads from capture.py (Playwright not installed)",
+      "at": "2026-11-10T09:44:49"
+    },
+    "task:/school|floating-bars": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "bars check run on / only (none hit); the bottom nav is the same component on every page",
+      "at": "2026-11-10T09:44:49"
+    },
+    "task:/school|toggles": {
+      "status": "skipped",
+      "evidence": [],
+      "why": "quick pass: not operated",
+      "at": "2026-11-10T09:44:49"
+    }
+  }
+}

@@ -1,0 +1,1606 @@
+{
+  "made": "2026-11-10T09:43:26",
+  "system": null,
+  "probes": 19,
+  "inputs": [
+    "admin_monitor-1440-light.json",
+    "admin_monitor-390-light.json",
+    "editprofile-1440-light.json",
+    "focus-home-admin-1440-light.json",
+    "focus-login-1440-light.json",
+    "home-1440-light.json",
+    "home-390-light.json",
+    "home-admin-1440-light.json",
+    "home-admin-390-light.json",
+    "login-1440-light.json",
+    "login-390-light.json",
+    "register-1440-light.json",
+    "register-390-light.json",
+    "school-1440-light.json",
+    "school-390-light.json",
+    "sendplan-1440-light.json",
+    "sendplan-390-light.json",
+    "statusplan-1440-light.json",
+    "statusplan-390-light.json"
+  ],
+  "findings": [
+    {
+      "id": "M-IN02-5071",
+      "case": "IN-02",
+      "severity": "error",
+      "basis": "operated",
+      "title": "Focused controls show no focus indicator",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/login · 1440x900 · dark"
+      ],
+      "measured": "2 of 8 stops: ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(2) > button.nav-link.px-2 (Tab 3); div.input-group.input-group-sm > div.input-group-append > button.btn.btn-sidebar (Tab 7)",
+      "expected": "a visible indicator (2 px ring, 2 px offset, not color alone)",
+      "evidence": [
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(2) > button.nav-link.px-2",
+        "div.input-group.input-group-sm > div.input-group-append > button.btn.btn-sidebar",
+        "div.form-group.mb-3:nth-of-type(3) > div.d-flex.justify-content-between:nth-of-type(1) > button.btn.btn-link"
+      ],
+      "fix": "add a :focus-visible outline",
+      "standard": "WCAG 2.4.7",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS03-5944",
+      "case": "MS-03",
+      "severity": "error",
+      "basis": "measured",
+      "title": "The page asks for Kanit but it is not the font being drawn (missing)",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark"
+      ],
+      "measured": "23 text element(s) fall back to the next font in the stack",
+      "expected": "Kanit loaded (@font-face file served, or installed)",
+      "evidence": [
+        "div.col-lg-5.text-white:nth-of-type(1) > div:nth-of-type(1) > p.mb-3",
+        "div.container > div.text-center.mb-4:nth-of-type(1) > p.text-muted.small"
+      ],
+      "fix": "check the @font-face src path and the network tab; wait for document.fonts.ready before judging type",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS03-0434",
+      "case": "MS-03",
+      "severity": "error",
+      "basis": "measured",
+      "title": "The page asks for SFMono-Regular but it is not the font being drawn (missing)",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "2 text element(s) fall back to the next font in the stack",
+      "expected": "SFMono-Regular loaded (@font-face file served, or installed)",
+      "evidence": [
+        "ul.list-unstyled.mb-0 > li:nth-of-type(2) > code.text-white.font-weight-bold:nth-of-type(1)"
+      ],
+      "fix": "check the @font-face src path and the network tab; wait for document.fonts.ready before judging type",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-5049",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 1.63:1 is below 3.0:1",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark"
+      ],
+      "measured": "#ffc107 on #ffffff, 27.1 px, 1 element(s)",
+      "expected": "3.0:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.d-flex.justify-content-between > div:nth-of-type(1) > h3.font-weight-bold.mb-1"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-5916",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 3.13:1 is below 4.5:1",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark"
+      ],
+      "measured": "#28a745 on #ffffff, 15.5 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.mt-2.mt-sm-0:nth-of-type(2) > button.btn.btn-outline-success:nth"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-5916",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 3.13:1 is below 4.5:1",
+      "where": [
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark"
+      ],
+      "measured": "#ffffff on #28a745, 13.6 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-success:nth-of-type(1)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-9233",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 3.63:1 is below 4.5:1",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/school · 1440x900 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/statusplan · 1440x900 · dark"
+      ],
+      "measured": "#007bff on #f1f5f9, 10.5 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "button.btn.btn-light > span.d-none.d-sm-inline-block:nth-of-type(2) > span.d-block.text-primary:nth-of-type(2)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-9942",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 3.86:1 is below 4.5:1",
+      "where": [
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark"
+      ],
+      "measured": "#64748b on #e2e8f0, 15.5 px, 2 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.d-flex.justify-content-between > div.d-flex.align-items-center:nth-of-type(3) > div.rounded-circle.d-flex:nth-of-typ"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-9920",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 3.8:1 is below 4.5:1",
+      "where": [
+        "/editprofile · 1440x900 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#007bff on #f8fafc, 12.4 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "ol.breadcrumb.m-0 > li.breadcrumb-item:nth-of-type(1) > a.text-primary"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-6969",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 3.98:1 is below 4.5:1",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#007bff on #ffffff, 15.5 px, 3 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold",
+        "ul.nav.nav-tabs > li.nav-item:nth-of-type(1) > button.nav-link.font-weight-bold",
+        "footer.main-footer.small > strong > a.text-primary",
+        "ul.nav.nav-tabs > li.nav-item:nth-of-type(1) > button.nav-link.border-0",
+        "div.form-group.mb-3:nth-of-type(3) > div.d-flex.justify-content-between:nth-of-type(1) > button.btn.btn-link"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-6969",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 3.98:1 is below 4.5:1",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#ffffff on #007bff, 9 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)",
+        "form > button.btn.btn-primary > span"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-7219",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 4.28:1 is below 4.5:1",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#6c757d on #f5f3ff, 11.2 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.col-12.col-sm-4:nth-of-type(3) > a.d-flex.flex-column > span.text-muted"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-8477",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 4.31:1 is below 4.5:1",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#6c757d on #eff6ff, 11.2 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.col-12.col-sm-4:nth-of-type(1) > a.d-flex.flex-column > span.text-muted"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-0400",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 4.34:1 is below 4.5:1",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark"
+      ],
+      "measured": "#64748b on #f1f5f9, 12.4 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.tw-section-header:nth-of-type(1) > div.tw-tab-switcher > button.tw-tab-btn:nth-of-type(2)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-4222",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 4.41:1 is below 4.5:1",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark"
+      ],
+      "measured": "#dc2626 on #fef2f2, 13.6 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.teacher-workspace-container > div.tw-error-banner.no-print:nth-of-type(2) > span"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-6786",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 4.45:1 is below 4.5:1",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#6c757d on #f8f9fa, 9.3 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "footer.main-footer.small > div.float-right.d-none > span.badge.badge-light",
+        "div.form-group.mb-2:nth-of-type(1) > div.d-flex.justify-content-between > span.badge.badge-light",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.flex-wrap:nth-of-type(1) > button.btn.btn-sm:nth-of-type("
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-6786",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 4.45:1 is below 4.5:1",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#6c757d on #ecfdf5, 11.2 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.col-12.col-sm-4:nth-of-type(2) > a.d-flex.flex-column > span.text-muted"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-8709",
+      "case": "MS-04",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Text contrast 4.48:1 is below 4.5:1",
+      "where": [
+        "/editprofile · 1440x900 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#6c757d on #f8fafc, 12.4 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.d-flex.justify-content-between > ol.breadcrumb.m-0 > li.breadcrumb-item.active:nth-of-type(2)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS15-1746",
+      "case": "MS-15",
+      "severity": "error",
+      "basis": "measured",
+      "title": "Labels break across lines",
+      "where": [
+        "/admin_monitor · 390x844 · dark",
+        "/register · 390x844 · dark"
+      ],
+      "measured": "div.province-breakdown-card:nth-of-type(3) > div.province-breakdown-items:nth-of-type(2) > div.province-pill-stat:nth-of: \"จ.พิษณุโลก: ส่งแล้ว 0 / 0 โรงเรียน (0%)\" on 2 lines; div.province-breakdown-card:nth-of-type(3) > div.province-breakdown-items:nth-of-type(2) > div.province-pill-stat:nth-of: \"จ.อุตรดิตถ์: ส่งแล้ว 0 / 0 โรงเรียน (0%)\" on 2 lines",
+      "expected": "every button, tab, chip and tag label on one line",
+      "evidence": [
+        "div.province-breakdown-card:nth-of-type(3) > div.province-breakdown-items:nth-of-type(2) > div.province-pill-stat:nth-of",
+        "form > div.card-footer.bg-light:nth-of-type(3) > a.btn.btn-outline-secondary"
+      ],
+      "fix": "keep the label on one line (white-space: nowrap) and give it room: widen the column, drop the icon or shorten the label; let the row wrap, never the label",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-IN02-8964",
+      "case": "IN-02",
+      "severity": "warn",
+      "basis": "operated",
+      "title": "Focus ring thinner than 2 px",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/login · 1440x900 · dark"
+      ],
+      "measured": "4 stops: ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > a.nav-link (Tab 1); ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold (Tab 2); div.wrapper:nth-of-type(1) > aside.main-sidebar.sidebar-dark-primary > a.brand-link.d-flex (Tab 5); ul.nav.nav-pills > li.nav-item.menu-open:nth-of-type(1) > a.nav-link.d-flex (Tab 8)",
+      "expected": "2 px ring at a 2 px offset",
+      "evidence": [
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > a.nav-link",
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold",
+        "div.wrapper:nth-of-type(1) > aside.main-sidebar.sidebar-dark-primary > a.brand-link.d-flex",
+        "ul.nav.nav-pills > li.nav-item.menu-open:nth-of-type(1) > a.nav-link.d-flex",
+        "div.row.mx-n1:nth-of-type(2) > div.col-12.col-sm-4:nth-of-type(1) > a.d-flex.flex-column",
+        "div.row.mx-n1:nth-of-type(2) > div.col-12.col-sm-4:nth-of-type(2) > a.d-flex.flex-column"
+      ],
+      "fix": null,
+      "standard": "guardrails 4",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-IN03-9619",
+      "case": "IN-03",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Duplicate ids",
+      "where": [
+        "/ · 1440x900 · dark"
+      ],
+      "measured": "sidebar-overlay",
+      "expected": "each id once (labels and aria-labelledby point at ids)",
+      "evidence": [
+        "#sidebar-overlay"
+      ],
+      "fix": null,
+      "standard": "HTML",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-IN03-4522",
+      "case": "IN-03",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Heading levels skip",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "h3 is followed by h5 (1 skip(s))",
+      "expected": "levels go down one at a time",
+      "evidence": [
+        "h5",
+        "h3",
+        "h4"
+      ],
+      "fix": "use the real level and style it with CSS",
+      "standard": "best practice (axe: heading-order)",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-IN03-0539",
+      "case": "IN-03",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "No level-1 heading",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark"
+      ],
+      "measured": "headings: [5]",
+      "expected": "one h1 that names the page",
+      "evidence": [
+        "h1"
+      ],
+      "fix": "make the page title an h1",
+      "standard": "WCAG 2.4.6 (best practice)",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-IN04-9748",
+      "case": "IN-04",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Touch targets under 44 px",
+      "where": [
+        "/login · 390x844 · dark"
+      ],
+      "measured": "1 target(s), e.g. div.form-group.mb-3:nth-of-type(3) > div.d-flex.justify-content-between:nth-of-type(1) > button.btn.btn-link at 147.67x21.06",
+      "expected": "Apple's default control size is 44 pt (minimum 28 pt); Android recommends 48 dp",
+      "evidence": [
+        "div.form-group.mb-3:nth-of-type(3) > div.d-flex.justify-content-between:nth-of-type(1) > button.btn.btn-link"
+      ],
+      "fix": "enlarge the hit area on touch (padding, or an ::after inset)",
+      "standard": "Apple HIG, Android accessibility guide",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-IN08-7821",
+      "case": "IN-08",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Controls a keyboard can reach but nobody can see",
+      "where": [
+        "/school · 390x844 · dark"
+      ],
+      "measured": "15: ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > a.nav-link (inside aria-hidden); ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(2) > button.nav-link.px-2 (inside aria-hidden); ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light (inside aria-hidden)",
+      "expected": "focusable things are visible when focused",
+      "evidence": [
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > a.nav-link",
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(2) > button.nav-link.px-2",
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light"
+      ],
+      "fix": "hide with display: none or inert until they are meant to appear",
+      "standard": "WCAG 2.4.7 / 1.3.2",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS01-9677",
+      "case": "MS-01",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Spacing off the 4 px grid (21 value(s), 131 of 385 uses)",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "8.99px x24; 15.5px x22; 5.81px x18; 3px x12; 10.07px x8; 23.25px x8",
+      "expected": "multiples of 4 px",
+      "evidence": [
+        "ul.nav.nav-pills > li.nav-item.menu-open:nth-of-type(1) > a.nav-link.d-flex",
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > a.nav-link",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.mt-2.mt-sm-0:nth-of-type(2) > button.btn.btn-outline-success:nth",
+        "div.wrapper > aside.main-sidebar.sidebar-dark-primary > div.sidebar.pt-2:nth-of-type(1)",
+        "ul.nav.nav-treeview > li.nav-item:nth-of-type(1) > a.nav-link.active",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(2) > a.nav-link"
+      ],
+      "fix": "use the spacing tokens; 1-2 px values are usually borders or browser defaults",
+      "standard": "tokens",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS02-2810",
+      "case": "MS-02",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "14 font sizes",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "9, 9.5, 10.5, 11, 12, 12.5, 13, 13.5, 14.5, 15, 15.5, 16.5, 19.5, 25.5; within 10% of each other: 9/9.5, 10.5/11, 11/12, 12/12.5",
+      "expected": "about 8 sizes at most, all from one scale, none within 10% of another (preflight 7)",
+      "evidence": [],
+      "fix": "map each size to the nearest step of one scale",
+      "standard": "preflight 7",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS02-5955",
+      "case": "MS-02",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Font sizes between whole pixels",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "9.3 px x1; 10.5 px x1; 10.9 px x1; 11.2 px x1; 12.1 px x4; 12.4 px x5",
+      "expected": "whole-pixel sizes from the scale: a fluid size (clamp, vw) or an rem step that does not land on a pixel gives a different size at every width, so nothing matches (preflight 7)",
+      "evidence": [
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold",
+        "div.sidebar-user-card:nth-of-type(1) > div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-name:nth-of-type(1)",
+        "a.nav-link.active > p.d-flex.align-items-center > span.sidebar-link-text",
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.d-none:nth-of-type(1) > span.text-muted.small",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.mt-2.mt-sm-0:nth-of-type(2) > button.btn.btn-outline-success:nth",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div:nth-of-type(1) > p.text-muted.mb-0"
+      ],
+      "fix": "step the size at breakpoints instead of a fluid clamp, or round the scale to whole pixels; 13.33 px on a button is the browser default",
+      "standard": "preflight 7",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS02-9112",
+      "case": "MS-02",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Font weights one step apart",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "400 on 20 element(s), 600 on 23 element(s), 700 on 19 element(s); 600 and 700 are one step apart, which can read as a mistake rather than a level",
+      "expected": "three weights at most in a system, and two in any one view, clearly apart, such as 400 and 600 (DC-L19-24; it marks two neighbouring weights reading as a mistake as inferred)",
+      "evidence": [
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.d-none:nth-of-type(1) > span.text-muted.small",
+        "button.btn.btn-light > span.d-none.d-sm-inline-block:nth-of-type(2) > span.d-block.text-primary:nth-of-type(2)",
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold",
+        "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small",
+        "div.sidebar-user-card:nth-of-type(1) > div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-name:nth-of-type(1)",
+        "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.font-weight-bold.text-white:nth-of-type(1)"
+      ],
+      "fix": "give each weight a job (body, labels, headings) and merge the near ones; try size or space before a third weight",
+      "standard": "DC-L19-24",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS02-1083",
+      "case": "MS-02",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Text smaller than 12 px",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "9 px: 'v3.0' in div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)",
+      "expected": "at least 12 px",
+      "evidence": [
+        "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.badge.badge-primary:nth-of-type(2)",
+        "ul.list-unstyled.mb-0 > li:nth-of-type(2) > code.text-white.font-weight-bold:nth-of-type(1)",
+        "div.form-group.mb-2:nth-of-type(1) > div.d-flex.justify-content-between > span.badge.badge-light"
+      ],
+      "fix": "raise it to a text style",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS08-3295",
+      "case": "MS-08",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "4 color families on one page",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "blue (#94a3b8, #007bff) x11; green (#28a745, #10b981) x6; red (#f87171, #dc3545) x2; teal (#17a2b8) x2",
+      "expected": "grays, one accent with one job, and status colors (DC-L01-08), with the danger color only on the part that is going wrong (making.md section 12: \"More visual\" means more information, not more colour)",
+      "evidence": [
+        "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.mt-2.mt-sm-0:nth-of-type(2) > button.btn.btn-outline-success:nth",
+        "div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn > span",
+        "div.monitor-kpi-card.kpi-theme-cyan:nth-of-type(4) > div.monitor-kpi-info:nth-of-type(2) > div.monitor-kpi-val.text-info",
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold",
+        "section.content > div.container-fluid > div.alert.alert-warning"
+      ],
+      "fix": "pick the one accent; turn decorative colors gray; keep status colors for status, and red only on the part that is going wrong",
+      "standard": "DC-L01-08",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS08-1974",
+      "case": "MS-08",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "6 gray text colors",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#cbd5e1 x11; #475569 x9; #64748b x7; #6c757d x6; #343a40 x3; #0f172a x1",
+      "expected": "three: main text, secondary text and hints (DC-L15-02), each at 4.5:1 or more on its background (WCAG 1.4.3)",
+      "evidence": [
+        "li.nav-item.menu-open:nth-of-type(1) > a.nav-link.d-flex > span.text-truncate:nth-of-type(1)",
+        "thead > tr.text-center.bg-light > th:nth-of-type(1)",
+        "div.monitor-kpi-card.kpi-theme-indigo:nth-of-type(1) > div.monitor-kpi-info:nth-of-type(2) > div.monitor-kpi-title:nth-o",
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.d-none:nth-of-type(1) > span.text-muted.small",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div:nth-of-type(1) > p.text-muted.mb-0",
+        "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text"
+      ],
+      "fix": "give each gray one of the three jobs and replace the rest with it",
+      "standard": "DC-L15-02",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS08-7230",
+      "case": "MS-08",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Colors that look the same but are typed differently (3 groups)",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#ffffff x26 = #f8fafc x13; #cbd5e1 x16 = #ced4da x1; #f8f9fa x3 = #f1f5f9 x1 (21 opaque colors in all)",
+      "expected": "one value per color, named once and reused (STD-visual-details-26: never a parallel set; preflight 2: count the values that do not come from one system)",
+      "evidence": [
+        "body",
+        "div.input-group > div.input-group-prepend > span.input-group-text.bg-white",
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light",
+        "footer.main-footer.small > div.float-right.d-none > span.badge.badge-light",
+        "nav.mobile-bottom-nav.no-print:nth-of-type(2) > a.bottom-nav-item.active:nth-of-type(1) > div.bottom-nav-icon-wrap",
+        "div.row.mx-n1:nth-of-type(2) > div.col-12.col-sm-4:nth-of-type(3) > a.d-flex.flex-column"
+      ],
+      "fix": "keep the most used value in each group and replace the others with it: the first step towards a palette",
+      "standard": "STD-visual-details-26",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS16-9521",
+      "case": "MS-16",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "2 different fills for the main button",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#333a4a on \"LMSS Onlinev3.0สพม.พิษณุโลก อุตรดิตถ์\"; #2563eb on \"ศูนย์กำกับติดตามการนิเทศ\"",
+      "expected": "one primary style, the same on every page, plus red for an action that destroys something (DC-L08-05; STD-visual-details-36: same look, same behaviour)",
+      "evidence": [
+        "div.wrapper > aside.main-sidebar.sidebar-dark-primary > a.brand-link.d-flex",
+        "ul.nav.nav-treeview > li.nav-item:nth-of-type(1) > a.nav-link.active",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(9) > a.nav-link.active",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(2) > a.nav-link.active",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.align-items-center:nth-of-type(2) > a.btn.btn-primary",
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-success:nth-of-type(1)"
+      ],
+      "fix": "pick one fill for the main action and use it everywhere; give the other buttons the secondary style",
+      "standard": "STD-visual-details-36",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS16-9738",
+      "case": "MS-16",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "2 primary buttons in the first screen",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "2 filled buttons stand out in the first screen: \"LMSS Onlinev3.0สพม.พิษณุโลก อุตรดิตถ์\" (#333a4a), \"ศูนย์กำกับติดตามการนิเทศ\" (#2563eb)",
+      "expected": "one primary button per view, for the one action the view exists for; the others quieter (an outline or a text link), and nothing the header already offers repeated as a button (preflight 36; DC-L08-05: one primary per view; DC-L13-18: at most one per group or dialog)",
+      "evidence": [
+        "div.wrapper > aside.main-sidebar.sidebar-dark-primary > a.brand-link.d-flex",
+        "ul.nav.nav-treeview > li.nav-item:nth-of-type(1) > a.nav-link.active",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(9) > a.nav-link.active",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(2) > a.nav-link.active",
+        "div.teacher-workspace-container > div.tw-error-banner.no-print:nth-of-type(2) > button.tw-btn-retry",
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-success:nth-of-type(1)"
+      ],
+      "fix": "keep the fill on the one action this view is for and make the others outline or text buttons; opposite actions go on one row, secondary left, primary right (preflight 41)",
+      "standard": "preflight 36",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS17-7580",
+      "case": "MS-17",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Tracking gets looser as text gets bigger",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "16.3 px is tracked 0.018em but 9.3 px is tracked 0em (8 pair(s) like this)",
+      "expected": "tracking tightens as size grows: body near 0, display text slightly negative, only capitals and tiny labels open (preflight 5; the system's tracking per size)",
+      "evidence": [
+        "div.brand-text.d-flex:nth-of-type(2) > div.d-flex.align-items-center > span.font-weight-bold.text-white:nth-of-type(1)",
+        "footer.main-footer.small > div.float-right.d-none > span.badge.badge-light",
+        "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+      ],
+      "fix": "give the large sizes the tighter value; set tracking with each text style, not per element",
+      "standard": "preflight 5",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS19-6860",
+      "case": "MS-19",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "4 button styles",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "filled, pill, 36 px tall, 15.5 px: \"Demo Userผู้ดูแลระบบระดับเขต\"; filled, 0 px corners, 68 px tall, 19.4 px: \"LMSS Onlinev3.0สพม.พิษณุโลก อุตรดิตถ์\"; filled, 10 px corners, 36 px tall, 13 px: \"ศูนย์กำกับติดตามการนิเทศ\"; outline, 8 px corners, 36 px tall, 15.5 px caps: \"สรุปติดตามค้างส่งเข้า LINE\"; 4 corner shapes, UPPERCASE and normal case mixed",
+      "expected": "a primary, a secondary and at most one quieter style, sharing one corner shape, one case and a height scale such as 32, 40 and 48 px (DC-L08-05; DC-L08-07; STD-visual-details-36)",
+      "evidence": [
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(3) > button.btn.btn-light",
+        "div.wrapper > aside.main-sidebar.sidebar-dark-primary > a.brand-link.d-flex",
+        "ul.nav.nav-treeview > li.nav-item:nth-of-type(1) > a.nav-link.active",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.mt-2.mt-sm-0:nth-of-type(2) > button.btn.btn-outline-success:nth",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(9) > a.nav-link.active",
+        "div.teacher-workspace-container > div.tw-error-banner.no-print:nth-of-type(2) > button.tw-btn-retry"
+      ],
+      "fix": "make every button from one component with a size and a variant; the corner shape is one decision for all of them",
+      "standard": "DC-L08-07",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS19-0722",
+      "case": "MS-19",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "Button labels too small",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "primary \"ศูนย์กำกับติดตามการนิเทศ\" at 13 px",
+      "expected": "a primary label of 15 px or more (owner review 2026-11-05), and no capitals under 14 px on a button",
+      "evidence": [
+        "ul.nav.nav-treeview > li.nav-item:nth-of-type(1) > a.nav-link.active",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(9) > a.nav-link.active",
+        "ul.nav.nav-pills > li.nav-item:nth-of-type(2) > a.nav-link.active",
+        "div.teacher-workspace-container > div.tw-error-banner.no-print:nth-of-type(2) > button.tw-btn-retry",
+        "div.d-flex.align-items-center:nth-of-type(2) > div.btn-group.btn-group-sm > button.btn.btn-success:nth-of-type(1)",
+        "div.d-flex.justify-content-between:nth-of-type(1) > div.d-flex.align-items-center:nth-of-type(2) > a.btn.btn-primary"
+      ],
+      "fix": "raise the label to the body size or a step above; drop uppercase on small labels",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-TM03-7735",
+      "case": "TM-03",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "An animation loops forever",
+      "where": [
+        "/school · 390x844 · dark"
+      ],
+      "measured": "div.swal2-popup.swal2-modal > div.swal2-actions:nth-of-type(6) > div.swal2-loader: swal2-rotate-loading, 1500 ms per loop",
+      "expected": "anything that moves for over 5 s can be paused (WCAG 2.2.2)",
+      "evidence": [
+        "div.swal2-popup.swal2-modal > div.swal2-actions:nth-of-type(6) > div.swal2-loader"
+      ],
+      "fix": "give it a pause control, stop it after a few loops, or make it a state change",
+      "standard": "WCAG 2.2.2",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-TM09-9910",
+      "case": "TM-09",
+      "severity": "warn",
+      "basis": "measured",
+      "title": "transition: all",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "8 element(s)",
+      "expected": "list the properties that change",
+      "evidence": [],
+      "fix": "name the properties (color, background-color, transform, opacity)",
+      "standard": "STD-easing-duration-17",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-EN09-0433",
+      "case": "EN-09",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Before launch: share image, favicon or indexing",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "missing a share image (og:image), a meta description",
+      "expected": "a public page has a share image, a favicon and a description; noindex only on drafts",
+      "evidence": [],
+      "fix": null,
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-IN08-2014",
+      "case": "IN-08",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Controls placed outside the page box",
+      "where": [
+        "/admin_monitor · 390x844 · dark",
+        "/ · 390x844 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "div.wrapper > aside.main-sidebar.sidebar-dark-primary > a.brand-link.d-flex; div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar; div.input-group.input-group-sm > div.input-group-append > button.btn.btn-sidebar",
+      "expected": "a skip link that appears on focus is fine; anything else is off-canvas content",
+      "evidence": [
+        "div.wrapper > aside.main-sidebar.sidebar-dark-primary > a.brand-link.d-flex",
+        "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > input.form-control.form-control-sidebar",
+        "div.input-group.input-group-sm > div.input-group-append > button.btn.btn-sidebar"
+      ],
+      "fix": "Tab to it and confirm it appears",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS02-4691",
+      "case": "MS-02",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Two text typefaces",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark"
+      ],
+      "measured": "Kanit on 23 element(s); Prompt on 7 element(s); SFMono-Regular on 2 element(s) (mono)",
+      "expected": "one family for the interface, plus a mono for code; a second text face only with a named job, such as display headings on a marketing page (DC-L02-03; quality.md Q3: one or two typefaces)",
+      "evidence": [
+        "div.col-lg-5.text-white:nth-of-type(1) > div:nth-of-type(1) > p.mb-3",
+        "div.d-flex.align-items-center:nth-of-type(1) > div:nth-of-type(2) > span.badge.px-2",
+        "ul.list-unstyled.mb-0 > li:nth-of-type(2) > code.text-white.font-weight-bold:nth-of-type(1)",
+        "div.container > div.text-center.mb-4:nth-of-type(1) > p.text-muted.small",
+        "div.container > div.text-center.mb-4:nth-of-type(1) > h3.font-weight-bold.text-dark"
+      ],
+      "fix": "keep the second face only if it has a named job (display headings, a marketing page); inside the product, one family is the default",
+      "standard": "DC-L02-03",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-6671",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.09:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#eff6ff on #ffffff, 12.4 px, 6 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.p-3.rounded:nth-of-type(2) > ul.list-unstyled.mb-0 > li:nth-of-type(1)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-4476",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.15:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#e0f2fe on #ffffff, 11.2 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.d-flex.align-items-center:nth-of-type(1) > div:nth-of-type(2) > span.badge.px-2"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-3511",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.1:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark"
+      ],
+      "measured": "#99f6e4 on #dcf4f2, 11.2 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.tw-hero-info:nth-of-type(2) > div.tw-hero-badges > span.tw-hero-badge.accent:nth-of-type(2)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-3034",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.22:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#dbeafe on #ffffff, 14.4 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.col-lg-5.text-white:nth-of-type(1) > div:nth-of-type(1) > p.mb-3"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-2780",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.42:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#bfdbfe on #ffffff, 13.3 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div:nth-of-type(1) > div.p-3.rounded:nth-of-type(2) > div.font-weight-bold.mb-2"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-5410",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.48:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#cbd5e1 on #ffffff, 13 px, 11 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "li.nav-item.menu-open:nth-of-type(1) > a.nav-link.d-flex > span.text-truncate:nth-of-type(1)",
+        "a.nav-link > p.d-flex.align-items-center > span.sidebar-link-text",
+        "div.col-lg-5.text-white:nth-of-type(1) > div.pt-3:nth-of-type(2) > div.small:nth-of-type(2)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-8867",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.49:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark"
+      ],
+      "measured": "#c7d2fe on #ffffff, 11.2 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.tw-hero-info:nth-of-type(2) > div.tw-hero-badges > span.tw-hero-badge:nth-of-type(1)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-9504",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1.73:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark"
+      ],
+      "measured": "#bdc6d0 on #ffffff, 15.5 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.row.align-items-center > div.col-lg-4.text-lg-right:nth-of-type(2) > a.btn.btn-outline-light"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-1282",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1:1 is below 3.0:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark"
+      ],
+      "measured": "#ffffff on #ffffff, 24 px, 1 element(s)",
+      "expected": "3.0:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.row.align-items-center > div.col-lg-8.mb-3:nth-of-type(1) > h2.font-weight-bold.mb-1",
+        "div.d-flex.align-items-center:nth-of-type(1) > div:nth-of-type(2) > h5.font-weight-bold.mb-0"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-5464",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 1:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#ffffff on #ffffff, 14.3 px, 8 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.sidebar.pt-2:nth-of-type(1) > div.sidebar-user-card:nth-of-type(1) > div.sidebar-avatar:nth-of-type(1)",
+        "ul.list-unstyled.mb-0 > li:nth-of-type(2) > code.text-white.font-weight-bold:nth-of-type(1)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-1330",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 2.56:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#94a3b8 on #ffffff, 11.2 px, 5 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.d-flex.flex-column:nth-of-type(2) > span.sidebar-user-role:nth-of-type(2) > span.text-truncate:nth-of-type(2)",
+        "div.col-lg-5.text-white:nth-of-type(1) > div.pt-3:nth-of-type(2) > div.mt-2:nth-of-type(3)"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-6305",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 3.9:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#f87171 on #423b49, 13 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "div.sidebar-footer:nth-of-type(2) > button.sidebar-logout-btn > span"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS04-4866",
+      "case": "MS-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text contrast 4.45:1 is below 4.5:1 (background is an image or gradient: sample the pixels)",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "#94a3b8 on #333a4a, 10.9 px, 1 element(s)",
+      "expected": "4.5:1 (no rounding up: 4.49 fails)",
+      "evidence": [
+        "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+      ],
+      "fix": "darken the text or lighten the surface with a token pair that passes; check the same pair in dark mode",
+      "standard": "WCAG 1.4.3",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS07-6394",
+      "case": "MS-07",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Wrapped text with tight line height",
+      "where": [
+        "/admin_monitor · 390x844 · dark",
+        "/register · 390x844 · dark"
+      ],
+      "measured": "div.d-flex.justify-content-between:nth-of-type(1) > div:nth-of-type(1) > h5.m-0.font-weight-bold: line height 1.2x its size over several lines",
+      "expected": "at least 1.3x for body text; 1.5x survives WCAG 1.4.12",
+      "evidence": [
+        "div.d-flex.justify-content-between:nth-of-type(1) > div:nth-of-type(1) > h5.m-0.font-weight-bold",
+        "div.container > div.text-center.mb-4:nth-of-type(1) > h3.font-weight-bold.text-dark"
+      ],
+      "fix": null,
+      "standard": "WCAG 1.4.12",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS10-0747",
+      "case": "MS-10",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Image files far larger than needed",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/register · 1440x900 · dark",
+        "/register · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "a.brand-link.d-flex > div:nth-of-type(1) > img: file 700 px wide, shown 28 px",
+      "expected": "about the shown size times the pixel ratio",
+      "evidence": [
+        "a.brand-link.d-flex > div:nth-of-type(1) > img",
+        "div.d-flex.align-items-center:nth-of-type(1) > div.bg-white.rounded-circle:nth-of-type(1) > img",
+        "div.text-center.mb-4:nth-of-type(1) > div.d-inline-flex.align-items-center > img"
+      ],
+      "fix": "resize or use srcset",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-MS11-5224",
+      "case": "MS-11",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Negative margins in use",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/login · 1440x900 · dark",
+        "/login · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > div.input-group-append marginLeft -1 px",
+      "expected": "usually a workaround that overlaps neighbours",
+      "evidence": [
+        "div.px-1.mb-2:nth-of-type(2) > div.input-group.input-group-sm > div.input-group-append",
+        "div#root > div.wrapper > aside.main-sidebar.sidebar-dark-primary",
+        "div.form-group.mb-2:nth-of-type(1) > div.input-group > div.input-group-prepend"
+      ],
+      "fix": null,
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-ST01-8541",
+      "case": "ST-01",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Most controls have no :hover style",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/login · 1440x900 · dark",
+        "/school · 1440x900 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/statusplan · 1440x900 · dark"
+      ],
+      "measured": "18 of 31 have none in the stylesheets I can read",
+      "expected": "a hover cue on pointer devices (and nothing that only appears on hover)",
+      "evidence": [
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item:nth-of-type(1) > a.nav-link",
+        "ul.navbar-nav.align-items-center:nth-of-type(1) > li.nav-item.d-none:nth-of-type(2) > a.nav-link.font-weight-bold",
+        "ul.navbar-nav.ml-auto:nth-of-type(2) > li.nav-item.dropdown:nth-of-type(2) > button.nav-link.px-2",
+        "input#login_user",
+        "div.form-group.mb-3:nth-of-type(3) > div.d-flex.justify-content-between:nth-of-type(1) > button.btn.btn-link",
+        "input#login_password"
+      ],
+      "fix": "confirm by hovering a few; touch-only products can skip this",
+      "standard": null,
+      "status": "confirmed"
+    },
+    {
+      "id": "M-ST04-1894",
+      "case": "ST-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text is cut with an ellipsis",
+      "where": [
+        "/admin_monitor · 1440x900 · dark",
+        "/admin_monitor · 390x844 · dark",
+        "/editprofile · 1440x900 · dark",
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark",
+        "/school · 1440x900 · dark",
+        "/school · 390x844 · dark",
+        "/sendplan · 1440x900 · dark",
+        "/sendplan · 390x844 · dark",
+        "/statusplan · 1440x900 · dark",
+        "/statusplan · 390x844 · dark"
+      ],
+      "measured": "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small: 'สพม.พิษณุโลก อุตรดิตถ์' needs 137 px, has 137 px",
+      "expected": "intentional, with the full text reachable (title, tooltip, expand)",
+      "evidence": [
+        "a.brand-link.d-flex > div.brand-text.d-flex:nth-of-type(2) > small"
+      ],
+      "fix": "confirm the full value can be read elsewhere",
+      "standard": "WCAG 1.4.4",
+      "status": "confirmed"
+    },
+    {
+      "id": "M-ST04-1894",
+      "case": "ST-04",
+      "severity": "info",
+      "basis": "measured",
+      "title": "Text is cut with an ellipsis",
+      "where": [
+        "/ · 1440x900 · dark",
+        "/ · 390x844 · dark"
+      ],
+      "measured": "div.tw-hero-left:nth-of-type(1) > div.tw-hero-info:nth-of-type(2) > h2.tw-hero-title: 'สวัสดีตอนเช้า, คุณครู' needs 201 px, has 201 px",
+      "expected": "intentional, with the full text reachable (title, tooltip, expand)",
+      "evidence": [
+        "div.tw-hero-left:nth-of-type(1) > div.tw-hero-info:nth-of-type(2) > h2.tw-hero-title"
+      ],
+      "fix": "confirm the full value can be read elsewhere",
+      "standard": "WCAG 1.4.4",
+      "status": "confirmed"
+    }
+  ]
+}

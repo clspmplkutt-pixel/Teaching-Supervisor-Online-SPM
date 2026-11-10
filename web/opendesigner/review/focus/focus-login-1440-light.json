@@ -1,0 +1,396 @@
+{
+  "kind": "focus",
+  "url": "http://localhost:5174/login",
+  "viewport": {
+    "w": 1440,
+    "h": 900,
+    "dpr": 2
+  },
+  "media": {
+    "colorScheme": "dark",
+    "reducedMotion": false,
+    "forcedColors": false,
+    "pointer": "fine",
+    "hover": true
+  },
+  "mode": {
+    "theme": null
+  },
+  "stops": [
+    {
+      "active": true,
+      "sel": "div.form-group.mb-3:nth-of-type(3) > div.d-flex.justify-content-between:nth-of-type(1) > button.btn.btn-link",
+      "tag": "button",
+      "role": null,
+      "name": "ลืมรหัสผ่าน? (รีเซ็ตเอง)",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(0, 123, 255)",
+        "outlineOffset": "0px",
+        "boxShadow": "none",
+        "visible": false,
+        "on": null
+      },
+      "rect": {
+        "x": 1008.32,
+        "y": 333.21,
+        "w": 147.67,
+        "h": 21.06
+      },
+      "page": {
+        "x": 1008.32,
+        "y": 333.21
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 0
+    },
+    {
+      "active": true,
+      "sel": "input#login_password",
+      "tag": "input",
+      "role": null,
+      "name": "รหัสผ่าน",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(73, 80, 87)",
+        "outlineOffset": "0px",
+        "boxShadow": "rgba(79, 70, 229, 0.14) 0px 0px 0px 3px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 722.89,
+        "y": 358.15,
+        "w": 392.41,
+        "h": 36.88
+      },
+      "page": {
+        "x": 722.89,
+        "y": 358.15
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 1
+    },
+    {
+      "active": true,
+      "sel": "div.input-group:nth-of-type(2) > div.input-group-append:nth-of-type(2) > button.btn.btn-outline-secondary",
+      "tag": "button",
+      "role": null,
+      "name": "แสดงรหัสผ่าน",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(31, 45, 61)",
+        "outlineOffset": "0px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 1114.3,
+        "y": 358.15,
+        "w": 41.69,
+        "h": 36.88
+      },
+      "page": {
+        "x": 1114.3,
+        "y": 358.15
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 2
+    },
+    {
+      "active": true,
+      "sel": "select#login_level",
+      "tag": "select",
+      "role": null,
+      "name": "ระดับสิทธิ์การใช้งาน (ไม่บังคับ)",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(73, 80, 87)",
+        "outlineOffset": "0px",
+        "boxShadow": "rgba(79, 70, 229, 0.14) 0px 0px 0px 3px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 686.08,
+        "y": 436.99,
+        "w": 469.91,
+        "h": 36.88
+      },
+      "page": {
+        "x": 686.08,
+        "y": 436.99
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 3
+    },
+    {
+      "active": true,
+      "sel": "div.col-lg-7.bg-white:nth-of-type(2) > form > button.btn.btn-primary",
+      "tag": "button",
+      "role": null,
+      "name": "เข้าสู่ระบบ",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(255, 255, 255)",
+        "outlineOffset": "0px",
+        "boxShadow": "rgba(0, 0, 0, 0.075) 0px 1.9375px 3.875px 0px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 686.08,
+        "y": 497.12,
+        "w": 469.91,
+        "h": 40.75
+      },
+      "page": {
+        "x": 686.08,
+        "y": 497.12
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 4
+    },
+    {
+      "active": true,
+      "sel": "div.row.mt-3:nth-of-type(5) > div.col-sm-6.mb-2:nth-of-type(1) > a.btn.btn-outline-primary",
+      "tag": "a",
+      "role": null,
+      "name": "ลงทะเบียนบุคลากรใหม่",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(0, 123, 255)",
+        "outlineOffset": "1px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 686.08,
+        "y": 553.37,
+        "w": 227.45,
+        "h": 34.55
+      },
+      "page": {
+        "x": 686.08,
+        "y": 553.37
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 5
+    },
+    {
+      "active": true,
+      "sel": "div.row.mt-3:nth-of-type(5) > div.col-sm-6:nth-of-type(2) > button.btn.btn-outline-secondary",
+      "tag": "button",
+      "role": null,
+      "name": "ลืมรหัสผ่าน?",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(108, 117, 125)",
+        "outlineOffset": "0px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 928.53,
+        "y": 553.37,
+        "w": 227.45,
+        "h": 34.55
+      },
+      "page": {
+        "x": 928.53,
+        "y": 553.37
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 6
+    },
+    {
+      "active": true,
+      "sel": "div.row.mx-n1:nth-of-type(2) > div.col-12.col-sm-4:nth-of-type(1) > a.d-flex.flex-column",
+      "tag": "a",
+      "role": null,
+      "name": "คู่มือสำหรับครูส่งแผน & คลิปการสอน",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "auto",
+        "outlineWidth": 1,
+        "outlineColor": "rgb(229, 151, 0)",
+        "outlineOffset": "1px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 686.08,
+        "y": 654.02,
+        "w": 151.47,
+        "h": 67.86
+      },
+      "page": {
+        "x": 686.08,
+        "y": 654.02
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 7
+    },
+    {
+      "active": true,
+      "sel": "div.row.mx-n1:nth-of-type(2) > div.col-12.col-sm-4:nth-of-type(2) > a.d-flex.flex-column",
+      "tag": "a",
+      "role": null,
+      "name": "คู่มือผู้อำนวยการโรงเรียนอนุมัติ & แต่งตั้งกรรมการ",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "auto",
+        "outlineWidth": 1,
+        "outlineColor": "rgb(229, 151, 0)",
+        "outlineOffset": "1px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 845.3,
+        "y": 654.02,
+        "w": 151.47,
+        "h": 67.86
+      },
+      "page": {
+        "x": 845.3,
+        "y": 654.02
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 8
+    },
+    {
+      "active": true,
+      "sel": "div.row.mx-n1:nth-of-type(2) > div.col-12.col-sm-4:nth-of-type(3) > a.d-flex.flex-column",
+      "tag": "a",
+      "role": null,
+      "name": "คู่มือคณะกรรมการประเมินตรวจแผน & ประเมินคลิป",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "auto",
+        "outlineWidth": 1,
+        "outlineColor": "rgb(229, 151, 0)",
+        "outlineOffset": "1px",
+        "boxShadow": "none",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 1004.52,
+        "y": 654.02,
+        "w": 151.47,
+        "h": 67.86
+      },
+      "page": {
+        "x": 1004.52,
+        "y": 654.02
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 9
+    },
+    {
+      "active": true,
+      "sel": "input#login_user",
+      "tag": "input",
+      "role": null,
+      "name": "ชื่อผู้ใช้งาน / เลขประจำตัวประชาชน 13 หลัก",
+      "tabindex": null,
+      "focusVisible": true,
+      "ring": {
+        "outlineStyle": "none",
+        "outlineWidth": 0,
+        "outlineColor": "rgb(73, 80, 87)",
+        "outlineOffset": "0px",
+        "boxShadow": "rgba(79, 70, 229, 0.14) 0px 0px 0px 3px",
+        "visible": true,
+        "on": null
+      },
+      "rect": {
+        "x": 722.89,
+        "y": 258.84,
+        "w": 433.1,
+        "h": 36.88
+      },
+      "page": {
+        "x": 722.89,
+        "y": 258.84
+      },
+      "inViewport": true,
+      "obscured": {
+        "fraction": 0,
+        "by": null
+      },
+      "index": 10
+    }
+  ],
+  "tabbable": 11
+}
