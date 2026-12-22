@@ -18,6 +18,11 @@ import {
   matchIndicatorsFromCodes,
   formatThaiCountdown,
 } from '../utils/lessonPlanAi';
+import {
+  evaluatePlanEditAccess,
+  detectPlanFormWarnings,
+  inferObecGradeFromSubjectCode,
+} from '../utils/planGuardrails';
 import './SendPlan.css';
 
 const AI_COOLDOWN_STORAGE_KEY = 'lmss_ai_plan_cooldown_v1';
@@ -117,6 +122,9 @@ const SendPlan = () => {
   const [existingPlanStatus, setExistingPlanStatus] = useState('1');
   const [existingDsComment, setExistingDsComment] = useState('');
   const [existingOwnerId, setExistingOwnerId] = useState('');
+  const [existingPlanRow, setExistingPlanRow] = useState(null);
+  const [existingScoreCount, setExistingScoreCount] = useState(0);
+  const [existingOwnerProfile, setExistingOwnerProfile] = useState(null);
 
   // Step & per-step validation state (NEVER apply .was-validated on mount!)
   const [currentStep, setCurrentStep] = useState(1);
@@ -181,7 +189,6 @@ const SendPlan = () => {
 
   const draftKey = profile?.people_id ? `lmss_sendplan_draft_${profile.people_id}` : null;
   const activeRole = user?.level_id || user?.user_metadata?.role || profile?.level || 'teacher';
-  const isAdmin = activeRole === 'admin' || activeRole === 'root';
 
   // Check existing draft on mount (only for new plan)
   useEffect(() => {
@@ -428,18 +435,34 @@ const SendPlan = () => {
     let mounted = true;
     const fetchExistingPlan = async () => {
       try {
-        const { data, error } = await supabase
-          .from('tbl_sendplan')
-          .select('*')
-          .eq('planid', planid)
-          .maybeSingle();
+        const [{ data, error }, { count: scoreRowsCount }] = await Promise.all([
+          supabase.from('tbl_sendplan').select('*').eq('planid', planid).maybeSingle(),
+          supabase
+            .from('tbl_sendplan_score')
+            .select('planid', { count: 'exact', head: true })
+            .eq('planid', String(planid)),
+        ]);
         if (error) throw error;
         if (data && mounted) {
+          setExistingPlanRow(data);
+          setExistingScoreCount(Number(scoreRowsCount || 0));
           setExistingPlanFile(data.plan_file || '');
           setExistingPlanStatus(String(data.plan_status || '1'));
           setExistingDsComment(data.plan_ds_comment || '');
           setExistingOwnerId(data.people_id || '');
           setMaxCompletedStep(6);
+
+          if (data.people_id) {
+            const { data: ownerRows } = await supabase
+              .from('tbl_Users')
+              .select('people_id, prefix, name, lastname, position_id, academic_id, school, teach_subject')
+              .eq('people_id', data.people_id)
+              .limit(1);
+            if (mounted && ownerRows?.[0]) {
+              setExistingOwnerProfile(ownerRows[0]);
+            }
+          }
+
           setForm({
             teach_subject_id: data.teach_subject_id ? String(data.teach_subject_id) : '',
             grade_level_id: data.grade_level_id ? String(data.grade_level_id) : '',
@@ -623,11 +646,40 @@ const SendPlan = () => {
         const [sh, sm] = updated.teach_timestart.split(':').map(Number);
         const [eh, em] = updated.teach_timeend.split(':').map(Number);
         const diff = eh * 60 + em - (sh * 60 + sm);
-        if (diff > 0) {
+        if (diff > 0 && diff <= 480) {
           updated.teach_minute = String(diff);
         }
       }
+      // Auto-select grade level from OBEC subject code when grade_level_id is still empty
+      if (name === 'subject_code' && !prev.grade_level_id) {
+        const inferred = inferObecGradeFromSubjectCode(value);
+        if (
+          inferred &&
+          options.gradeLevel.some((g) => String(g.grade_level_id) === String(inferred.gradeId))
+        ) {
+          updated.grade_level_id = String(inferred.gradeId);
+        }
+      }
       return updated;
+    });
+  };
+
+  const handleScopeSelectChange = (fieldName, nextVal) => {
+    const cleanVal = nextVal || '';
+    setForm((prev) => {
+      if (String(prev[fieldName] || '') === String(cleanVal)) return prev;
+      const hadIndicators =
+        (Array.isArray(prev.indicators_mid) && prev.indicators_mid.length > 0) ||
+        (Array.isArray(prev.indicators_final) && prev.indicators_final.length > 0);
+      if (hadIndicators) {
+        showToast('เปลี่ยนกลุ่มสาระ/ระดับชั้นแล้ว ระบบล้างตัวชี้วัดเดิมเพื่อให้เลือกใหม่ให้ตรงชั้น', 'info');
+      }
+      return {
+        ...prev,
+        [fieldName]: cleanVal,
+        indicators_mid: [],
+        indicators_final: [],
+      };
     });
   };
 
@@ -991,14 +1043,59 @@ const SendPlan = () => {
       return;
     }
 
-    if (planid && existingOwnerId && !isAdmin && String(existingOwnerId) !== String(profile.people_id)) {
-      Swal.fire('ไม่มีสิทธิ์แก้ไข', 'ท่านสามารถแก้ไขได้เฉพาะแผนการจัดการเรียนรู้ของตนเองเท่านั้น', 'error');
+    const editAccess = evaluatePlanEditAccess({
+      plan: existingPlanRow,
+      evaluatorCount: existingScoreCount,
+      activeRole,
+      myPeopleId: profile.people_id,
+      mySchool: profile.school,
+    });
+
+    if (planid && !editAccess.canEdit) {
+      Swal.fire('ไม่สามารถแก้ไขได้', editAccess.reason || 'แผนการสอนนี้ถูกล็อกการแก้ไขแล้ว', 'warning');
       return;
     }
 
-    if (planid && !isAdmin && !['1', '3', '4'].includes(String(existingPlanStatus))) {
-      Swal.fire('ไม่สามารถแก้ไขได้', 'แผนการสอนนี้ผ่านการอนุมัติหรือเข้าสู่การประเมินแล้ว จึงถูกล็อคการแก้ไข', 'warning');
-      return;
+    // Smart Pre-Submit Guardrails: warn on common mistakes (subject code vs grade, 22:20 PM typo, stale indicators)
+    const formWarnings = detectPlanFormWarnings(form, options.gradeLevel);
+    if (formWarnings.length > 0) {
+      const warningHtml = `
+        <div class="text-left small" style="line-height: 1.65;">
+          <div class="mb-2 text-muted">ระบบตรวจพบจุดที่อาจคลาดเคลื่อน กรุณาตรวจสอบก่อนบันทึก:</div>
+          <ul class="pl-3 mb-0">
+            ${formWarnings.map((w) => `<li class="mb-1 text-dark"><strong>${w.message}</strong></li>`).join('')}
+          </ul>
+        </div>
+      `;
+      const decision = await Swal.fire({
+        title: 'ตรวจสอบความถูกต้องอีกครั้ง',
+        html: warningHtml,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'กลับไปแก้ไขให้ถูกต้อง',
+        cancelButtonText: 'ยืนยันบันทึกตามข้อมูลนี้',
+        confirmButtonColor: '#4f46e5',
+        cancelButtonColor: '#64748b',
+        reverseButtons: true,
+      });
+
+      if (decision.isConfirmed) {
+        const firstWarn = formWarnings[0];
+        if (firstWarn.step && firstWarn.step !== currentStep) {
+          setCurrentStep(firstWarn.step);
+        }
+        if (firstWarn.fieldId) {
+          window.setTimeout(() => {
+            const el = document.getElementById(firstWarn.fieldId);
+            el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            el?.focus?.();
+          }, 80);
+        }
+        return;
+      }
+      if (decision.dismiss !== Swal.DismissReason.cancel) {
+        return;
+      }
     }
 
     setSaving(true);
@@ -1030,15 +1127,23 @@ const SendPlan = () => {
           : String(existingPlanStatus || '1')
         : '1';
 
+      const ownerPeopleId = planid && existingOwnerId ? existingOwnerId : profile.people_id;
+      const ownerSchoolCode =
+        planid && existingPlanRow?.school_code ? existingPlanRow.school_code : profile.school;
+      const preserveSendDate =
+        planid &&
+        ['2', '5'].includes(String(existingPlanStatus)) &&
+        existingPlanRow?.plan_senddate;
+
       const payload = {
-        people_id: planid && existingOwnerId ? existingOwnerId : profile.people_id,
-        school_code: profile.school,
+        people_id: ownerPeopleId,
+        school_code: ownerSchoolCode,
         teach_subject_id: form.teach_subject_id,
         grade_level_id: form.grade_level_id,
         subject_type: form.subject_type,
-        edu_year: eduYear,
-        edu_term: eduTerm,
-        budget_year: budgetYear,
+        edu_year: planid && existingPlanRow?.edu_year ? existingPlanRow.edu_year : eduYear,
+        edu_term: planid && existingPlanRow?.edu_term ? existingPlanRow.edu_term : eduTerm,
+        budget_year: planid && existingPlanRow?.budget_year ? existingPlanRow.budget_year : budgetYear,
         subject_code: form.subject_code.trim(),
         subject_name: form.subject_name.trim(),
         subject_content: form.subject_content.trim(),
@@ -1065,7 +1170,7 @@ const SendPlan = () => {
         objectives_process: form.objectives_process,
         objectives_attribute: form.objectives_attribute,
         plan_file: driveUrl,
-        plan_senddate: getLocalTimestamp(),
+        plan_senddate: preserveSendDate ? existingPlanRow.plan_senddate : getLocalTimestamp(),
         plan_status: nextStatus,
         ...(String(existingPlanStatus) === '3' ? { plan_approve: '' } : {}),
       };
@@ -1102,9 +1207,17 @@ const SendPlan = () => {
         localStorage.removeItem(draftKey);
       }
 
-      const teacherPrefix = lookups?.prefix?.[profile?.prefix] || profile?.prefix || '';
-      const teacherName = `${teacherPrefix}${profile?.name || ''} ${profile?.lastname || ''}`.trim();
-      const schoolName = lookups?.school?.[profile?.school] || profile?.school_name || '';
+      // Skip LINE share dialog to Director when plan is already approved (status 2/5) or edited by a School Manager / Admin
+      if (planid && (editAccess.isSchoolManagerEdit || ['2', '5'].includes(String(existingPlanStatus)))) {
+        showToast('บันทึกการแก้ไขข้อมูลแผนการสอนเรียบร้อยแล้ว', 'success');
+        navigate('/statusplan');
+        return;
+      }
+
+      const authorProfile = existingOwnerProfile || profile;
+      const teacherPrefix = lookups?.prefix?.[authorProfile?.prefix] || authorProfile?.prefix || '';
+      const teacherName = `${teacherPrefix}${authorProfile?.name || ''} ${authorProfile?.lastname || ''}`.trim();
+      const schoolName = lookups?.school?.[authorProfile?.school] || profile?.school_name || '';
 
       const lineMsg = generateTeacherToDirectorMessage({
         teacherName,
@@ -1135,6 +1248,17 @@ const SendPlan = () => {
       setUploadStage(0);
     }
   };
+
+  const planEditAccess = evaluatePlanEditAccess({
+    plan: existingPlanRow,
+    evaluatorCount: existingScoreCount,
+    activeRole,
+    myPeopleId: profile?.people_id || '',
+    mySchool: profile?.school || '',
+  });
+  const isLockedEdit = Boolean(planid && !planEditAccess.canEdit);
+  const liveStep1Warnings = detectPlanFormWarnings(form, options.gradeLevel).filter((w) => w.step === 1);
+  const displayAuthor = planid && existingOwnerProfile ? existingOwnerProfile : profile;
 
   const renderNavActions = (stepNum) => (
     <div className="wizard-nav-actions mt-3">
@@ -1173,7 +1297,7 @@ const SendPlan = () => {
             type="submit"
             className="btn btn-success font-weight-bold px-4 shadow-sm"
             id="btn_submit"
-            disabled={saving || (planid && !isAdmin && !['1', '3', '4'].includes(String(existingPlanStatus)))}
+            disabled={saving || isLockedEdit}
           >
             {saving ? (
               <>
@@ -1205,7 +1329,6 @@ const SendPlan = () => {
   }
 
   const isRevisionMode = Boolean(planid && (String(existingPlanStatus) === '3' || existingDsComment.trim()));
-  const isLockedEdit = Boolean(planid && !isAdmin && !['1', '3', '4'].includes(String(existingPlanStatus)));
   const isStep1Validated = Boolean(validatedSteps[1]);
   const isStep3Validated = Boolean(validatedSteps[3]);
   const isStep6Validated = Boolean(validatedSteps[6]);
@@ -1257,7 +1380,23 @@ const SendPlan = () => {
           {isLockedEdit && (
             <div className="alert alert-warning border shadow-sm mb-3">
               <i className="fa-solid fa-lock mr-2"></i>
-              <strong>แผนการสอนนี้ถูกล็อคการแก้ไข:</strong> เนื่องจากแผนได้รับการอนุมัติหรืออยู่ระหว่างการประเมินของคณะกรรมการแล้ว
+              <strong>แผนการสอนนี้ถูกล็อคการแก้ไข:</strong>{' '}
+              {planEditAccess.reason || 'เนื่องจากคณะกรรมการเริ่มบันทึกผลการประเมินแล้ว'}
+            </div>
+          )}
+
+          {planid && !isLockedEdit && planEditAccess.isSchoolManagerEdit && existingOwnerProfile && (
+            <div
+              className="alert alert-info border shadow-sm mb-3 py-2 px-3 small"
+              style={{ borderRadius: '10px' }}
+            >
+              <i className="fa-solid fa-user-shield mr-2"></i>
+              กำลังแก้ไขข้อมูลแผนการสอน #{planid} ในฐานะผู้ดูแล/ผู้บริหารสถานศึกษา (เจ้าของแผน:{' '}
+              <strong>
+                {lookups.prefix[existingOwnerProfile.prefix] || ''}
+                {existingOwnerProfile.name} {existingOwnerProfile.lastname}
+              </strong>
+              )
             </div>
           )}
 
@@ -1354,24 +1493,24 @@ const SendPlan = () => {
                 <div className="col-md-6 col-lg-3 py-1">
                   <span className="text-muted">ผู้จัดทำแผน:</span>{' '}
                   <strong className="text-dark">
-                    {lookups.prefix[profile.prefix] || ''}
-                    {profile.name} {profile.lastname}
+                    {lookups.prefix[displayAuthor.prefix] || ''}
+                    {displayAuthor.name} {displayAuthor.lastname}
                   </strong>
                 </div>
                 <div className="col-md-6 col-lg-3 py-1">
                   <span className="text-muted">ตำแหน่ง/วิทยฐานะ:</span>{' '}
                   <span className="text-dark">
-                    {lookups.position[profile.position_id] || 'ครู'}
-                    {lookups.academic[profile.academic_id] ? ` (${lookups.academic[profile.academic_id]})` : ''}
+                    {lookups.position[displayAuthor.position_id] || 'ครู'}
+                    {lookups.academic[displayAuthor.academic_id] ? ` (${lookups.academic[displayAuthor.academic_id]})` : ''}
                   </span>
                 </div>
                 <div className="col-md-6 col-lg-3 py-1">
                   <span className="text-muted">สถานศึกษา:</span>{' '}
-                  <span className="text-dark">{lookups.school[profile.school] || '-'}</span>
+                  <span className="text-dark">{lookups.school[displayAuthor.school] || '-'}</span>
                 </div>
                 <div className="col-md-6 col-lg-3 py-1">
                   <span className="text-muted">กลุ่มสาระฯ:</span>{' '}
-                  <span className="text-dark">{lookups.teachSubject[profile.teach_subject] || '-'}</span>
+                  <span className="text-dark">{lookups.teachSubject[displayAuthor.teach_subject] || '-'}</span>
                 </div>
               </div>
             </div>
@@ -1579,7 +1718,7 @@ const SendPlan = () => {
                           name="teach_subject_id"
                           options={teachSubjectSelectOptions}
                           value={form.teach_subject_id}
-                          onChange={(val) => setForm((prev) => ({ ...prev, teach_subject_id: val || '' }))}
+                          onChange={(val) => handleScopeSelectChange('teach_subject_id', val)}
                           placeholder="-- เลือกกลุ่มสาระการเรียนรู้ --"
                           searchPlaceholder="พิมพ์ชื่อกลุ่มสาระ..."
                           className={isStep1Validated && !form.teach_subject_id ? 'sendplan-invalid-field rounded' : ''}
@@ -1598,7 +1737,7 @@ const SendPlan = () => {
                           name="grade_level_id"
                           options={gradeLevelSelectOptions}
                           value={form.grade_level_id}
-                          onChange={(val) => setForm((prev) => ({ ...prev, grade_level_id: val || '' }))}
+                          onChange={(val) => handleScopeSelectChange('grade_level_id', val)}
                           placeholder="-- เลือกระดับชั้น --"
                           searchPlaceholder="พิมพ์ระดับชั้น เช่น ม.1..."
                           className={isStep1Validated && !form.grade_level_id ? 'sendplan-invalid-field rounded' : ''}
@@ -1806,6 +1945,31 @@ const SendPlan = () => {
                         </div>
                       </div>
                     </div>
+
+                    {liveStep1Warnings.length > 0 && (
+                      <div
+                        className="alert alert-warning border py-2 px-3 mb-3 small"
+                        style={{ borderRadius: '10px', backgroundColor: '#fffbeb', borderColor: '#fde68a' }}
+                      >
+                        {liveStep1Warnings.map((w) => (
+                          <div key={w.code} className="d-flex align-items-center justify-content-between flex-wrap py-1" style={{ gap: '8px' }}>
+                            <span className="text-dark">
+                              <i className="fa-solid fa-triangle-exclamation text-warning mr-1"></i>
+                              <strong>แจ้งเตือนตรวจสอบ:</strong> {w.message}
+                            </span>
+                            {w.suggestedGradeId && (
+                              <button
+                                type="button"
+                                className="btn btn-xs btn-warning text-dark font-weight-bold py-0 px-2"
+                                onClick={() => handleScopeSelectChange('grade_level_id', w.suggestedGradeId)}
+                              >
+                                ปรับเป็น {w.suggestedGradeLabel}
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
 
                     <div className="row">
                       <div className="col-12">
