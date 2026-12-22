@@ -651,12 +651,12 @@ const UserDirectoryTable = ({
           <div className="row g-2 align-items-end">
             {/* Search Input */}
             <div className="col-12 col-md-6 col-lg-4">
-              <label className="form-label small text-muted mb-1">
+              <label htmlFor="fld-user-directory-table-1" className="form-label small text-muted mb-1">
                 <i className="fa-solid fa-magnifying-glass mr-1"></i>
                 ค้นหาชื่อ / นามสกุล / เลขบัตร / อีเมล / เบอร์โทร
               </label>
               <div className="input-group">
-                <input
+                <input id="fld-user-directory-table-1"
                   type="text"
                   className="form-control"
                   placeholder="พิมพ์คำค้นหา..."
@@ -780,11 +780,11 @@ const UserDirectoryTable = ({
             {/* Status Filter */}
             {showStatusFilter && (
               <div className="col-12 col-sm-6 col-md-4 col-lg-2">
-                <label className="form-label small text-muted mb-1">
+                <label htmlFor="fld-user-directory-table-101" className="form-label small text-muted mb-1">
                   <i className="fa-solid fa-circle-check mr-1"></i>
                   สถานะสิทธิ์
                 </label>
-                <select
+                <select id="fld-user-directory-table-101"
                   className="custom-select"
                   value={selectedStatus}
                   onChange={(e) => updateFilterParam('confirm_status', e.target.value)}
@@ -832,8 +832,8 @@ const UserDirectoryTable = ({
           </div>
 
           <div className="d-flex align-items-center gap-2">
-            <label className="small text-muted mb-0">แสดงหน้าละ:</label>
-            <select
+            <label htmlFor="fld-user-directory-table-2" className="small text-muted mb-0">แสดงหน้าละ:</label>
+            <select id="fld-user-directory-table-2"
               className="custom-select custom-select-sm"
               style={{ width: '82px' }}
               value={pageSize}
@@ -1304,7 +1304,7 @@ const UserDirectoryTable = ({
                           <input
                             type="text"
                             className="form-control mt-2"
-                            placeholder="ระบุรหัสผ่านอย่างน้อย 6 ตัวอักษร..."
+                            aria-label="ระบุรหัสผ่านอย่างน้อย 6 ตัวอักษร" placeholder="ระบุรหัสผ่านอย่างน้อย 6 ตัวอักษร..."
                             value={resetModal.customPassword}
                             onChange={(e) =>
                               setResetModal((p) => ({ ...p, customPassword: e.target.value }))

@@ -385,7 +385,7 @@
 }
 
 .tw-todo-count {
-  background: #ef4444;
+  background: #b91c1c;
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
@@ -521,7 +521,7 @@
 }
 
 .tw-tab-count {
-  background: #6366f1;
+  background: #4f46e5;
   color: #fff;
   font-size: 0.65rem;
   font-weight: 700;
@@ -532,7 +532,7 @@
 }
 
 .tw-tab-count.completed {
-  background: #10b981;
+  background: #047857;
 }
 
 /* ==========================================
@@ -598,8 +598,8 @@
   letter-spacing: 0.2px;
 }
 
-.tw-tag.blue { background: #eff6ff; color: #2563eb; }
-.tw-tag.green { background: #ecfdf5; color: #059669; }
+.tw-tag.blue { background: #eff6ff; color: #1d4ed8; }
+.tw-tag.green { background: #ecfdf5; color: #047857; }
 .tw-tag.purple { background: #faf5ff; color: #7c3aed; }
 
 .tw-card-title {
@@ -690,7 +690,7 @@
 }
 
 .step-dot.filled {
-  background: #10b981;
+  background: #047857;
 }
 
 .step-dot.current {
@@ -825,7 +825,7 @@
 }
 
 .tw-timeline-node.done .tw-node-circle {
-  background: #10b981;
+  background: #047857;
   border-color: #10b981;
   color: #fff;
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
@@ -1018,12 +1018,12 @@
 .tw-action-btn.danger:hover { background: #b91c1c; }
 
 .tw-action-btn.warning {
-  background: #d97706;
+  background: #b45309;
   color: #fff !important;
   border: none;
   box-shadow: 0 4px 12px -2px rgba(217, 119, 6, 0.3);
 }
-.tw-action-btn.warning:hover { background: #b45309; }
+.tw-action-btn.warning:hover { background: #92400e; }
 
 /* ==========================================
    7. EMPTY STATES
@@ -1355,7 +1355,7 @@
 
 .tw-clip-modal-close:hover {
   background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
+  color: #b91c1c;
   transform: rotate(90deg);
 }
 
@@ -1375,7 +1375,7 @@
 }
 
 .tw-clip-label i {
-  color: #dc2626;
+  color: #b91c1c;
   font-size: 1rem;
 }
 
@@ -1431,7 +1431,7 @@
 }
 
 .tw-clip-hint i {
-  color: #d97706;
+  color: #b45309;
   flex-shrink: 0;
 }
 
@@ -1526,5 +1526,16 @@
 
   .tw-clip-modal-title h3 {
     font-size: 1rem;
+  }
+}
+
+/* Phones: the year filter gets its own full-width row instead of being clipped */
+@media (max-width: 575.98px) {
+  .tw-hero-actions {
+    flex-wrap: wrap;
+  }
+  .tw-year-switcher {
+    max-width: 100%;
+    flex: 1 1 100%;
   }
 }

@@ -95,8 +95,7 @@ const PolicyNumber = () => {
               <select
                 className="form-control form-control-sm"
                 value={filterAcademic}
-                onChange={(e) => setFilterAcademic(e.target.value)}
-              >
+                onChange={(e) => setFilterAcademic(e.target.value)} aria-label="ทุกวิทยฐานะ">
                 <option value="">ทุกวิทยฐานะ</option>
                 {academicList.map((a) => (
                   <option key={a.academic_id} value={a.academic_id}>
@@ -110,8 +109,7 @@ const PolicyNumber = () => {
               <select
                 className="form-control form-control-sm"
                 value={filterSide}
-                onChange={(e) => setFilterSide(e.target.value)}
-              >
+                onChange={(e) => setFilterSide(e.target.value)} aria-label="ทุกด้านการประเมิน">
                 <option value="">ทุกด้านการประเมิน</option>
                 <option value="1">ด้านที่ 1 ด้านทักษะการจัดการเรียนรู้</option>
                 <option value="2">ด้านที่ 2 ด้านผลลัพธ์การเรียนรู้</option>

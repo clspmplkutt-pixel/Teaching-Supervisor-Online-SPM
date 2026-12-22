@@ -169,7 +169,7 @@ const Header = () => {
             {notifCount > 0 && (
               <span
                 className="badge badge-danger navbar-badge"
-                style={{ fontSize: '10px', top: '3px', right: '2px', borderRadius: '10px' }}
+                style={{ fontSize: '11px', top: '3px', right: '2px', borderRadius: '10px' }}
               >
                 {notifCount > 99 ? '99+' : notifCount}
               </span>

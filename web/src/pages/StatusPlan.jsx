@@ -13,6 +13,12 @@ import {
   getYouTubeWatchUrl,
 } from '../utils/scoreCalculator';
 import { generateTeacherToDirectorMessage, showLineShareDialog } from '../utils/lineNotifyHelper';
+import {
+  hasPlanBeenScored,
+  evaluatePlanEditAccess,
+  canReturnPlanForRevision,
+} from '../utils/planGuardrails';
+import { showToast } from '../utils/toast';
 
 const PAGE_SIZE = 15;
 
@@ -66,6 +72,8 @@ const StatusPlan = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const roleId = getRoleId(user, profile);
   const isDirector = roleId === 'directorschool';
+  const isAdminSchool = roleId === 'admin_school';
+  const isSchoolManager = isDirector || isAdminSchool;
   const myPeopleId = profile?.people_id || user?.user_metadata?.people_id || user?.email || '';
 
   const rawFilter = searchParams.get('filter') || 'all';
@@ -106,7 +114,7 @@ const StatusPlan = () => {
     let mounted = true;
 
     const loadData = async () => {
-      if (!profile && isDirector) {
+      if (!profile && isSchoolManager) {
         setLoading(false);
         return;
       }
@@ -156,7 +164,7 @@ const StatusPlan = () => {
         let plans = [];
         let schoolCode = profile?.school || '';
 
-        if (isDirector) {
+        if (isSchoolManager) {
           if (schoolCode) {
             const { data: dirPlans } = await supabase
               .from('tbl_sendplan')
@@ -193,8 +201,8 @@ const StatusPlan = () => {
           });
         }
 
-        // Enrich teacher names for Director view
-        if (isDirector && plans.length > 0) {
+        // Enrich teacher names for School Director / School Admin view
+        if (isSchoolManager && plans.length > 0) {
           const teacherIds = Array.from(new Set(plans.map((p) => p.people_id).filter(Boolean)));
           if (teacherIds.length > 0) {
             const { data: teachers } = await supabase
@@ -273,7 +281,7 @@ const StatusPlan = () => {
     return () => {
       mounted = false;
     };
-  }, [isDirector, myPeopleId, profile, profileLoading]);
+  }, [isSchoolManager, myPeopleId, profile, profileLoading]);
 
   // Filter counts across all loaded plans
   const filterCounts = useMemo(() => {
@@ -393,15 +401,96 @@ const StatusPlan = () => {
     });
   };
 
+  const handleReturnForRevision = async (row) => {
+    const scoreInfo = scoreStatsByPlan[String(row.planid)] || { evaluatorCount: 0 };
+    if (
+      !canReturnPlanForRevision({
+        plan: row,
+        evaluatorCount: scoreInfo.evaluatorCount,
+        activeRole: roleId,
+        mySchool: profile?.school || '',
+      })
+    ) {
+      Swal.fire('ไม่สามารถส่งคืนได้', 'แผนการสอนนี้มีกรรมการเริ่มประเมินแล้ว จึงไม่สามารถปลดล็อกส่งคืนได้', 'warning');
+      return;
+    }
+
+    const { value: note, isConfirmed } = await Swal.fire({
+      title: `ส่งคืนแผน #${row.planid} ให้ครูแก้ไข`,
+      html: `
+        <div class="text-left small mb-2">
+          ครูผู้สอน: <strong>${row.teacher_name || row.people_id}</strong><br/>
+          แผนการสอน: <strong>${row.subject_name_plan || row.subject_name || '-'}</strong>
+        </div>
+      `,
+      input: 'textarea',
+      inputLabel: 'ระบุรายละเอียดที่ต้องการให้ครูแก้ไข (จะแสดงให้ครูเห็นในหน้าส่งแผน)',
+      inputPlaceholder: 'เช่น ปลดล็อกให้แก้ไขระดับชั้น / เวลาสอนตามที่แจ้ง...',
+      inputValue: row.plan_ds_comment || 'ปลดล็อกให้แก้ไขข้อมูลแผนการสอนตามที่ครูแจ้ง',
+      showCancelButton: true,
+      confirmButtonText: 'ยืนยันส่งคืนให้แก้ไข',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#f59e0b',
+      inputValidator: (val) => (!String(val || '').trim() ? 'กรุณาระบุเหตุผลหรือสิ่งที่ต้องการให้แก้ไข' : null),
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      let q = supabase
+        .from('tbl_sendplan')
+        .update({
+          plan_status: '3',
+          plan_approve: '',
+          plan_ds_comment: String(note).trim(),
+        })
+        .eq('planid', row.planid);
+
+      if (roleId !== 'admin' && roleId !== 'root' && profile?.school) {
+        q = q.eq('school_code', profile.school);
+      }
+
+      const { error } = await q;
+      if (error) throw error;
+
+      setRows((prev) =>
+        prev.map((r) =>
+          r.planid === row.planid
+            ? { ...r, plan_status: '3', plan_approve: '', plan_ds_comment: String(note).trim() }
+            : r
+        )
+      );
+      showToast(`ส่งคืนแผน #${row.planid} ให้ครูแก้ไขเรียบร้อยแล้ว`, 'success');
+    } catch (err) {
+      console.error('Return plan error:', err);
+      Swal.fire('เกิดข้อผิดพลาด', err.message || 'ไม่สามารถส่งคืนแผนให้แก้ไขได้', 'error');
+    }
+  };
+
   const renderPlanActions = (row, compact = false) => {
     const status = String(row.plan_status || '');
-    const isOwner = !isDirector || String(row.people_id) === String(myPeopleId);
+    const isOwner = !isSchoolManager || String(row.people_id) === String(myPeopleId);
     const clipWatchUrl = getYouTubeWatchUrl(row.plan_clip);
+    const scoreInfo = scoreStatsByPlan[String(row.planid)] || { evaluatorCount: 0 };
+    const isUnscored = !hasPlanBeenScored(row, scoreInfo.evaluatorCount);
+    const editAccess = evaluatePlanEditAccess({
+      plan: row,
+      evaluatorCount: scoreInfo.evaluatorCount,
+      activeRole: roleId,
+      myPeopleId,
+      mySchool: profile?.school || '',
+    });
+    const allowReturn = canReturnPlanForRevision({
+      plan: row,
+      evaluatorCount: scoreInfo.evaluatorCount,
+      activeRole: roleId,
+      mySchool: profile?.school || '',
+    });
 
-    if (isDirector && !isOwner) {
+    if (isSchoolManager && !isOwner) {
       return (
         <div className={`d-flex ${compact ? 'flex-column' : 'flex-wrap'} align-items-stretch`} style={{ gap: '6px' }}>
-          {['1', '4'].includes(status) && (
+          {isDirector && ['1', '4'].includes(status) && (
             <Link
               to={`/appointment?planid=${row.planid}&from=statusplan`}
               className="btn btn-sm btn-primary font-weight-bold shadow-sm"
@@ -409,13 +498,32 @@ const StatusPlan = () => {
               <i className="fa-solid fa-clipboard-check mr-1"></i> ตรวจ/แต่งตั้งกรรมการ
             </Link>
           )}
-          {status === '2' && (
+          {isDirector && status === '2' && (
             <Link
               to={`/appointment?planid=${row.planid}&from=statusplan`}
               className="btn btn-sm btn-outline-primary font-weight-bold"
             >
               <i className="fa-solid fa-user-pen mr-1"></i> แก้ไขกรรมการ
             </Link>
+          )}
+          {editAccess.canEdit && (
+            <Link
+              to={`/sendplan?planid=${row.planid}`}
+              className="btn btn-sm btn-outline-warning text-dark font-weight-bold"
+              title="แก้ไขข้อมูลแผนการสอนให้ครูในสถานศึกษา"
+            >
+              <i className="fa-solid fa-pen-to-square mr-1"></i> แก้ไขข้อมูลแผน
+            </Link>
+          )}
+          {allowReturn && (
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary font-weight-semibold"
+              onClick={() => handleReturnForRevision(row)}
+              title="ปลดล็อกและส่งแผนกลับให้ครูแก้ไขด้วยตนเอง"
+            >
+              <i className="fa-solid fa-rotate-left mr-1"></i> ส่งคืนให้ครูแก้
+            </button>
           )}
           {['5', '6', '7'].includes(status) && row.plan_clip && (
             <Link to={`/plan_clip?planid=${row.planid}`} className="btn btn-sm btn-outline-danger font-weight-bold">
@@ -436,14 +544,25 @@ const StatusPlan = () => {
 
     return (
       <div className={`d-flex ${compact ? 'flex-column' : 'flex-wrap'} align-items-stretch`} style={{ gap: '6px' }}>
-        {/* Status 2: Prominent Primary CTA to submit teaching clip */}
+        {/* Status 2: Prominent Primary CTA to submit teaching clip + self-edit while unscored */}
         {status === '2' && (
-          <Link
-            to={`/send_clip?planid=${row.planid}`}
-            className="btn btn-sm btn-success font-weight-bold shadow-sm"
-          >
-            <i className="fa-solid fa-video mr-1"></i> แนบคลิปการสอน
-          </Link>
+          <>
+            <Link
+              to={`/send_clip?planid=${row.planid}`}
+              className="btn btn-sm btn-success font-weight-bold shadow-sm"
+            >
+              <i className="fa-solid fa-video mr-1"></i> แนบคลิปการสอน
+            </Link>
+            {isUnscored && (
+              <Link
+                to={`/sendplan?planid=${row.planid}`}
+                className="btn btn-sm btn-outline-warning text-dark font-weight-semibold"
+                title="แก้ไขข้อมูลแผนการสอน (แก้ไขได้ก่อนกรรมการเริ่มประเมิน)"
+              >
+                <i className="fa-solid fa-edit mr-1"></i> แก้ไขข้อมูลแผน
+              </Link>
+            )}
+          </>
         )}
 
         {/* Status 3: Returned for revision */}
@@ -473,12 +592,21 @@ const StatusPlan = () => {
           </>
         )}
 
-        {/* Status 5: Clip submitted, can still view/update clip before scoring starts */}
+        {/* Status 5: Clip submitted, can still view/update clip AND edit plan details before scoring starts */}
         {status === '5' && (
           <>
             <Link to={`/send_clip?planid=${row.planid}`} className="btn btn-sm btn-outline-success font-weight-bold">
               <i className="fa-solid fa-pen mr-1"></i> ดู/แก้ไขคลิป
             </Link>
+            {isUnscored && (
+              <Link
+                to={`/sendplan?planid=${row.planid}`}
+                className="btn btn-sm btn-outline-warning text-dark font-weight-semibold"
+                title="แก้ไขข้อมูลแผนการสอน (แก้ไขได้ก่อนกรรมการเริ่มประเมิน)"
+              >
+                <i className="fa-solid fa-edit mr-1"></i> แก้ไขข้อมูลแผน
+              </Link>
+            )}
             {clipWatchUrl && (
               <Link to={`/plan_clip?planid=${row.planid}`} className="btn btn-sm btn-light border text-danger">
                 <i className="fa-brands fa-youtube mr-1"></i> ดูคลิป
@@ -552,7 +680,7 @@ const StatusPlan = () => {
             <span className="badge badge-light border text-secondary font-weight-bold">
               ลำดับ #{schoolNo} (รหัส {row.planid})
             </span>
-            {isDirector && row.teacher_name && (
+            {isSchoolManager && row.teacher_name && (
               <span className="font-weight-bold text-dark">
                 <i className="fa-solid fa-chalkboard-user text-primary mr-1"></i>
                 {row.teacher_name}
@@ -606,7 +734,7 @@ const StatusPlan = () => {
           )}
 
           {/* Ready to attach clip callout */}
-          {status === '2' && !isDirector && (
+          {status === '2' && (!isSchoolManager || String(row.people_id) === String(myPeopleId)) && (
             <div
               className="p-2 px-3 rounded mb-2 d-flex align-items-center justify-content-between flex-wrap"
               style={{ backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0', gap: '8px' }}
@@ -682,7 +810,7 @@ const StatusPlan = () => {
           </span>
           <small className="d-block text-muted">#{row.planid}</small>
         </td>
-        {isDirector && (
+        {isSchoolManager && (
           <td className="align-middle">
             <strong className="text-dark">{row.teacher_name || '-'}</strong>
           </td>
@@ -745,7 +873,7 @@ const StatusPlan = () => {
               >
                 <i className="fa-brands fa-youtube"></i>
               </Link>
-            ) : status === '2' && !isDirector ? (
+            ) : status === '2' && (!isSchoolManager || String(row.people_id) === String(myPeopleId)) ? (
               <Link
                 to={`/send_clip?planid=${row.planid}`}
                 title="คลิกเพื่อแนบคลิปการสอน"
@@ -816,9 +944,9 @@ const StatusPlan = () => {
                 </span>
               </h4>
               <p className="text-muted small mb-0 mt-1">
-                {isDirector
-                  ? 'ติดตามความก้าวหน้าการส่งแผน แนบคลิปการสอน และผลการประเมินของครูในสถานศึกษา'
-                  : 'ตรวจสอบสถานะแผนการจัดการเรียนรู้ แนบลิงก์คลิปการสอน แก้ไขแผนที่ส่งกลับ และดาวน์โหลดเกียรติบัตร ว.PA'}
+                {isSchoolManager
+                  ? 'จัดการแก้ไขข้อมูลแผน ปลดล็อกส่งคืนให้ครูแก้ไข และติดตามความก้าวหน้าการประเมินของครูในสถานศึกษา'
+                  : 'ตรวจสอบสถานะแผนการจัดการเรียนรู้ แนบลิงก์คลิปการสอน แก้ไขข้อมูลแผนก่อนเริ่มประเมิน และดาวน์โหลดเกียรติบัตร ว.PA'}
               </p>
             </div>
 
@@ -858,7 +986,7 @@ const StatusPlan = () => {
 
         <div className="card-body p-4">
           {/* Latest Plan Progress Stepper for Teachers */}
-          {!isDirector && rows.length > 0 && (
+          {!isSchoolManager && rows.length > 0 && (
             <div
               className="p-3 rounded mb-4"
               style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}
@@ -913,8 +1041,9 @@ const StatusPlan = () => {
               </div>
               <input
                 type="text"
+                aria-label="ค้นหาแผนการจัดการเรียนรู้"
                 className="form-control"
-                placeholder={isDirector ? 'ค้นหาครู, วิชา, รหัสวิชา, ชื่อแผน...' : 'ค้นหาชื่อแผน, หน่วย, รหัสวิชา...'}
+                placeholder={isSchoolManager ? 'ค้นหาครู, วิชา, รหัสวิชา, ชื่อแผน...' : 'ค้นหาชื่อแผน, หน่วย, รหัสวิชา...'}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -976,7 +1105,7 @@ const StatusPlan = () => {
                   <thead className="bg-light">
                     <tr>
                       <th style={{ width: '65px' }} className="text-center">ลำดับ</th>
-                      {isDirector && <th style={{ minWidth: '150px' }}>ครูผู้สอน</th>}
+                      {isSchoolManager && <th style={{ minWidth: '150px' }}>ครูผู้สอน</th>}
                       <th style={{ minWidth: '130px' }}>กลุ่มสาระ / ชั้น</th>
                       <th>แผนการจัดการเรียนรู้ / รายวิชา</th>
                       <th className="text-center">ปีการศึกษา</th>

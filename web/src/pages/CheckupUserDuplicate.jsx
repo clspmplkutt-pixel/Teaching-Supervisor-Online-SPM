@@ -276,7 +276,7 @@ const CheckupUserDuplicate = () => {
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="ค้นหาเลขบัตรประชาชน, ชื่อ-นามสกุล, โรงเรียน หรือ ID..."
+                      aria-label="ค้นหาเลขบัตรประชาชน, ชื่อ-นามสกุล, โรงเรียน หรือ ID" placeholder="ค้นหาเลขบัตรประชาชน, ชื่อ-นามสกุล, โรงเรียน หรือ ID..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />

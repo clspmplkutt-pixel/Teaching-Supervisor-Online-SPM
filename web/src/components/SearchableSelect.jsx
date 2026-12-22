@@ -18,6 +18,7 @@ const SearchableSelect = ({
   name = '',
   id = '',
   className = '',
+  ariaLabel = '',
 }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -61,11 +62,12 @@ const SearchableSelect = ({
   };
 
   return (
-    <div ref={wrapperRef} className={`position-relative ${className}`} id={id}>
+    <div ref={wrapperRef} className={`position-relative ${className}`} id={id || undefined}>
       {/* Hidden input for native HTML5 required form validation */}
       {required && (
         <input
           tabIndex={-1}
+          aria-hidden="true"
           autoComplete="off"
           style={{
             opacity: 0,
@@ -84,6 +86,8 @@ const SearchableSelect = ({
 
       <div
         role="combobox"
+        aria-haspopup="listbox"
+        aria-label={ariaLabel || placeholder}
         aria-expanded={open}
         tabIndex={disabled ? -1 : 0}
         onClick={() => !disabled && setOpen((prev) => !prev)}
@@ -111,8 +115,9 @@ const SearchableSelect = ({
           {clearable && selectedOption && !disabled && (
             <button
               type="button"
-              className="btn btn-link p-0 text-muted"
-              style={{ lineHeight: 1 }}
+              className="btn btn-link p-0 text-muted d-inline-flex align-items-center justify-content-center"
+              style={{ lineHeight: 1, minWidth: '28px', minHeight: '28px' }}
+              aria-label="ล้างค่าที่เลือก"
               onClick={(e) => {
                 e.stopPropagation();
                 handleSelect('');

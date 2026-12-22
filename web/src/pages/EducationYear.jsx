@@ -262,7 +262,7 @@ const EducationYear = () => {
               <input
                 type="text"
                 className="form-control border-left-0"
-                placeholder="ค้นหาปีการศึกษา..."
+                aria-label="ค้นหาปีการศึกษา" placeholder="ค้นหาปีการศึกษา..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -389,10 +389,10 @@ const EducationYear = () => {
                 <div className="modal-body">
                   <div className="row">
                     <div className="col-md-7 form-group mb-3">
-                      <label className="form-label">
+                      <label htmlFor="fld-education-year-1" className="form-label">
                         ปีการศึกษา (พ.ศ.) <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-education-year-1"
                         type="text"
                         maxLength="4"
                         className="form-control"
@@ -408,10 +408,10 @@ const EducationYear = () => {
                       />
                     </div>
                     <div className="col-md-5 form-group mb-3">
-                      <label className="form-label">
+                      <label htmlFor="fld-education-year-2" className="form-label">
                         ภาคเรียนที่ <span className="text-danger">*</span>
                       </label>
-                      <select
+                      <select id="fld-education-year-2"
                         className="custom-select"
                         value={modal.form.section}
                         onChange={(e) =>
@@ -429,10 +429,10 @@ const EducationYear = () => {
 
                   <div className="row">
                     <div className="col-md-6 form-group mb-3">
-                      <label className="form-label">
+                      <label htmlFor="fld-education-year-3" className="form-label">
                         วันเปิดภาคเรียน (ค.ศ.) <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-education-year-3"
                         type="date"
                         className="form-control"
                         value={modal.form.date_start}
@@ -446,10 +446,10 @@ const EducationYear = () => {
                       />
                     </div>
                     <div className="col-md-6 form-group mb-0">
-                      <label className="form-label">
+                      <label htmlFor="fld-education-year-4" className="form-label">
                         วันปิดภาคเรียน (ค.ศ.) <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-education-year-4"
                         type="date"
                         className="form-control"
                         value={modal.form.date_end}

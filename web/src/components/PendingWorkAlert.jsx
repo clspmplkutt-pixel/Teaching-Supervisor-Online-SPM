@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotificationContext } from '../contexts/NotificationContext';
@@ -11,18 +11,14 @@ const PendingWorkAlert = () => {
   const { user } = useAuth();
   const notif = useNotificationContext();
   const location = useLocation();
-  const [isDismissed, setIsDismissed] = useState(false);
-
   const sessionKey = `dismissed_pending_alert_${user?.id || user?.email || 'guest'}`;
-
-  useEffect(() => {
-    if (sessionStorage.getItem(sessionKey) === 'true') {
-      setIsDismissed(true);
-    }
-  }, [sessionKey]);
+  const [dismissedKey, setDismissedKey] = useState(() =>
+    sessionStorage.getItem(sessionKey) === 'true' ? sessionKey : ''
+  );
+  const isDismissed = dismissedKey === sessionKey || sessionStorage.getItem(sessionKey) === 'true';
 
   const handleDismiss = () => {
-    setIsDismissed(true);
+    setDismissedKey(sessionKey);
     sessionStorage.setItem(sessionKey, 'true');
   };
 
@@ -86,9 +82,11 @@ const PendingWorkAlert = () => {
           </Link>
           <button
             type="button"
-            className="btn btn-link text-muted p-1"
+            className="btn btn-link text-muted p-1 d-inline-flex align-items-center justify-content-center"
+            style={{ minWidth: '32px', minHeight: '32px' }}
             onClick={handleDismiss}
             title="ซ่อนการแจ้งเตือนชั่วคราว"
+            aria-label="ซ่อนการแจ้งเตือนนี้"
           >
             <i className="fa-solid fa-xmark"></i>
           </button>
@@ -99,7 +97,7 @@ const PendingWorkAlert = () => {
 
   if (roleId === 'directorschool' && directorPendingCount > 0) {
     return renderBanner({
-      accent: '#d97706',
+      accent: '#b45309',
       bg: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
       textColor: '#92400e',
       icon: 'fa-file-signature',
@@ -125,7 +123,7 @@ const PendingWorkAlert = () => {
 
   if (teacherNeedClipCount > 0) {
     return renderBanner({
-      accent: '#0284c7',
+      accent: '#0369a1',
       bg: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)',
       textColor: '#075985',
       icon: 'fa-video',
@@ -151,7 +149,7 @@ const PendingWorkAlert = () => {
 
   if (adminPendingUsersCount > 0) {
     return renderBanner({
-      accent: '#059669',
+      accent: '#047857',
       bg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
       textColor: '#065f46',
       icon: 'fa-user-check',

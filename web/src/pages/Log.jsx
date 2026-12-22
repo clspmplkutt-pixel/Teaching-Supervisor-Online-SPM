@@ -110,12 +110,12 @@ const Log = () => {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="ค้นหาชื่อผู้ใช้, IP, บราวเซอร์..."
+                  aria-label="ค้นหาชื่อผู้ใช้, IP, บราวเซอร์" placeholder="ค้นหาชื่อผู้ใช้, IP, บราวเซอร์..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
                 <div className="input-group-append">
-                  <button className="btn btn-primary font-weight-bold" type="submit">
+                  <button className="btn btn-primary font-weight-bold" type="submit" aria-label="ค้นหา">
                     <i className="fa-solid fa-magnifying-glass"></i>
                   </button>
                 </div>
@@ -129,8 +129,7 @@ const Log = () => {
                 onChange={(e) => {
                   setFilterLevel(e.target.value);
                   setPage(1);
-                }}
-              >
+                }} aria-label="ทุกระดับผู้ใช้งาน">
                 <option value="">ทุกระดับผู้ใช้งาน</option>
                 <option value="admin">ผู้ดูแลระบบ (admin)</option>
                 <option value="directorschool">ผู้อำนวยการโรงเรียน</option>

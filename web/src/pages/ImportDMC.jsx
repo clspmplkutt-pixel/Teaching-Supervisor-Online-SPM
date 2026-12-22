@@ -312,8 +312,8 @@ const ImportDMC = () => {
               <form onSubmit={handleSubmit}>
                 <div className="row">
                   <div className="mb-3 col-6">
-                    <label className="font-weight-bold small text-muted">ปีการศึกษา (พ.ศ.):</label>
-                    <input
+                    <label htmlFor="fld-import-d-m-c-1" className="font-weight-bold small text-muted">ปีการศึกษา (พ.ศ.):</label>
+                    <input id="fld-import-d-m-c-1"
                       type="number"
                       className="form-control"
                       placeholder="เช่น 2567"
@@ -324,8 +324,8 @@ const ImportDMC = () => {
                     />
                   </div>
                   <div className="mb-3 col-6">
-                    <label className="font-weight-bold small text-muted">รอบการรายงาน:</label>
-                    <select
+                    <label htmlFor="fld-import-d-m-c-2" className="font-weight-bold small text-muted">รอบการรายงาน:</label>
+                    <select id="fld-import-d-m-c-2"
                       className="form-control"
                       value={dmcRound}
                       onChange={(e) => setDmcRound(e.target.value)}

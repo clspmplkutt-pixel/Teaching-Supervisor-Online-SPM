@@ -207,8 +207,7 @@ const Indicators = () => {
                 onChange={(e) => {
                   setCurrentPage(1);
                   updateParams({ teach_subject_id: e.target.value, grade_level_id: gradeLevelId, indicator_id: indicatorId });
-                }}
-              >
+                }} aria-label="ทุกกลุ่มสาระการเรียนรู้">
                 <option value="">ทุกกลุ่มสาระการเรียนรู้</option>
                 {teachSubjects.map((row) => (
                   <option key={row.teach_subject_id} value={row.teach_subject_id}>{row.teach_subject}</option>
@@ -223,8 +222,7 @@ const Indicators = () => {
                 onChange={(e) => {
                   setCurrentPage(1);
                   updateParams({ teach_subject_id: teachSubjectId, grade_level_id: e.target.value, indicator_id: indicatorId });
-                }}
-              >
+                }} aria-label="ทุกระดับชั้น">
                 <option value="">ทุกระดับชั้น</option>
                 {gradeLevels.map((row) => (
                   <option key={row.grade_level_id} value={row.grade_level_id}>{row.grade_level_name}</option>
@@ -239,8 +237,7 @@ const Indicators = () => {
                 onChange={(e) => {
                   setCurrentPage(1);
                   updateParams({ teach_subject_id: teachSubjectId, grade_level_id: gradeLevelId, indicator_id: e.target.value });
-                }}
-              >
+                }} aria-label="ทุกประเภทตัวชี้วัด">
                 <option value="">ทุกประเภทตัวชี้วัด</option>
                 {indicatorTypes.map((row) => (
                   <option key={row.indicator_id} value={row.indicator_id}>{row.indicator_name}</option>
@@ -252,7 +249,7 @@ const Indicators = () => {
               <input
                 type="text"
                 className="form-control form-control-sm"
-                placeholder="ค้นหารายละเอียดตัวชี้วัด..."
+                aria-label="ค้นหารายละเอียดตัวชี้วัด" placeholder="ค้นหารายละเอียดตัวชี้วัด..."
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);

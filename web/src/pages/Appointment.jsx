@@ -85,7 +85,7 @@ const Appointment = ({ readOnly = false }) => {
         }
 
         const [teacherRes, prefixRes, positionRes, academicRes, schoolRes, teachRes, gradeRes, competencyRes, abilityRes, desirableRes, indicatorRes] = await Promise.all([
-          supabase.from('tbl_Users').select('*').eq('people_id', planData.people_id).maybeSingle(),
+          supabase.from('tbl_Users').select('*').eq('people_id', planData.people_id).order('id', { ascending: false }).limit(1),
           supabase.from('tbl_system_prefix').select('prefix_id, prefix'),
           supabase.from('tbl_system_PersonPositionType').select('position_id, position_name'),
           supabase.from('tbl_system_Academic_Standing').select('academic_id, academic_standing'),
@@ -271,7 +271,7 @@ const Appointment = ({ readOnly = false }) => {
 
         if (mounted) {
           setPlan(planData);
-          setTeacher(teacherRes.data || null);
+          setTeacher(teacherRes.data?.[0] || null);
           setLookups({
             prefix: prefixMap,
             position: positionMap,

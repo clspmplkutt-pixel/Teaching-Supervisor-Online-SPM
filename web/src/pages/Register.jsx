@@ -339,6 +339,7 @@ const Register = () => {
         phone: formData.phone.trim(),
         email: formData.email.trim(),
         level,
+        status: '1',
         register_isConfirm: 1,
         register_date: new Date().toISOString(),
       };
@@ -567,16 +568,15 @@ const Register = () => {
 
                   <div className="row">
                     <div className="col-md-3 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-101" className="small font-weight-bold text-dark">
                         คำนำหน้า <span className="text-danger">*</span>
                       </label>
-                      <select
+                      <select id="fld-register-101"
                         name="prefix"
                         className="custom-select form-control"
                         value={formData.prefix}
                         onChange={handleChange}
-                        required
-                      >
+                        required aria-label="เลือก">
                         <option value="">-- เลือก --</option>
                         {options.prefixes.map((opt) => (
                           <option key={opt.prefix_id || opt.id} value={opt.prefix_id || opt.id}>
@@ -586,28 +586,28 @@ const Register = () => {
                       </select>
                     </div>
                     <div className="col-md-4 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-102" className="small font-weight-bold text-dark">
                         ชื่อ <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-register-102"
                         type="text"
                         name="name"
                         className="form-control"
-                        placeholder="ชื่อภาษาไทย (ไม่ต้องระบุคำนำหน้า)"
+                        aria-label="ชื่อภาษาไทย (ไม่ต้องระบุคำนำหน้า)" placeholder="ชื่อภาษาไทย (ไม่ต้องระบุคำนำหน้า)"
                         value={formData.name}
                         onChange={handleChange}
                         required
                       />
                     </div>
                     <div className="col-md-5 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-103" className="small font-weight-bold text-dark">
                         นามสกุล <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-register-103"
                         type="text"
                         name="lastname"
                         className="form-control"
-                        placeholder="นามสกุลภาษาไทย"
+                        aria-label="นามสกุลภาษาไทย" placeholder="นามสกุลภาษาไทย"
                         value={formData.lastname}
                         onChange={handleChange}
                         required
@@ -617,16 +617,15 @@ const Register = () => {
 
                   <div className="row">
                     <div className="col-lg-3 col-md-4 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-104" className="small font-weight-bold text-dark">
                         เพศ <span className="text-danger">*</span>
                       </label>
-                      <select
+                      <select id="fld-register-104"
                         name="gender"
                         className="custom-select form-control"
                         value={formData.gender}
                         onChange={handleChange}
-                        required
-                      >
+                        required aria-label="เลือกเพศ">
                         <option value="">-- เลือกเพศ --</option>
                         {options.genders.map((opt) => (
                           <option key={opt.gender_id || opt.id} value={opt.gender_id || opt.id}>
@@ -673,16 +672,15 @@ const Register = () => {
                     </div>
 
                     <div className="col-lg-4 col-md-12 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-105" className="small font-weight-bold text-dark">
                         วุฒิการศึกษาสูงสุด <span className="text-danger">*</span>
                       </label>
-                      <select
+                      <select id="fld-register-105"
                         name="edu_level"
                         className="custom-select form-control"
                         value={formData.edu_level}
                         onChange={handleChange}
-                        required
-                      >
+                        required aria-label="เลือกวุฒิการศึกษา">
                         <option value="">-- เลือกวุฒิการศึกษา --</option>
                         {options.eduLevels.map((opt) => (
                           <option
@@ -698,28 +696,28 @@ const Register = () => {
 
                   <div className="row">
                     <div className="col-md-6 mb-3 mb-md-0">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-106" className="small font-weight-bold text-dark">
                         เบอร์โทรศัพท์ติดต่อ <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-register-106"
                         type="tel"
                         name="phone"
                         className="form-control"
-                        placeholder="เช่น 0812345678"
+                        aria-label="เช่น 0812345678" placeholder="เช่น 0812345678"
                         value={formData.phone}
                         onChange={handleChange}
                         required
                       />
                     </div>
                     <div className="col-md-6">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-107" className="small font-weight-bold text-dark">
                         อีเมล (Email) <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-register-107"
                         type="email"
                         name="email"
                         className="form-control"
-                        placeholder="example@school.ac.th"
+                        aria-label="example@school.ac.th" placeholder="example@school.ac.th"
                         value={formData.email}
                         onChange={handleChange}
                         required
@@ -736,16 +734,15 @@ const Register = () => {
 
                   <div className="row">
                     <div className="col-md-4 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-108" className="small font-weight-bold text-dark">
                         ประเภทบุคลากร <span className="text-danger">*</span>
                       </label>
-                      <select
+                      <select id="fld-register-108"
                         name="persontype_id"
                         className="custom-select form-control"
                         value={formData.persontype_id}
                         onChange={handleChange}
-                        required
-                      >
+                        required aria-label="ประเภทบุคลากร">
                         <option value="">-- ประเภทบุคลากร --</option>
                         {options.personTypes.map((opt) => (
                           <option
@@ -759,16 +756,15 @@ const Register = () => {
                     </div>
 
                     <div className="col-md-4 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-109" className="small font-weight-bold text-dark">
                         ตำแหน่ง <span className="text-danger">*</span>
                       </label>
-                      <select
+                      <select id="fld-register-109"
                         name="position_id"
                         className="custom-select form-control"
                         value={formData.position_id}
                         onChange={handleChange}
-                        required
-                      >
+                        required aria-label="เลือกตำแหน่ง">
                         <option value="">-- เลือกตำแหน่ง --</option>
                         {options.positions.map((opt) => (
                           <option key={opt.position_id || opt.id} value={opt.position_id || opt.id}>
@@ -779,16 +775,15 @@ const Register = () => {
                     </div>
 
                     <div className="col-md-4 mb-3">
-                      <label className="small font-weight-bold text-dark">
+                      <label htmlFor="fld-register-110" className="small font-weight-bold text-dark">
                         วิทยฐานะ <span className="text-danger">*</span>
                       </label>
-                      <select
+                      <select id="fld-register-110"
                         name="academic_id"
                         className="custom-select form-control"
                         value={formData.academic_id}
                         onChange={handleChange}
-                        required
-                      >
+                        required aria-label="เลือกวิทยฐานะ">
                         <option value="">-- เลือกวิทยฐานะ --</option>
                         {options.academics.map((opt) => (
                           <option key={opt.academic_id || opt.id} value={opt.academic_id || opt.id}>
@@ -836,16 +831,15 @@ const Register = () => {
 
                     <div className="row">
                       <div className="col-md-4 mb-3">
-                        <label className="small font-weight-bold text-dark">
+                        <label htmlFor="fld-register-111" className="small font-weight-bold text-dark">
                           กลุ่มสาระการเรียนรู้ <span className="text-danger">*</span>
                         </label>
-                        <select
+                        <select id="fld-register-111"
                           name="teach_subject"
                           className="custom-select form-control"
                           value={formData.teach_subject}
                           onChange={handleChange}
-                          required={!isNonTeachingPosition}
-                        >
+                          required={!isNonTeachingPosition} aria-label="เลือกกลุ่มสาระ">
                           <option value="">-- เลือกกลุ่มสาระ --</option>
                           {options.studyGroups.map((opt) => (
                             <option
@@ -859,25 +853,24 @@ const Register = () => {
                       </div>
 
                       <div className="col-md-4 mb-3">
-                        <label className="small font-weight-bold text-dark">บทบาทหัวหน้ากลุ่มสาระ</label>
-                        <select
+                        <label htmlFor="fld-register-112" className="small font-weight-bold text-dark">บทบาทหัวหน้ากลุ่มสาระ</label>
+                        <select id="fld-register-112"
                           name="headDepartment"
                           className="custom-select form-control"
                           value={formData.headDepartment}
-                          onChange={handleChange}
-                        >
+                          onChange={handleChange} aria-label="ไม่ได้เป็นหัวหน้ากลุ่มสาระ">
                           <option value="0">ไม่ได้เป็นหัวหน้ากลุ่มสาระ</option>
                           <option value="1">เป็นหัวหน้ากลุ่มสาระการเรียนรู้</option>
                         </select>
                       </div>
 
                       <div className="col-md-4 mb-3">
-                        <label className="small font-weight-bold text-dark">รายวิชาที่สอนหลัก</label>
-                        <input
+                        <label htmlFor="fld-register-113" className="small font-weight-bold text-dark">รายวิชาที่สอนหลัก</label>
+                        <input id="fld-register-113"
                           type="text"
                           name="teach_subject_name"
                           className="form-control"
-                          placeholder="เช่น คณิตศาสตร์พื้นฐาน, ภาษาไทย"
+                          aria-label="เช่น คณิตศาสตร์พื้นฐาน, ภาษาไทย" placeholder="เช่น คณิตศาสตร์พื้นฐาน, ภาษาไทย"
                           value={formData.teach_subject_name}
                           onChange={handleChange}
                         />

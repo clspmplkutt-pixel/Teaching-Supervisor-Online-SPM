@@ -205,9 +205,9 @@ const ChangePosition = () => {
                     <form onSubmit={handleSearch} className="mb-4">
                         <div className="row align-items-end">
                             <div className="col-md-6 col-lg-5">
-                                <label className="font-weight-bold small text-muted">ค้นหาผู้ใช้งาน (ชื่อ, นามสกุล หรือเลขประจำตัวประชาชน):</label>
+                                <label htmlFor="fld-change-position-1" className="font-weight-bold small text-muted">ค้นหาผู้ใช้งาน (ชื่อ, นามสกุล หรือเลขประจำตัวประชาชน):</label>
                                 <div className="input-group">
-                                    <input
+                                    <input id="fld-change-position-1"
                                         type="text"
                                         className="form-control"
                                         placeholder="เช่น สมชาย, 1659900..."
@@ -310,8 +310,8 @@ const ChangePosition = () => {
                                 <form onSubmit={handleChangePosition}>
                                     <div className="row">
                                         <div className="col-md-4 mb-3">
-                                            <label className="font-weight-bold small">ตำแหน่งใหม่ (position_id):</label>
-                                            <select
+                                            <label htmlFor="fld-change-position-2" className="font-weight-bold small">ตำแหน่งใหม่ (position_id):</label>
+                                            <select id="fld-change-position-2"
                                                 className="form-control"
                                                 value={newPositionId}
                                                 onChange={handlePositionChange}
@@ -327,8 +327,8 @@ const ChangePosition = () => {
                                         </div>
 
                                         <div className="col-md-4 mb-3">
-                                            <label className="font-weight-bold small">ประเภทบุคลากร (persontype_id):</label>
-                                            <select
+                                            <label htmlFor="fld-change-position-3" className="font-weight-bold small">ประเภทบุคลากร (persontype_id):</label>
+                                            <select id="fld-change-position-3"
                                                 className="form-control"
                                                 value={newPersonTypeId}
                                                 onChange={(e) => setNewPersonTypeId(e.target.value)}
@@ -343,8 +343,8 @@ const ChangePosition = () => {
                                         </div>
 
                                         <div className="col-md-4 mb-3">
-                                            <label className="font-weight-bold small text-primary">สิทธิ์การเข้าใช้งานระบบ (level):</label>
-                                            <select
+                                            <label htmlFor="fld-change-position-4" className="font-weight-bold small text-primary">สิทธิ์การเข้าใช้งานระบบ (level):</label>
+                                            <select id="fld-change-position-4"
                                                 className="form-control"
                                                 value={newLevel}
                                                 onChange={(e) => setNewLevel(e.target.value)}

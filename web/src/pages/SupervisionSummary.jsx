@@ -3,13 +3,14 @@ import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import { calculatePlanScoreFromRows, getQualityBadge } from '../utils/scoreCalculator';
+import { fetchAllRows } from '../utils/supabasePagination';
 
 const SupervisionSummary = () => {
   const [activeTab, setActiveTab] = useState('live'); // 'live' | 'research'
   const [loading, setLoading] = useState(true);
   const [plans, setPlans] = useState([]);
   const [scores, setScores] = useState([]);
-  const [schools, setSchools] = useState([]);
+  const [, setSchools] = useState([]);
   const [subjects, setSubjects] = useState([]);
   const [models, setModels] = useState([]);
   const [selectedYear, setSelectedYear] = useState('ALL');
@@ -57,8 +58,14 @@ const SupervisionSummary = () => {
     setLoading(true);
     try {
       const [plansRes, scoresRes, schoolsRes, subjectsRes, modelsRes] = await Promise.all([
-        supabase.from('tbl_sendplan').select('planid, people_id, school_code, teach_subject_id, grade_level_id, edu_year, edu_term, subject_code, subject_name, subject_name_plan, learning_model, plan_status, plan_clip, plan_file, plan_senddate'),
-        supabase.from('tbl_sendplan_score').select('planid, policy_id, score, score_weight, supervision'),
+        fetchAllRows(() =>
+          supabase
+            .from('tbl_sendplan')
+            .select('planid, people_id, school_code, teach_subject_id, grade_level_id, edu_year, edu_term, subject_code, subject_name, subject_name_plan, learning_model, plan_status, plan_clip, plan_file, plan_senddate')
+        ),
+        fetchAllRows(() =>
+          supabase.from('tbl_sendplan_score').select('planid, policy_id, score, score_weight, supervision')
+        ),
         supabase.from('tbl_school').select('school_id, school_name, school_province, khet_code').neq('school_flag', 0),
         supabase.from('tbl_system_Teach_Subject').select('teach_subject_id, teach_subject'),
         supabase.from('tbl_learningModel').select('model_id, model_name'),

@@ -162,7 +162,11 @@ export const AuthProvider = ({ children }) => {
                         // Normalise the default password to YYYYMMDD (ค.ศ.) for this account only
                         if (how === 'birthday' && best.birthday) {
                             const newEncrypted = encryptLegacyPassword(String(best.birthday).replace(/-/g, ''));
-                            await supabase.from(table).update({ passwd: newEncrypted }).eq('id', best.id);
+                            let pwQuery = supabase.from(table).update({ passwd: newEncrypted }).eq('id', best.id);
+                            if (table === 'tbl_Users' && best.people_id) {
+                                pwQuery = pwQuery.eq('people_id', best.people_id);
+                            }
+                            await pwQuery;
                         }
                     }
                 }
@@ -243,7 +247,11 @@ export const AuthProvider = ({ children }) => {
 
                 // Update lastlogin timestamp
                 try {
-                    await supabase.from(table).update({ lastlogin: new Date().toISOString() }).eq('id', data.id);
+                    let loginQuery = supabase.from(table).update({ lastlogin: new Date().toISOString() }).eq('id', data.id);
+                    if (table === 'tbl_Users' && data.people_id) {
+                        loginQuery = loginQuery.eq('people_id', data.people_id);
+                    }
+                    await loginQuery;
                 } catch (e) {
                     console.warn('Could not update lastlogin:', e);
                 }
@@ -263,7 +271,9 @@ export const AuthProvider = ({ children }) => {
     const logout = async () => {
         try {
             localStorage.removeItem('lmss_user_session');
-        } catch {}
+        } catch {
+            // ignore storage errors
+        }
 
         const storageUrl = String(supabase.storageUrl || '');
         const isPlaceholder = !storageUrl || storageUrl.includes('placeholder.supabase.co');
@@ -276,7 +286,9 @@ export const AuthProvider = ({ children }) => {
 
         try {
             await supabase.auth.signOut();
-        } catch {}
+        } catch {
+            // ignore sign-out errors
+        }
         setUser(null);
         navigate('/login');
     };

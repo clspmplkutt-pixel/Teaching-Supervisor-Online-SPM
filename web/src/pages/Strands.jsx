@@ -232,7 +232,7 @@ const Strands = () => {
                 <input
                   type="text"
                   className="form-control border-left-0"
-                  placeholder="ค้นหารหัสสาระ หรือชื่อสาระการเรียนรู้..."
+                  aria-label="ค้นหารหัสสาระ หรือชื่อสาระการเรียนรู้" placeholder="ค้นหารหัสสาระ หรือชื่อสาระการเรียนรู้..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />

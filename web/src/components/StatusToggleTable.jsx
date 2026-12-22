@@ -232,7 +232,7 @@ const StatusToggleTable = ({
             <input
               type="text"
               className="form-control border-left-0"
-              placeholder="ค้นหารายการ..."
+              aria-label="ค้นหารายการ" placeholder="ค้นหารายการ..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -398,8 +398,7 @@ const StatusToggleTable = ({
                             ...prev,
                             record: { ...prev.record, [statusField]: e.target.value },
                           }))
-                        }
-                      >
+                        } aria-label="เปิดใช้งาน">
                         <option value="1">เปิดใช้งาน</option>
                         <option value="0">ปิดใช้งาน</option>
                       </select>

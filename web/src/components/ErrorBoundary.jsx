@@ -14,6 +14,14 @@ class ErrorBoundary extends React.Component {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
   }
 
+  // A boundary around page content is given the current address as resetKey,
+  // so moving to another page clears the error instead of leaving the app stuck.
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null });
+    }
+  }
+
   render() {
     if (this.state.hasError) {
       return (
@@ -25,7 +33,7 @@ class ErrorBoundary extends React.Component {
             <div className="mb-3">
               <span
                 className="rounded-circle d-inline-flex align-items-center justify-content-center"
-                style={{ width: '64px', height: '64px', backgroundColor: '#fef3c7', color: '#d97706' }}
+                style={{ width: '64px', height: '64px', backgroundColor: '#fef3c7', color: '#b45309' }}
               >
                 <i className="fa-solid fa-triangle-exclamation fa-2x"></i>
               </span>
@@ -34,7 +42,8 @@ class ErrorBoundary extends React.Component {
             <p className="text-muted mb-3 small">
               ระบบตรวจพบปัญหาชั่วคราว กรุณาลองโหลดหน้านี้ใหม่ หรือกลับไปที่หน้าหลักเพื่อทำงานต่อ
             </p>
-            {this.state.error?.message && (
+            {/* Technical detail is for developers only; users get the Thai message above */}
+            {import.meta.env.DEV && this.state.error?.message && (
               <div className="alert bg-danger-subtle text-danger text-left small mb-3 p-2 rounded">
                 <code>{String(this.state.error.message)}</code>
               </div>

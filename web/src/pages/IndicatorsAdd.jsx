@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import { supabase } from '../supabaseClient';
@@ -28,12 +28,6 @@ const IndicatorsAdd = () => {
     indicators_name: '',
     indicators_details: '',
   });
-
-  const gradeShortMap = useMemo(() => {
-    const map = {};
-    gradeLevels.forEach((row) => { map[row.grade_level_id] = row.grade_level_shortname; });
-    return map;
-  }, [gradeLevels]);
 
   useEffect(() => {
     setForm((prev) => ({
@@ -211,8 +205,8 @@ const IndicatorsAdd = () => {
               <form onSubmit={handleSubmit}>
                 <div className="row">
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">1. กลุ่มสาระการเรียนรู้:</label>
-                    <select
+                    <label htmlFor="fld-indicators-add-1" className="font-weight-bold small text-muted">1. กลุ่มสาระการเรียนรู้:</label>
+                    <select id="fld-indicators-add-1"
                       className="form-control"
                       value={form.teach_subject_id}
                       onChange={handleTeachSubjectChange}
@@ -226,8 +220,8 @@ const IndicatorsAdd = () => {
                   </div>
 
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">2. สาระการเรียนรู้ (Strand):</label>
-                    <select
+                    <label htmlFor="fld-indicators-add-2" className="font-weight-bold small text-muted">2. สาระการเรียนรู้ (Strand):</label>
+                    <select id="fld-indicators-add-2"
                       className="form-control"
                       value={form.strands_id}
                       onChange={handleStrandsChange}
@@ -242,8 +236,8 @@ const IndicatorsAdd = () => {
                   </div>
 
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">3. มาตรฐานการเรียนรู้:</label>
-                    <select
+                    <label htmlFor="fld-indicators-add-3" className="font-weight-bold small text-muted">3. มาตรฐานการเรียนรู้:</label>
+                    <select id="fld-indicators-add-3"
                       className="form-control"
                       name="content_s_name"
                       value={form.content_s_name}
@@ -259,8 +253,8 @@ const IndicatorsAdd = () => {
                   </div>
 
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">4. ระดับชั้น:</label>
-                    <select
+                    <label htmlFor="fld-indicators-add-4" className="font-weight-bold small text-muted">4. ระดับชั้น:</label>
+                    <select id="fld-indicators-add-4"
                       className="form-control"
                       name="grade_level_id"
                       value={form.grade_level_id}
@@ -275,8 +269,8 @@ const IndicatorsAdd = () => {
                   </div>
 
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">5. ประเภทตัวชี้วัด:</label>
-                    <select
+                    <label htmlFor="fld-indicators-add-5" className="font-weight-bold small text-muted">5. ประเภทตัวชี้วัด:</label>
+                    <select id="fld-indicators-add-5"
                       className="form-control"
                       name="indicator_id"
                       value={form.indicator_id}
@@ -291,8 +285,8 @@ const IndicatorsAdd = () => {
                   </div>
 
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">6. กลุ่มตัวชี้วัด (indicator_group):</label>
-                    <input
+                    <label htmlFor="fld-indicators-add-6" className="font-weight-bold small text-muted">6. กลุ่มตัวชี้วัด (indicator_group):</label>
+                    <input id="fld-indicators-add-6"
                       type="number"
                       className="form-control"
                       name="indicator_group"
@@ -304,8 +298,8 @@ const IndicatorsAdd = () => {
                   </div>
 
                   <div className="col-md-12 mb-3">
-                    <label className="font-weight-bold small text-muted">7. ชื่อตัวชี้วัด (เช่น ท 1.1 ม.1/1):</label>
-                    <input
+                    <label htmlFor="fld-indicators-add-7" className="font-weight-bold small text-muted">7. ชื่อตัวชี้วัด (เช่น ท 1.1 ม.1/1):</label>
+                    <input id="fld-indicators-add-7"
                       type="text"
                       className="form-control"
                       name="indicators_name"
@@ -317,8 +311,8 @@ const IndicatorsAdd = () => {
                   </div>
 
                   <div className="col-md-12 mb-3">
-                    <label className="font-weight-bold small text-muted">8. รายละเอียดคำอธิบายตัวชี้วัด:</label>
-                    <textarea
+                    <label htmlFor="fld-indicators-add-8" className="font-weight-bold small text-muted">8. รายละเอียดคำอธิบายตัวชี้วัด:</label>
+                    <textarea id="fld-indicators-add-8"
                       rows={5}
                       className="form-control"
                       name="indicators_details"

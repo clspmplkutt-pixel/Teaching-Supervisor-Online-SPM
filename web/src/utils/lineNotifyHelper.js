@@ -30,7 +30,6 @@ export const generateTeacherToDirectorMessage = ({
 };
 
 export const generateDirectorToCommitteeMessage = ({
-  directorName,
   schoolName,
   teacherName,
   subjectName,
@@ -157,14 +156,14 @@ export const showLineShareDialog = ({
   onClose = () => {},
 }) => {
   return Swal.fire({
-    title: `<div style="font-size: 20px; font-weight: bold; color: #06C755;">
+    title: `<div style="font-size: 20px; font-weight: bold; color: #047857;">
       <i class="fa-brands fa-line mr-2" style="font-size: 26px;"></i> ${title}
     </div>`,
     html: `
       <p style="font-size: 13px; color: #6b7280; margin-bottom: 12px;">${subtitle}</p>
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 13px; text-align: left; max-height: 200px; overflow-y: auto; white-space: pre-wrap; font-family: sans-serif; line-height: 1.5; color: #1e293b;">${messageText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
       <div style="margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
-        <button id="swal-line-share-btn" class="btn btn-success font-weight-bold px-3 py-2" style="background-color: #06C755; border-color: #06C755; border-radius: 6px;">
+        <button id="swal-line-share-btn" class="btn btn-success font-weight-bold px-3 py-2" style="background-color: #047857; border-color: #047857; border-radius: 6px;">
           <i class="fa-brands fa-line mr-1"></i> เปิดแอป LINE และส่งข้อความ
         </button>
         <button id="swal-copy-btn" class="btn btn-outline-secondary font-weight-bold px-3 py-2" style="border-radius: 6px;">

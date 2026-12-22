@@ -151,8 +151,8 @@ const IndicatorsEdit = () => {
               <form onSubmit={handleSubmit}>
                 <div className="row">
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">ประเภทตัวชี้วัด:</label>
-                    <select
+                    <label htmlFor="fld-indicators-edit-1" className="font-weight-bold small text-muted">ประเภทตัวชี้วัด:</label>
+                    <select id="fld-indicators-edit-1"
                       name="indicator_id"
                       className="form-control"
                       value={form.indicator_id}
@@ -169,8 +169,8 @@ const IndicatorsEdit = () => {
                   </div>
 
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">กลุ่มที่ (indicator_group):</label>
-                    <input
+                    <label htmlFor="fld-indicators-edit-2" className="font-weight-bold small text-muted">กลุ่มที่ (indicator_group):</label>
+                    <input id="fld-indicators-edit-2"
                       type="text"
                       className="form-control"
                       name="indicator_group"
@@ -181,8 +181,8 @@ const IndicatorsEdit = () => {
                   </div>
 
                   <div className="col-md-12 mb-3">
-                    <label className="font-weight-bold small text-muted">ชื่อตัวชี้วัด (เช่น ท 1.1 ม.1/1):</label>
-                    <input
+                    <label htmlFor="fld-indicators-edit-3" className="font-weight-bold small text-muted">ชื่อตัวชี้วัด (เช่น ท 1.1 ม.1/1):</label>
+                    <input id="fld-indicators-edit-3"
                       type="text"
                       className="form-control"
                       name="indicators_name"
@@ -193,8 +193,8 @@ const IndicatorsEdit = () => {
                   </div>
 
                   <div className="col-md-12 mb-3">
-                    <label className="font-weight-bold small text-muted">รายละเอียดคำอธิบายตัวชี้วัด:</label>
-                    <textarea
+                    <label htmlFor="fld-indicators-edit-4" className="font-weight-bold small text-muted">รายละเอียดคำอธิบายตัวชี้วัด:</label>
+                    <textarea id="fld-indicators-edit-4"
                       rows={4}
                       className="form-control"
                       name="indicators_details"

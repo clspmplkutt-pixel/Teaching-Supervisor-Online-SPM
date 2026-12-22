@@ -518,7 +518,7 @@ const CheckupUser = () => {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="ค้นหาชื่อ-สกุล, เลขบัตรประชาชน, โรงเรียน, วันเกิด..."
+                  aria-label="ค้นหาชื่อ-สกุล, เลขบัตรประชาชน, โรงเรียน, วันเกิด" placeholder="ค้นหาชื่อ-สกุล, เลขบัตรประชาชน, โรงเรียน, วันเกิด..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -559,8 +559,7 @@ const CheckupUser = () => {
               className="form-control form-control-sm"
               style={{ width: '75px' }}
               value={pageSize}
-              onChange={(e) => setPageSize(Number(e.target.value))}
-            >
+              onChange={(e) => setPageSize(Number(e.target.value))} aria-label="25">
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>

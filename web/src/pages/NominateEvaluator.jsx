@@ -207,7 +207,7 @@ const NominateEvaluator = () => {
                                 <input
                                     type="text"
                                     className="form-control form-control-sm"
-                                    placeholder="ค้นหาชื่อ, กลุ่มสาระ, วิทยฐานะ..."
+                                    aria-label="ค้นหาชื่อ, กลุ่มสาระ, วิทยฐานะ" placeholder="ค้นหาชื่อ, กลุ่มสาระ, วิทยฐานะ..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                 />
@@ -309,8 +309,8 @@ const NominateEvaluator = () => {
                         <div className="card-body p-3">
                             <form onSubmit={handleNominateExternal}>
                                 <div className="form-group mb-2">
-                                    <label className="small text-muted mb-1">เลขประจำตัวประชาชน (13 หลัก):</label>
-                                    <input
+                                    <label htmlFor="fld-nominate-evaluator-1" className="small text-muted mb-1">เลขประจำตัวประชาชน (13 หลัก):</label>
+                                    <input id="fld-nominate-evaluator-1"
                                         type="text"
                                         className="form-control form-control-sm"
                                         placeholder="ระบุเลขประจำตัวประชาชน 13 หลัก"

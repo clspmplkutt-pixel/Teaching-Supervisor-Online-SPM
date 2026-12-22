@@ -90,10 +90,10 @@ const BottomNav = () => {
         isActive: currentPath === '/nominate_evaluator',
       },
       {
-        path: '/statusplan_pass',
-        label: 'คลังแผน รร.',
+        path: '/statusplan',
+        label: 'แผน รร.',
         icon: 'fa-solid fa-folder-open',
-        isActive: currentPath === '/statusplan_pass' || currentPath.includes('view_scoring'),
+        isActive: currentPath === '/statusplan' || currentPath === '/statusplan_pass' || currentPath.includes('view_scoring'),
       },
       {
         path: '/editprofile',
@@ -118,10 +118,10 @@ const BottomNav = () => {
         isActive: currentPath === '/confirmuser',
       },
       {
-        path: '/userteacher',
-        label: 'ทะเบียนครู',
-        icon: 'fa-solid fa-users',
-        isActive: currentPath === '/userteacher',
+        path: '/statusplan',
+        label: 'แผน รร.',
+        icon: 'fa-solid fa-clipboard-list',
+        isActive: currentPath === '/statusplan' || currentPath === '/sendplan',
       },
       {
         path: '/reset_user_password',
@@ -290,9 +290,9 @@ const BottomNav = () => {
           position: absolute;
           top: -4px;
           right: -4px;
-          background: #ef4444;
+          background: #b91c1c;
           color: #fff;
-          font-size: 9.5px;
+          font-size: 11px;
           font-weight: 700;
           min-width: 16px;
           height: 16px;

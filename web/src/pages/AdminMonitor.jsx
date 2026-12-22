@@ -12,6 +12,9 @@ import {
     generateCommitteeReminderMessage
 } from '../utils/lineNotifyHelper';
 import './AdminMonitor.css';
+import Pager from '../components/Pager';
+import usePagination from '../hooks/usePagination';
+import { mapPage } from '../utils/pagination';
 
 // Helper to fetch all rows beyond Supabase's default 1,000-row limit
 const fetchAllFromTable = async (queryBuilder, step = 1000) => {
@@ -480,6 +483,11 @@ const AdminMonitor = () => {
         document.body.removeChild(link);
     };
 
+    const schoolPager = usePagination(filteredSchools, {
+        resetKey: `${searchSchool}|${filterProvince}|${filterDistrict}|${filterKhet}|${filterUsage}|${filterYear}|${sortSchoolKey}|${sortSchoolAsc}`,
+    });
+    const committeePager = usePagination(filteredCommittees, { resetKey: `${searchCommittee}|${filterProgress}` });
+
     if (loading) {
         return <LoadingSpinner title="กำกับติดตามการใช้งาน" message="กำลังประมวลผลข้อมูลระดับเขตพื้นที่การศึกษา กรุณารอสักครู่..." />;
     }
@@ -645,8 +653,7 @@ const AdminMonitor = () => {
                                         <select
                                             className="form-control"
                                             value={filterYear}
-                                            onChange={e => setFilterYear(e.target.value)}
-                                        >
+                                            onChange={e => setFilterYear(e.target.value)} aria-label="ปีการศึกษา: ทั้งหมด">
                                             <option value="ALL">ปีการศึกษา: ทั้งหมด</option>
                                             {academicYears.map(y => (
                                                 <option key={y} value={y}>ปีการศึกษา {y}</option>
@@ -663,7 +670,7 @@ const AdminMonitor = () => {
                                             <input
                                                 type="text"
                                                 className="form-control border-left-0"
-                                                placeholder="ค้นหาชื่อโรงเรียน..."
+                                                aria-label="ค้นหาชื่อโรงเรียน" placeholder="ค้นหาชื่อโรงเรียน..."
                                                 value={searchSchool}
                                                 onChange={e => setSearchSchool(e.target.value)}
                                             />
@@ -678,8 +685,7 @@ const AdminMonitor = () => {
                                             onChange={e => {
                                                 setFilterProvince(e.target.value);
                                                 setFilterDistrict('');
-                                            }}
-                                        >
+                                            }} aria-label="ทุกจังหวัด">
                                             <option value="">-- ทุกจังหวัด --</option>
                                             <option value="พิษณุโลก">พิษณุโลก ({summary.plTotal} โรงเรียน)</option>
                                             <option value="อุตรดิตถ์">อุตรดิตถ์ ({summary.utTotal} โรงเรียน)</option>
@@ -691,8 +697,7 @@ const AdminMonitor = () => {
                                         <select
                                             className="form-control"
                                             value={filterDistrict}
-                                            onChange={e => setFilterDistrict(e.target.value)}
-                                        >
+                                            onChange={e => setFilterDistrict(e.target.value)} aria-label="ทุกอำเภอ">
                                             <option value="">-- ทุกอำเภอ --</option>
                                             {availableDistricts.map(d => (
                                                 <option key={d} value={d}>อ.{d}</option>
@@ -705,8 +710,7 @@ const AdminMonitor = () => {
                                         <select
                                             className="form-control"
                                             value={filterUsage}
-                                            onChange={e => setFilterUsage(e.target.value)}
-                                        >
+                                            onChange={e => setFilterUsage(e.target.value)} aria-label="ทุกสถานะ">
                                             <option value="">-- ทุกสถานะ --</option>
                                             <option value="submitted">✅ ส่งแผนแล้ว</option>
                                             <option value="registered">⏳ ลงทะเบียนแล้ว รอส่งแผน</option>
@@ -769,7 +773,7 @@ const AdminMonitor = () => {
                                                 </td>
                                             </tr>
                                         ) : (
-                                            filteredSchools.map((s, idx) => (
+                                            mapPage(schoolPager, (s, idx) => (
                                                 <tr key={s.id}>
                                                     <td className="text-center font-weight-bold">{idx + 1}</td>
                                                     <td>
@@ -820,7 +824,7 @@ const AdminMonitor = () => {
                                                                     type="button"
                                                                     className="btn btn-success"
                                                                     onClick={() => handleRemindSchool(s)}
-                                                                    style={{ backgroundColor: '#06C755', borderColor: '#06C755' }}
+                                                                    style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a' }}
                                                                     title="ส่งข้อความติดตามผ่าน LINE"
                                                                 >
                                                                     <i className="fa-brands fa-line mr-1"></i> ติดตาม
@@ -833,6 +837,7 @@ const AdminMonitor = () => {
                                         )}
                                     </tbody>
                                 </table>
+                                <Pager pager={schoolPager} unit="โรงเรียน" />
                             </div>
                         </>
                     )}
@@ -851,7 +856,7 @@ const AdminMonitor = () => {
                                             <input
                                                 type="text"
                                                 className="form-control border-left-0"
-                                                placeholder="ค้นหาชื่อ-นามสกุล กรรมการนิเทศ..."
+                                                aria-label="ค้นหาชื่อ-นามสกุล กรรมการนิเทศ" placeholder="ค้นหาชื่อ-นามสกุล กรรมการนิเทศ..."
                                                 value={searchCommittee}
                                                 onChange={e => setSearchCommittee(e.target.value)}
                                             />
@@ -861,8 +866,7 @@ const AdminMonitor = () => {
                                         <select
                                             className="form-control"
                                             value={filterProgress}
-                                            onChange={e => setFilterProgress(e.target.value)}
-                                        >
+                                            onChange={e => setFilterProgress(e.target.value)} aria-label="ทุกสถานะภาระงาน">
                                             <option value="">-- ทุกสถานะภาระงาน --</option>
                                             <option value="done">ประเมินครบ 100%</option>
                                             <option value="pending">มีงานค้างการประเมิน</option>
@@ -904,7 +908,7 @@ const AdminMonitor = () => {
                                                 </td>
                                             </tr>
                                         ) : (
-                                            filteredCommittees.map((c, idx) => {
+                                            mapPage(committeePager, (c, idx) => {
                                                 const percent = c.total > 0 ? (c.scored / c.total) * 100 : 0;
                                                 let statusBadge = "badge-danger";
                                                 if (percent === 100) statusBadge = "badge-success";
@@ -955,7 +959,7 @@ const AdminMonitor = () => {
                                                                         type="button"
                                                                         className="btn btn-success"
                                                                         onClick={() => handleRemindCommittee(c)}
-                                                                        style={{ backgroundColor: '#06C755', borderColor: '#06C755' }}
+                                                                        style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a' }}
                                                                         title="ส่งข้อความแจ้งเตือนผ่าน LINE"
                                                                     >
                                                                         <i className="fa-brands fa-line mr-1"></i> เตือน
@@ -969,6 +973,7 @@ const AdminMonitor = () => {
                                         )}
                                     </tbody>
                                 </table>
+                                <Pager pager={committeePager} unit="ท่าน" />
                             </div>
                         </>
                     )}
@@ -1037,7 +1042,7 @@ const AdminMonitor = () => {
                                                 type="button"
                                                 className="btn btn-success mt-3 font-weight-bold"
                                                 onClick={() => handleRemindSchool(selectedSchoolModal)}
-                                                style={{ backgroundColor: '#06C755', borderColor: '#06C755' }}
+                                                style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a' }}
                                             >
                                                 <i className="fa-brands fa-line mr-1"></i> ส่งข้อความติดตามโรงเรียนนี้ผ่าน LINE
                                             </button>
@@ -1126,7 +1131,7 @@ const AdminMonitor = () => {
                                     type="button"
                                     className="btn btn-success font-weight-bold"
                                     onClick={() => handleRemindSchool(selectedSchoolModal)}
-                                    style={{ backgroundColor: '#06C755', borderColor: '#06C755' }}
+                                    style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a' }}
                                 >
                                     <i className="fa-brands fa-line mr-1"></i> ติดตามผ่าน LINE
                                 </button>
@@ -1236,7 +1241,7 @@ const AdminMonitor = () => {
                                     type="button"
                                     className="btn btn-success font-weight-bold"
                                     onClick={() => handleRemindCommittee(selectedCommitteeModal)}
-                                    style={{ backgroundColor: '#06C755', borderColor: '#06C755' }}
+                                    style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a' }}
                                 >
                                     <i className="fa-brands fa-line mr-1"></i> ส่งข้อความเตือนภาระงานผ่าน LINE
                                 </button>

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React from 'react';
 
 /**
@@ -139,7 +140,7 @@ export const PlanTimelineStepper = ({ currentStatus }) => {
 
   return (
     <div className="plan-timeline-container py-3 px-3 my-2 bg-white rounded border shadow-sm">
-      <div className="d-flex justify-content-between align-items-center position-relative">
+      <div className="d-flex justify-content-between align-items-start position-relative">
         <div
           className="position-absolute"
           style={{

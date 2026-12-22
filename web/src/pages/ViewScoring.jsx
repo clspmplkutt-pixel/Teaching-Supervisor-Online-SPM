@@ -169,11 +169,14 @@ const ViewScoring = () => {
           return;
         }
 
-        const { data: teacherData } = await supabase
+        const { data: teacherRows } = await supabase
           .from('tbl_Users')
           .select('*')
           .eq('people_id', planData.people_id)
-          .maybeSingle();
+          .order('status', { ascending: false, nullsFirst: false })
+          .order('id', { ascending: false })
+          .limit(1);
+        const teacherData = teacherRows?.[0] || null;
 
         const academicId = teacherData?.academic_id || '';
 
@@ -197,8 +200,17 @@ const ViewScoring = () => {
           supabase.from('tbl_system_SubjectType').select('subjecttype_id, subjecttype_name'),
           supabase.from('tbl_system_prefix').select('prefix_id, prefix'),
           supabase.from('tbl_system_PersonPositionType').select('position_id, position_name'),
-          // Fetch school director
-          planData.school_code ? supabase.from('tbl_Users').select('*').eq('school', planData.school_code).eq('position_id', '10007').maybeSingle() : Promise.resolve({ data: null }),
+          // Fetch school director (use limit(1) to avoid HTTP 406 when multiple director rows exist)
+          planData.school_code
+            ? supabase
+                .from('tbl_Users')
+                .select('*')
+                .eq('school', planData.school_code)
+                .eq('position_id', '10007')
+                .order('status', { ascending: false, nullsFirst: false })
+                .order('id', { ascending: false })
+                .limit(1)
+            : Promise.resolve({ data: [] }),
         ]);
 
         const academicMap = {};
@@ -242,7 +254,7 @@ const ViewScoring = () => {
         if (mounted) {
           setPlan(planData);
           setTeacher(teacherData || null);
-          setDirectorProfile(directorRes.data || null);
+          setDirectorProfile(directorRes.data?.[0] || null);
           setPolicySide1(policy1Res.data || []);
           setPolicySide2(policy2Res.data || []);
           setScores(scoreRes.data || []);
@@ -425,6 +437,22 @@ const ViewScoring = () => {
     );
   }
 
+  // Not evaluated yet: say so, instead of a 0.00 score and a "not passed" verdict
+  if (scores.length === 0) {
+    return (
+      <EmptyState
+        icon="fa-hourglass-half"
+        title="แผนนี้ยังไม่ได้รับการประเมิน"
+        message={plan.subject_name_plan || plan.subject_name || 'แผนการจัดการเรียนรู้'}
+        description="คะแนนและผลการพิจารณาจะแสดงที่หน้านี้เมื่อคณะกรรมการนิเทศบันทึกคะแนนแล้ว"
+      >
+        <Link to="/statusplan" className="btn btn-primary btn-sm px-3">
+          <i className="fa-solid fa-arrow-left mr-1"></i> กลับไปหน้าสถานะแผน
+        </Link>
+      </EmptyState>
+    );
+  }
+
   const teacherFullName = `${lookups.prefix[teacher?.prefix] || ''}${teacher?.name || ''} ${teacher?.lastname || ''}`.trim();
   const schoolName = lookups.school[plan.school_code] || '';
   const academicName = lookups.academic[teacher?.academic_id] || '-';
@@ -552,7 +580,7 @@ const ViewScoring = () => {
             <button
               type="button"
               className="btn btn-success font-weight-bold px-3 py-2 shadow-sm"
-              style={{ backgroundColor: '#06C755', borderColor: '#06C755', borderRadius: '10px' }}
+              style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a', borderRadius: '10px' }}
               onClick={handleShareLine}
             >
               <i className="fa-brands fa-line mr-1"></i> แชร์ผลคะแนนเข้า LINE

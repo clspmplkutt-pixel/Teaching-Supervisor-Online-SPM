@@ -246,7 +246,7 @@ const BudgetYear = () => {
               <input
                 type="text"
                 className="form-control border-left-0"
-                placeholder="ค้นหาปีงบประมาณ..."
+                aria-label="ค้นหาปีงบประมาณ" placeholder="ค้นหาปีงบประมาณ..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -364,10 +364,10 @@ const BudgetYear = () => {
 
                 <div className="modal-body">
                   <div className="form-group mb-3">
-                    <label className="form-label">
+                    <label htmlFor="fld-budget-year-1" className="form-label">
                       ปีงบประมาณ (พ.ศ.) <span className="text-danger">*</span>
                     </label>
-                    <input
+                    <input id="fld-budget-year-1"
                       type="text"
                       maxLength="4"
                       className="form-control"
@@ -386,10 +386,10 @@ const BudgetYear = () => {
 
                   <div className="row">
                     <div className="col-md-6 form-group mb-3">
-                      <label className="form-label">
+                      <label htmlFor="fld-budget-year-2" className="form-label">
                         วันเริ่มปีงบประมาณ (ค.ศ.) <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-budget-year-2"
                         type="date"
                         className="form-control"
                         value={modal.form.date_start}
@@ -403,10 +403,10 @@ const BudgetYear = () => {
                       />
                     </div>
                     <div className="col-md-6 form-group mb-0">
-                      <label className="form-label">
+                      <label htmlFor="fld-budget-year-3" className="form-label">
                         วันสิ้นสุดปีงบประมาณ (ค.ศ.) <span className="text-danger">*</span>
                       </label>
-                      <input
+                      <input id="fld-budget-year-3"
                         type="date"
                         className="form-control"
                         value={modal.form.date_end}

@@ -84,7 +84,7 @@ const TblConfig = () => {
             <input
               type="text"
               className="form-control form-control-sm"
-              placeholder="ค้นหาชื่อค่า หรือคำอธิบาย..."
+              aria-label="ค้นหาชื่อค่า หรือคำอธิบาย" placeholder="ค้นหาชื่อค่า หรือคำอธิบาย..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -122,8 +122,8 @@ const TblConfig = () => {
                       <td>
                         {isEditable ? (
                           <input
-                            type="text"
-                            className={`form-control form-control-sm ${isChanged ? 'border-primary' : ''}`}
+                            aria-label={`ค่าของ ${row.config_comment || row.config_name}`}
+                            type="text" className={`form-control form-control-sm ${isChanged ? 'border-primary' : ''}`}
                             value={values[row.config_oid] ?? ''}
                             onChange={(e) => handleChange(row.config_oid, e.target.value)}
                           />

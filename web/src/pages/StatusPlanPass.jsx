@@ -6,6 +6,9 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import StatusBadge from '../components/StatusBadge';
 import { generateDirectorToCommitteeMessage, showLineShareDialog } from '../utils/lineNotifyHelper';
+import Pager from '../components/Pager';
+import usePagination from '../hooks/usePagination';
+import { mapPage } from '../utils/pagination';
 
 const StatusPlanPass = () => {
   const { profile, loading: profileLoading } = useUserProfile();
@@ -28,7 +31,8 @@ const StatusPlanPass = () => {
   const role = profile?.level || profile?.level_id || '';
   const isDistrictRole = ['supervisor', 'supervision', 'chairman', 'districdirector', 'admin', 'root'].includes(role);
   const isDirector = role === 'directorschool';
-  const isTeacher = role === 'teacher';
+  const isSchoolAdminOrDirector = role === 'directorschool' || role === 'admin_school';
+  const isTeacher = role === 'teacher' || role === 'headdepartment';
 
   useEffect(() => {
     let mounted = true;
@@ -57,18 +61,26 @@ const StatusPlanPass = () => {
         const schoolMap = {};
         schoolRes.data?.forEach((s) => { schoolMap[s.school_id] = s.school_name; });
 
-        // Query plans
+        // Query plans — school-level roles ONLY see plans within their own school
         let query = supabase.from('tbl_sendplan').select('*');
 
         if (isTeacher) {
-          // Teachers see their own passed/active plans, or completed showcase plans
-          query = query.or(`people_id.eq.${profile?.people_id || ''},plan_status.eq.7`);
-        } else if (isDirector && profile?.school) {
-          // School directors see their school's plans
+          if (profile?.school) {
+            query = query
+              .eq('school_code', profile.school)
+              .or(`people_id.eq.${profile?.people_id || ''},plan_status.eq.7`);
+          } else {
+            query = query.eq('people_id', profile?.people_id || '');
+          }
+        } else if (isSchoolAdminOrDirector && profile?.school) {
           query = query.eq('school_code', profile.school).in('plan_status', ['2', '3', '5', '6', '7']);
-        } else {
-          // District admins / supervisors see all passed & completed plans
+        } else if (isDistrictRole) {
+          // District admins / supervisors / evaluators see all passed & completed plans
           query = query.in('plan_status', ['2', '5', '6', '7']);
+        } else if (profile?.school) {
+          query = query.eq('school_code', profile.school).in('plan_status', ['2', '5', '6', '7']);
+        } else {
+          query = query.eq('people_id', profile?.people_id || '');
         }
 
         query = query.order('planid', { ascending: false });
@@ -109,7 +121,7 @@ const StatusPlanPass = () => {
     if (!profileLoading) loadData();
 
     return () => { mounted = false; };
-  }, [profile, profileLoading, isTeacher, isDirector]);
+  }, [profile, profileLoading, isTeacher, isSchoolAdminOrDirector, isDistrictRole]);
 
   // Extract unique edu_years for filtering
   const availableYears = useMemo(() => {
@@ -177,6 +189,13 @@ const StatusPlanPass = () => {
       );
     });
   }, [rows, statusFilter, selectedSchool, selectedYear, searchTerm, teacherMap, lookups.school]);
+
+  // Phones show these as tall cards, so a page holds fewer of them
+  const isNarrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 767.98px)').matches;
+  const pager = usePagination(filteredRows, {
+    pageSize: isNarrow && viewMode !== 'table' ? 10 : 25,
+    resetKey: `${searchTerm}|${statusFilter}|${selectedSchool}|${selectedYear}`,
+  });
 
   if (loading || profileLoading) {
     return <LoadingSpinner text="กำลังโหลดข้อมูลแผนการสอนที่ผ่านการอนุมัติ..." />;
@@ -440,7 +459,7 @@ const StatusPlanPass = () => {
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="ค้นหาชื่อครู, โรงเรียน, วิชา, แผน..."
+                    aria-label="ค้นหาชื่อครู, โรงเรียน, วิชา, แผน" placeholder="ค้นหาชื่อครู, โรงเรียน, วิชา, แผน..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -465,8 +484,7 @@ const StatusPlanPass = () => {
                   <select
                     className="form-control form-control-sm"
                     value={selectedSchool}
-                    onChange={(e) => setSelectedSchool(e.target.value)}
-                  >
+                    onChange={(e) => setSelectedSchool(e.target.value)} aria-label="ทุกโรงเรียนในสังกัด">
                     <option value="">ทุกโรงเรียนในสังกัด</option>
                     {schools.map((s) => (
                       <option key={s.school_id} value={s.school_id}>
@@ -482,8 +500,7 @@ const StatusPlanPass = () => {
                 <select
                   className="form-control form-control-sm"
                   value={selectedYear}
-                  onChange={(e) => setSelectedYear(e.target.value)}
-                >
+                  onChange={(e) => setSelectedYear(e.target.value)} aria-label="ทุกปีการศึกษา">
                   <option value="">ทุกปีการศึกษา</option>
                   {availableYears.map((y) => (
                     <option key={y} value={y}>
@@ -502,7 +519,7 @@ const StatusPlanPass = () => {
                   fullPage={false}
                 />
               ) : (
-                filteredRows.map((row) => renderPassedPlanCard(row))
+                mapPage(pager, (row) => renderPassedPlanCard(row))
               )}
             </div>
 
@@ -534,7 +551,7 @@ const StatusPlanPass = () => {
                       </td>
                     </tr>
                   ) : (
-                    filteredRows.map((row, index) => {
+                    mapPage(pager, (row, index) => {
                       const teacherName = teacherMap[row.people_id] || 'ไม่ระบุ';
                       const isCompleted = String(row.plan_status) === '7';
                       const isApprovedWaitClip = String(row.plan_status) === '2';
@@ -627,6 +644,7 @@ const StatusPlanPass = () => {
                 </tbody>
               </table>
             </div>
+            <Pager pager={pager} unit="แผน" />
           </div>
         </div>
       </div>

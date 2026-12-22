@@ -296,7 +296,7 @@ const SendClip = () => {
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="ตัวอย่าง: https://www.youtube.com/watch?v=dQw4w9WgXcQ หรือ https://youtu.be/..."
+                    aria-label="ตัวอย่าง: https://www.youtube.com/watch?v=dQw4w9WgXcQ หรือ https://youtu.be/" placeholder="ตัวอย่าง: https://www.youtube.com/watch?v=dQw4w9WgXcQ หรือ https://youtu.be/..."
                     value={clipUrl}
                     onChange={(e) => setClipUrl(e.target.value)}
                     disabled={isScoredAndLocked}
@@ -366,7 +366,7 @@ const SendClip = () => {
                   <textarea
                     rows={6}
                     className="form-control"
-                    placeholder="บันทึกผลการสอน เช่น นักเรียนมีความสนใจและมีส่วนร่วมในกิจกรรมกลุ่ม ผลงานนักเรียนบรรลุตามตัวชี้วัด..."
+                    aria-label="บันทึกผลการสอน เช่น นักเรียนมีความสนใจและมีส่วนร่วมในกิจกรรมกลุ่ม ผลงานนักเรียนบรรลุตามตัวชี้วัด" placeholder="บันทึกผลการสอน เช่น นักเรียนมีความสนใจและมีส่วนร่วมในกิจกรรมกลุ่ม ผลงานนักเรียนบรรลุตามตัวชี้วัด..."
                     value={afterTeaching}
                     onChange={(e) => setAfterTeaching(e.target.value)}
                     disabled={isScoredAndLocked}

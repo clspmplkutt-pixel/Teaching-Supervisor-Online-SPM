@@ -1254,7 +1254,7 @@ const InfoDirectorSchool = () => {
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="ค้นหาชื่อ, กลุ่มสาระฯ, ตำแหน่ง, วิทยฐานะ..."
+                      aria-label="ค้นหาชื่อ, กลุ่มสาระฯ, ตำแหน่ง, วิทยฐานะ" placeholder="ค้นหาชื่อ, กลุ่มสาระฯ, ตำแหน่ง, วิทยฐานะ..."
                       value={searchDirectory}
                       onChange={(e) => setSearchDirectory(e.target.value)}
                     />

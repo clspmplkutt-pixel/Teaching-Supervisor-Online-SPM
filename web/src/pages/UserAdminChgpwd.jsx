@@ -99,12 +99,12 @@ const UserAdminChgpwd = () => {
             <div className="card-body p-4">
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
-                  <label className="font-weight-bold small text-muted">ชื่อผู้ใช้งาน:</label>
-                  <input type="text" className="form-control" value={form.user} readOnly disabled />
+                  <label htmlFor="fld-user-admin-chgpwd-1" className="font-weight-bold small text-muted">ชื่อผู้ใช้งาน:</label>
+                  <input id="fld-user-admin-chgpwd-1" type="text" className="form-control" value={form.user} readOnly disabled />
                 </div>
                 <div className="mb-3">
-                  <label className="font-weight-bold small text-muted">รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร):</label>
-                  <input
+                  <label htmlFor="fld-user-admin-chgpwd-2" className="font-weight-bold small text-muted">รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร):</label>
+                  <input id="fld-user-admin-chgpwd-2"
                     type="password"
                     className="form-control"
                     name="newpwd1"
@@ -115,8 +115,8 @@ const UserAdminChgpwd = () => {
                   />
                 </div>
                 <div className="mb-3">
-                  <label className="font-weight-bold small text-muted">ยืนยันรหัสผ่านใหม่อีกครั้ง:</label>
-                  <input
+                  <label htmlFor="fld-user-admin-chgpwd-3" className="font-weight-bold small text-muted">ยืนยันรหัสผ่านใหม่อีกครั้ง:</label>
+                  <input id="fld-user-admin-chgpwd-3"
                     type="password"
                     className="form-control"
                     name="newpwd2"

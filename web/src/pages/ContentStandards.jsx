@@ -275,7 +275,7 @@ const ContentStandards = () => {
                 <input
                   type="text"
                   className="form-control border-left-0"
-                  placeholder="ค้นหารหัสมาตรฐาน (เช่น ท 1.1) หรือคำอธิบาย..."
+                  aria-label="ค้นหารหัสมาตรฐาน (เช่น ท 1.1) หรือคำอธิบาย" placeholder="ค้นหารหัสมาตรฐาน (เช่น ท 1.1) หรือคำอธิบาย..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />

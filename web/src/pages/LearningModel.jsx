@@ -224,7 +224,7 @@ const LearningModel = () => {
             <input
               type="text"
               className="form-control border-left-0"
-              placeholder="ค้นหารหัส / ชื่อรูปแบบการสอน..."
+              aria-label="ค้นหารหัส / ชื่อรูปแบบการสอน" placeholder="ค้นหารหัส / ชื่อรูปแบบการสอน..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -347,7 +347,7 @@ const LearningModel = () => {
                     <input
                       type="number"
                       className="form-control"
-                      placeholder="เช่น 101"
+                      aria-label="เช่น 101" placeholder="เช่น 101"
                       value={modal.form.model_id}
                       onChange={(e) =>
                         setModal((prev) => ({
@@ -366,7 +366,7 @@ const LearningModel = () => {
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="เช่น Problem-Based Learning (PBL), GPAS 5 Steps"
+                      aria-label="เช่น Problem-Based Learning (PBL), GPAS 5 Steps" placeholder="เช่น Problem-Based Learning (PBL), GPAS 5 Steps"
                       value={modal.form.model_name}
                       onChange={(e) =>
                         setModal((prev) => ({
@@ -388,8 +388,7 @@ const LearningModel = () => {
                           ...prev,
                           form: { ...prev.form, model_status: e.target.value },
                         }))
-                      }
-                    >
+                      } aria-label="เปิดใช้งาน">
                       <option value="1">เปิดใช้งาน</option>
                       <option value="0">ปิดใช้งาน</option>
                     </select>

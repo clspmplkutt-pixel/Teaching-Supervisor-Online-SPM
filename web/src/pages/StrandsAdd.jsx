@@ -154,7 +154,7 @@ const StrandsAdd = () => {
                 <label className="form-label">
                   กลุ่มสาระการเรียนรู้ <span className="text-danger">*</span>
                 </label>
-                <SearchableSelect
+                <SearchableSelect ariaLabel="กลุ่มสาระการเรียนรู้"
                   options={subjectOptions}
                   value={form.teach_subject_id}
                   onChange={handleSubjectSelect}

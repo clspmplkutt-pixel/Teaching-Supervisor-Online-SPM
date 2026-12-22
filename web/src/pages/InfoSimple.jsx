@@ -7,6 +7,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import LoadError from '../components/LoadError';
 import { toThaiError, throwIfAnyError } from '../utils/errorMessage';
+import { fetchAllRows } from '../utils/supabasePagination';
 import roleModules, { roleLabels } from '../config/roleModules';
 
 const getRoleTitle = (level) => {
@@ -88,8 +89,10 @@ const InfoSimple = () => {
           supabase.from('tbl_schoolsize').select('schoolsize_id, schoolsize_name, schoolsize_details'),
           supabase.from('tbl_school').select('school_id, school_name, school_code8, khet_code, school_province, school_size').neq('school_flag', 0),
           supabase.from('tbl_Users').select('people_id', { count: 'exact', head: true }),
-          supabase.from('tbl_sendplan').select('planid, school_code, plan_status, committee1, committee2, committee3, committee4, committee5'),
-          supabase.from('tbl_sendplan_score').select('planid, supervision'),
+          fetchAllRows(() =>
+            supabase.from('tbl_sendplan').select('planid, school_code, plan_status, committee1, committee2, committee3, committee4, committee5')
+          ),
+          fetchAllRows(() => supabase.from('tbl_sendplan_score').select('planid, supervision')),
           supabase.from('tbl_system_prefix').select('prefix_id, prefix'),
         ]);
 
@@ -626,8 +629,7 @@ const InfoSimple = () => {
                     className="custom-select custom-select-sm"
                     value={dmcYear}
                     onChange={(e) => setDmcYear(e.target.value)}
-                    style={{ width: '130px' }}
-                  >
+                    style={{ width: '130px' }} aria-label="ปีการศึกษา 2568">
                     <option value="2568">ปีการศึกษา 2568</option>
                     <option value="2567">ปีการศึกษา 2567</option>
                     <option value="2566">ปีการศึกษา 2566</option>
@@ -636,8 +638,7 @@ const InfoSimple = () => {
                     className="custom-select custom-select-sm"
                     value={dmcRound}
                     onChange={(e) => setDmcRound(e.target.value)}
-                    style={{ width: '120px' }}
-                  >
+                    style={{ width: '120px' }} aria-label="รอบ 10 มิ.ย.">
                     <option value="1">รอบ 10 มิ.ย.</option>
                     <option value="2">รอบ 10 พ.ย.</option>
                   </select>
@@ -680,7 +681,7 @@ const InfoSimple = () => {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="ค้นหาชื่อโรงเรียน หรืออำเภอ..."
+                  aria-label="ค้นหาชื่อโรงเรียน หรืออำเภอ" placeholder="ค้นหาชื่อโรงเรียน หรืออำเภอ..."
                   value={dmcSearch}
                   onChange={(e) => setDmcSearch(e.target.value)}
                 />

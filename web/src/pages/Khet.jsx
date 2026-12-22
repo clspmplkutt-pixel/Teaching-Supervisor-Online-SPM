@@ -311,8 +311,7 @@ const Khet = () => {
               className="custom-select custom-select-sm"
               style={{ width: '175px' }}
               value={provinceFilter}
-              onChange={(e) => setProvinceFilter(e.target.value)}
-            >
+              onChange={(e) => setProvinceFilter(e.target.value)} aria-label="ทุกจังหวัด">
               <option value="">ทุกจังหวัด</option>
               {provinceOptions.map((p) => (
                 <option key={p.value} value={p.value}>
@@ -330,7 +329,7 @@ const Khet = () => {
               <input
                 type="text"
                 className="form-control border-left-0"
-                placeholder="ค้นหารหัส / ชื่อสหวิทยาเขต..."
+                aria-label="ค้นหารหัส / ชื่อสหวิทยาเขต" placeholder="ค้นหารหัส / ชื่อสหวิทยาเขต..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -498,7 +497,7 @@ const Khet = () => {
                       type="text"
                       maxLength="4"
                       className="form-control"
-                      placeholder="เช่น 5301 หรือ 6501"
+                      aria-label="เช่น 5301 หรือ 6501" placeholder="เช่น 5301 หรือ 6501"
                       value={modal.form.khet_code}
                       readOnly={modal.mode === 'edit'}
                       required
@@ -518,7 +517,7 @@ const Khet = () => {
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="ระบุชื่อสหวิทยาเขต"
+                      aria-label="ระบุชื่อสหวิทยาเขต" placeholder="ระบุชื่อสหวิทยาเขต"
                       value={modal.form.khet_name}
                       required
                       onChange={(e) =>

@@ -353,7 +353,7 @@ const UserEdit = ({ variant }) => {
                   </h6>
                   <div className="row">
                     <div className="col-md-6 mb-3">
-                      <label className="font-weight-bold small text-muted">
+                      <label htmlFor="people_id" className="font-weight-bold small text-muted">
                         เลขประจำตัวประชาชน: <span className="text-danger">{peopleIdStatus.message}</span>
                       </label>
                       <input
@@ -371,8 +371,8 @@ const UserEdit = ({ variant }) => {
 
                   <div className="row">
                     <div className="col-md-2 mb-3">
-                      <label className="font-weight-bold small text-muted">คำนำหน้า:</label>
-                      <select
+                      <label htmlFor="fld-user-edit-1" className="font-weight-bold small text-muted">คำนำหน้า:</label>
+                      <select id="fld-user-edit-1"
                         name="prefix"
                         className="form-control"
                         value={form.prefix}
@@ -387,8 +387,8 @@ const UserEdit = ({ variant }) => {
                     </div>
 
                     <div className="col-md-5 mb-3">
-                      <label className="font-weight-bold small text-muted">ชื่อ:</label>
-                      <input
+                      <label htmlFor="fld-user-edit-2" className="font-weight-bold small text-muted">ชื่อ:</label>
+                      <input id="fld-user-edit-2"
                         type="text"
                         className="form-control"
                         name="name"
@@ -399,8 +399,8 @@ const UserEdit = ({ variant }) => {
                     </div>
 
                     <div className="col-md-5 mb-3">
-                      <label className="font-weight-bold small text-muted">นามสกุล:</label>
-                      <input
+                      <label htmlFor="fld-user-edit-3" className="font-weight-bold small text-muted">นามสกุล:</label>
+                      <input id="fld-user-edit-3"
                         type="text"
                         className="form-control"
                         name="lastname"
@@ -413,8 +413,8 @@ const UserEdit = ({ variant }) => {
 
                   <div className="row">
                     <div className="col-md-4 mb-3">
-                      <label className="font-weight-bold small text-muted">เพศ:</label>
-                      <select
+                      <label htmlFor="fld-user-edit-4" className="font-weight-bold small text-muted">เพศ:</label>
+                      <select id="fld-user-edit-4"
                         name="gender"
                         className="form-control"
                         value={form.gender}
@@ -438,8 +438,8 @@ const UserEdit = ({ variant }) => {
                     </div>
 
                     <div className="col-md-4 mb-3">
-                      <label className="font-weight-bold small text-muted">วุฒิการศึกษาสูงสุด:</label>
-                      <select
+                      <label htmlFor="fld-user-edit-5" className="font-weight-bold small text-muted">วุฒิการศึกษาสูงสุด:</label>
+                      <select id="fld-user-edit-5"
                         name="edu_level"
                         className="form-control"
                         value={form.edu_level}
@@ -456,8 +456,8 @@ const UserEdit = ({ variant }) => {
 
                   <div className="row">
                     <div className="col-md-6 mb-3">
-                      <label className="font-weight-bold small text-muted">เบอร์โทรศัพท์:</label>
-                      <input
+                      <label htmlFor="fld-user-edit-6" className="font-weight-bold small text-muted">เบอร์โทรศัพท์:</label>
+                      <input id="fld-user-edit-6"
                         className="form-control"
                         type="tel"
                         name="phone"
@@ -467,8 +467,8 @@ const UserEdit = ({ variant }) => {
                       />
                     </div>
                     <div className="col-md-6 mb-3">
-                      <label className="font-weight-bold small text-muted">อีเมล:</label>
-                      <input
+                      <label htmlFor="fld-user-edit-7" className="font-weight-bold small text-muted">อีเมล:</label>
+                      <input id="fld-user-edit-7"
                         className="form-control"
                         type="email"
                         name="email"
@@ -487,8 +487,8 @@ const UserEdit = ({ variant }) => {
                   </h6>
                   <div className="row">
                     <div className="col-md-4 mb-3">
-                      <label className="font-weight-bold small text-muted">ประเภทบุคลากร:</label>
-                      <select
+                      <label htmlFor="fld-user-edit-8" className="font-weight-bold small text-muted">ประเภทบุคลากร:</label>
+                      <select id="fld-user-edit-8"
                         name="persontype_id"
                         className="form-control"
                         value={form.persontype_id}
@@ -503,8 +503,8 @@ const UserEdit = ({ variant }) => {
                     </div>
 
                     <div className="col-md-4 mb-3">
-                      <label className="font-weight-bold small text-muted">ตำแหน่ง:</label>
-                      <select
+                      <label htmlFor="fld-user-edit-9" className="font-weight-bold small text-muted">ตำแหน่ง:</label>
+                      <select id="fld-user-edit-9"
                         name="position_id"
                         className="form-control"
                         value={form.position_id}
@@ -519,8 +519,8 @@ const UserEdit = ({ variant }) => {
                     </div>
 
                     <div className="col-md-4 mb-3">
-                      <label className="font-weight-bold small text-muted">วิทยฐานะ:</label>
-                      <select
+                      <label htmlFor="fld-user-edit-10" className="font-weight-bold small text-muted">วิทยฐานะ:</label>
+                      <select id="fld-user-edit-10"
                         name="academic_id"
                         className="form-control"
                         value={form.academic_id}
@@ -538,15 +538,14 @@ const UserEdit = ({ variant }) => {
                   {showSchool && (
                     <div className="row">
                       <div className="col-md-4 mb-3">
-                        <label className="font-weight-bold small text-muted">สถานศึกษา:</label>
-                        <select
+                        <label htmlFor="fld-user-edit-101" className="font-weight-bold small text-muted">สถานศึกษา:</label>
+                        <select id="fld-user-edit-101"
                           name="school"
                           className="form-control"
                           value={form.school}
                           onChange={handleChange}
                           required
-                          disabled={profile?.level === 'admin_school'}
-                        >
+                          disabled={profile?.level === 'admin_school'} aria-label="โรงเรียน">
                           <option value="">โรงเรียน</option>
                           {lists.school.map((row) => (
                             <option key={row.school_id} value={row.school_id}>{row.school_name}</option>
@@ -557,22 +556,21 @@ const UserEdit = ({ variant }) => {
                       {showHeadDepartment && (
                         <>
                           <div className="col-md-4 mb-3">
-                            <label className="font-weight-bold small text-muted">หัวหน้ากลุ่มสาระฯ:</label>
-                            <select
+                            <label htmlFor="fld-user-edit-102" className="font-weight-bold small text-muted">หัวหน้ากลุ่มสาระฯ:</label>
+                            <select id="fld-user-edit-102"
                               name="headDepartment"
                               className="form-control"
                               value={form.headDepartment || '0'}
                               onChange={handleChange}
-                              required
-                            >
+                              required aria-label="ไม่ได้เป็นหัวหน้ากลุ่มสาระ">
                               <option value="0">ไม่ได้เป็นหัวหน้ากลุ่มสาระ</option>
                               <option value="1">เป็นหัวหน้ากลุ่มสาระ</option>
                             </select>
                           </div>
 
                           <div className="col-md-4 mb-3">
-                            <label className="font-weight-bold small text-muted">สิทธิ์ School Admin:</label>
-                            <select
+                            <label htmlFor="fld-user-edit-103" className="font-weight-bold small text-muted">สิทธิ์ School Admin:</label>
+                            <select id="fld-user-edit-103"
                               name="school_admin_level"
                               className="form-control"
                               value={form.level === 'admin_school' ? '1' : '0'}
@@ -587,14 +585,13 @@ const UserEdit = ({ variant }) => {
 
                       {showChairman && (
                         <div className="col-md-4 mb-3">
-                          <label className="font-weight-bold small text-muted">ประธานสหวิทยาเขต:</label>
-                          <select
+                          <label htmlFor="fld-user-edit-104" className="font-weight-bold small text-muted">ประธานสหวิทยาเขต:</label>
+                          <select id="fld-user-edit-104"
                             name="chairman"
                             className="form-control"
                             value={form.chairman || '0'}
                             onChange={handleChange}
-                            required
-                          >
+                            required aria-label="ไม่ได้เป็นประธานสหวิทยาเขต">
                             <option value="0">ไม่ได้เป็นประธานสหวิทยาเขต</option>
                             <option value="1">เป็นประธานสหวิทยาเขต</option>
                           </select>
@@ -606,14 +603,13 @@ const UserEdit = ({ variant }) => {
                   {showTeachSubject && (
                     <div className="row">
                       <div className="col-md-4 mb-3">
-                        <label className="font-weight-bold small text-muted">กลุ่มสาระการเรียนรู้:</label>
-                        <select
+                        <label htmlFor="fld-user-edit-105" className="font-weight-bold small text-muted">กลุ่มสาระการเรียนรู้:</label>
+                        <select id="fld-user-edit-105"
                           name="teach_subject"
                           className="form-control"
                           value={form.teach_subject}
                           onChange={handleChange}
-                          required
-                        >
+                          required aria-label="กลุ่มสาระ">
                           <option value="">กลุ่มสาระ</option>
                           {lists.teachSubject.map((row) => (
                             <option key={row.teach_subject_id} value={row.teach_subject_id}>{row.teach_subject}</option>
@@ -623,14 +619,13 @@ const UserEdit = ({ variant }) => {
 
                       {showKhet && (
                         <div className="col-md-4 mb-3">
-                          <label className="font-weight-bold small text-muted">สหวิทยาเขต:</label>
-                          <select
+                          <label htmlFor="fld-user-edit-106" className="font-weight-bold small text-muted">สหวิทยาเขต:</label>
+                          <select id="fld-user-edit-106"
                             name="khet_code"
                             className="form-control"
                             value={form.khet_code}
                             onChange={handleChange}
-                            required
-                          >
+                            required aria-label="สหวิทยาเขต">
                             <option value="">สหวิทยาเขต</option>
                             {lists.khet.map((row) => (
                               <option key={row.khet_code} value={row.khet_code}>{row.khet_name}</option>
@@ -644,12 +639,12 @@ const UserEdit = ({ variant }) => {
                   {showTeachSubjectName && (
                     <div className="row">
                       <div className="col-md-4 mb-3">
-                        <label className="font-weight-bold small text-muted">วิชาที่ทำการสอน:</label>
-                        <input
+                        <label htmlFor="fld-user-edit-107" className="font-weight-bold small text-muted">วิชาที่ทำการสอน:</label>
+                        <input id="fld-user-edit-107"
                           className="form-control"
                           type="text"
                           name="teach_subject_name"
-                          placeholder="เช่น คณิตศาสตร์เพิ่มเติม"
+                          aria-label="เช่น คณิตศาสตร์เพิ่มเติม" placeholder="เช่น คณิตศาสตร์เพิ่มเติม"
                           value={form.teach_subject_name}
                           onChange={handleChange}
                           required

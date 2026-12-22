@@ -213,7 +213,7 @@ const ContentStandardsAdd = () => {
                 <label className="form-label">
                   กลุ่มสาระการเรียนรู้ <span className="text-danger">*</span>
                 </label>
-                <SearchableSelect
+                <SearchableSelect ariaLabel="กลุ่มสาระการเรียนรู้"
                   options={subjectOptions}
                   value={form.Teach_Subject}
                   onChange={handleTeachSubjectChange}
@@ -226,7 +226,7 @@ const ContentStandardsAdd = () => {
                 <label className="form-label">
                   สาระการเรียนรู้ <span className="text-danger">*</span>
                 </label>
-                <SearchableSelect
+                <SearchableSelect ariaLabel="สาระการเรียนรู้"
                   options={strandOptions}
                   value={form.strands_id}
                   onChange={handleStrandsChange}

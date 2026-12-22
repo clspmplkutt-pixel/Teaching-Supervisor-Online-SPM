@@ -230,17 +230,130 @@ a.text-primary:focus {
   color: var(--lmss-success-text) !important;
 }
 
-/* Yellow and cyan only pass as text on dark surfaces. On light surfaces
-   (cards, tables, dialogs) use the text-safe variants. */
-.card .text-warning,
-.table .text-warning,
-.modal-content .text-warning {
+/* Yellow, cyan and Bootstrap red do not pass as text on light surfaces:
+   use the text-safe variants everywhere, and the light ones on dark surfaces. */
+.text-warning {
   color: var(--lmss-warning-text) !important;
 }
-.card .text-info,
-.table .text-info,
-.modal-content .text-info {
+.text-info {
   color: var(--lmss-info-text) !important;
+}
+.text-danger {
+  color: var(--lmss-danger-text) !important;
+}
+.main-sidebar .text-warning,
+.bg-dark .text-warning,
+.text-white .text-warning,
+.text-light .text-warning {
+  color: #ffc107 !important;
+}
+.main-sidebar .text-info,
+.bg-dark .text-info,
+.text-white .text-info,
+.text-light .text-info {
+  color: #67e8f9 !important;
+}
+.main-sidebar .text-danger,
+.bg-dark .text-danger,
+.text-white .text-danger,
+.text-light .text-danger {
+  color: #fca5a5 !important;
+}
+
+.btn-outline-warning {
+  color: var(--lmss-warning-text);
+  border-color: var(--lmss-warning-text);
+}
+.btn-outline-warning:hover,
+.btn-outline-warning:not(:disabled):not(.disabled):active {
+  background-color: var(--lmss-warning-text);
+  border-color: var(--lmss-warning-text);
+  color: #ffffff;
+}
+.btn-outline-info {
+  color: var(--lmss-info-text);
+  border-color: var(--lmss-info-text);
+}
+.btn-outline-info:hover,
+.btn-outline-info:not(:disabled):not(.disabled):active {
+  background-color: var(--lmss-info-text);
+  border-color: var(--lmss-info-text);
+  color: #ffffff;
+}
+.btn-outline-secondary {
+  color: var(--lmss-text-secondary);
+  border-color: #94a3b8;
+}
+.btn-info,
+.badge-info {
+  background-color: var(--lmss-info-text);
+  border-color: var(--lmss-info-text);
+  color: #ffffff;
+}
+.bg-info {
+  background-color: var(--lmss-info-text) !important;
+}
+.bg-success {
+  background-color: var(--lmss-success-text) !important;
+}
+code {
+  color: #be185d;
+}
+.btn-outline-danger {
+  color: var(--lmss-danger-text);
+  border-color: var(--lmss-danger-text);
+}
+.btn-outline-danger:hover,
+.btn-outline-danger:not(:disabled):not(.disabled):active {
+  background-color: var(--lmss-danger-text);
+  border-color: var(--lmss-danger-text);
+  color: #ffffff;
+}
+/* Alerts: tinted surface with dark text (AdminLTE's solid fills fail with white text) */
+.alert-info {
+  background-color: var(--lmss-info-soft);
+  border-color: #bae6fd;
+  color: #075985;
+}
+.alert-success {
+  background-color: var(--lmss-success-soft);
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+.alert-info a,
+.alert-success a {
+  color: inherit;
+  text-decoration: underline;
+}
+/* AdminLTE colour cards (card-info, card-navy, ...): a white header with the
+   normal dark title and an accent line, instead of a solid fill that the title
+   cannot be read on. */
+.content-wrapper .card[class*=" card-"]:not(.card-outline) > .card-header {
+  background-color: var(--lmss-surface) !important;
+  color: var(--lmss-text) !important;
+  border-top: 3px solid var(--lmss-primary);
+}
+.content-wrapper .card[class*=" card-"]:not(.card-outline) > .card-header .btn-tool {
+  color: var(--lmss-text-secondary);
+}
+.content-wrapper .nav-pills .nav-link:not(.active) {
+  color: var(--lmss-text-secondary);
+}
+.select2-container .select2-selection__placeholder {
+  color: var(--lmss-text-secondary) !important;
+}
+.select2-container .select2-selection__clear {
+  background-color: #64748b !important;
+  color: #ffffff !important;
+}
+/* A coloured card header carries white text; the default dark title is for white headers */
+.card-header.bg-primary .card-title,
+.card-header.bg-success .card-title,
+.card-header.bg-info .card-title,
+.card-header.bg-danger .card-title,
+.card-header.bg-dark .card-title,
+.card-header.bg-secondary .card-title {
+  color: #ffffff !important;
 }
 
 .text-muted,
@@ -289,6 +402,15 @@ summary:focus-visible,
 main:focus {
   outline: none;
 }
+/* Bootstrap custom checkboxes and radios hide the real input: show the ring on the drawn box */
+.custom-control-input:focus-visible ~ .custom-control-label::before {
+  outline: 2px solid var(--lmss-focus);
+  outline-offset: 2px;
+}
+/* A field the form has just rejected */
+[aria-invalid="true"] {
+  border-color: var(--lmss-danger-text) !important;
+}
 
 /* Skip link: first Tab stop, visible only while focused */
 .lmss-skip-link {
@@ -311,6 +433,81 @@ main:focus {
 /* Shell text never below 12 px */
 .main-footer .badge {
   font-size: 0.78rem;
+}
+
+/* Sticky side panel on wide screens only: on phones it would cover half the screen */
+@media (min-width: 992px) {
+  .lmss-sticky-lg {
+    position: sticky;
+    top: 76px;
+    z-index: 10;
+  }
+}
+
+/* ==========================================================================
+   Pager (shared: lists paged on the client)
+   ========================================================================== */
+.lmss-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--lmss-border);
+}
+.lmss-pager__summary,
+.lmss-pager__total {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--lmss-text-secondary);
+}
+.lmss-pager__list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lmss-pager__btn {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--lmss-border);
+  border-radius: var(--lmss-radius-sm);
+  background: var(--lmss-surface);
+  color: var(--lmss-text);
+  font-family: var(--lmss-font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lmss-pager__btn:hover:not(:disabled) {
+  background: var(--lmss-primary-soft);
+  border-color: var(--lmss-primary);
+}
+.lmss-pager__btn.is-current {
+  background: var(--lmss-primary);
+  border-color: var(--lmss-primary);
+  color: #ffffff;
+}
+.lmss-pager__btn:disabled {
+  color: var(--lmss-text-muted);
+  background: var(--lmss-bg);
+  cursor: not-allowed;
+}
+/* Inside a table that scrolls sideways, the pager stays put while the table moves */
+.table-responsive > .lmss-pager {
+  position: sticky;
+  left: 0;
+}
+@media (max-width: 575.98px) {
+  .lmss-pager {
+    justify-content: center;
+  }
+  .lmss-pager__total {
+    display: none;
+  }
 }
 
 /* ==========================================================================

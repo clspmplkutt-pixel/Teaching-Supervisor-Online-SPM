@@ -234,6 +234,7 @@ export const roleModules = {
   ],
   admin_school: [
     'info',
+    'statusplan',
     'confirmUser',
     'userteacher',
     'userheadDepartment',
@@ -293,7 +294,7 @@ export const roleMenuSections = {
     {
       title: 'บริหาร & อนุมัติแผนการสอน',
       icon: 'fa-solid fa-clipboard-check',
-      items: ['Plan_Check', 'statusplan_pass', 'view_scoring'],
+      items: ['Plan_Check', 'statusplan', 'statusplan_pass', 'view_scoring'],
     },
     {
       title: 'ข้อมูลส่วนตัว & บัญชี',
@@ -323,6 +324,11 @@ export const roleMenuSections = {
       title: 'ภาพรวมสถานศึกษา',
       icon: 'fa-solid fa-school',
       items: ['info', 'supervision_summary'],
+    },
+    {
+      title: 'จัดการแผนการสอนในสถานศึกษา',
+      icon: 'fa-solid fa-clipboard-check',
+      items: ['statusplan'],
     },
     {
       title: 'งานทะเบียนและบุคลากร',

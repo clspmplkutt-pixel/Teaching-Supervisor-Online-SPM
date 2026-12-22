@@ -67,7 +67,7 @@
 
 .monitor-kpi-sub {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #64748b;
   margin-top: 4px;
 }
 
@@ -78,11 +78,11 @@
 }
 .kpi-theme-success .monitor-kpi-icon {
   background: rgba(16, 185, 129, 0.12);
-  color: #059669;
+  color: #047857;
 }
 .kpi-theme-warning .monitor-kpi-icon {
   background: rgba(245, 158, 11, 0.12);
-  color: #d97706;
+  color: #b45309;
 }
 .kpi-theme-cyan .monitor-kpi-icon {
   background: rgba(6, 182, 212, 0.12);

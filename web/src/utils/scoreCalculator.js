@@ -114,7 +114,7 @@ export const getQualityBadge = (score) => {
       label: 'ดีเยี่ยม',
       fullLabel: 'ดีเยี่ยม (Excellent)',
       eng: 'Excellent',
-      color: '#059669',
+      color: '#047857',
       bg: '#ecfdf5',
       textClass: 'text-success',
       badgeClass: 'badge-success',
@@ -126,7 +126,7 @@ export const getQualityBadge = (score) => {
       label: 'ดีมาก',
       fullLabel: 'ดีมาก (Very Good)',
       eng: 'Very Good',
-      color: '#2563eb',
+      color: '#1d4ed8',
       bg: '#eff6ff',
       textClass: 'text-primary',
       badgeClass: 'badge-primary',
@@ -150,7 +150,7 @@ export const getQualityBadge = (score) => {
       label: 'พอใช้',
       fullLabel: 'พอใช้ (Fair)',
       eng: 'Fair',
-      color: '#d97706',
+      color: '#b45309',
       bg: '#fffbeb',
       textClass: 'text-warning',
       badgeClass: 'badge-warning',
@@ -162,14 +162,25 @@ export const getQualityBadge = (score) => {
       label: 'ควรปรับปรุง',
       fullLabel: 'ควรปรับปรุง (Needs Improvement)',
       eng: 'Needs Improvement',
-      color: '#dc2626',
+      color: '#b91c1c',
       bg: '#fef2f2',
       textClass: 'text-danger',
       badgeClass: 'badge-danger',
       icon: 'fa-triangle-exclamation',
     };
   }
-  return null;
+  // No score yet. Always return a badge: callers read .label and .color directly,
+  // and a null here used to crash the results page for plans not yet evaluated.
+  return {
+    label: 'ยังไม่มีคะแนน',
+    fullLabel: 'ยังไม่มีคะแนน (Not scored)',
+    eng: 'Not scored',
+    color: '#475569',
+    bg: '#f1f5f9',
+    textClass: 'text-secondary',
+    badgeClass: 'badge-secondary',
+    icon: 'fa-hourglass-half',
+  };
 };
 
 /**

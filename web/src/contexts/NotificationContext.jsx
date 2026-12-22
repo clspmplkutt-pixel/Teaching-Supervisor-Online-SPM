@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../supabaseClient';
 import { useAuth } from './AuthContext';
@@ -174,9 +175,14 @@ export const NotificationProvider = ({ children }) => {
   }, [peopleId, roleId, schoolCode, user]);
 
   useEffect(() => {
-    refreshNotifications();
+    const initialTimer = setTimeout(() => {
+      refreshNotifications();
+    }, 0);
     const interval = setInterval(refreshNotifications, 120000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
   }, [refreshNotifications]);
 
   const contextValue = useMemo(

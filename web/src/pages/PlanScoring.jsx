@@ -227,15 +227,15 @@ const PlanScoring = () => {
     let quality = { label: 'ยังประเมินไม่ครบ', color: '#6b7280', bg: '#f3f4f6', isPass: false };
     if (answeredCount === totalCount && totalCount > 0) {
       if (percentage >= 90) {
-        quality = { label: 'ดีเด่น', eng: 'Excellent', color: '#059669', bg: '#ecfdf5', isPass: true };
+        quality = { label: 'ดีเด่น', eng: 'Excellent', color: '#047857', bg: '#ecfdf5', isPass: true };
       } else if (percentage >= 80) {
-        quality = { label: 'ดีมาก', eng: 'Very Good', color: '#2563eb', bg: '#eff6ff', isPass: true };
+        quality = { label: 'ดีมาก', eng: 'Very Good', color: '#1d4ed8', bg: '#eff6ff', isPass: true };
       } else if (percentage >= 70) {
         quality = { label: 'ดี', eng: 'Good', color: '#0891b2', bg: '#ecfeff', isPass: true };
       } else if (percentage >= 60) {
-        quality = { label: 'พอใช้', eng: 'Fair', color: '#d97706', bg: '#fffbeb', isPass: true };
+        quality = { label: 'พอใช้', eng: 'Fair', color: '#b45309', bg: '#fffbeb', isPass: true };
       } else {
-        quality = { label: 'ต้องปรับปรุง', eng: 'Needs Work', color: '#dc2626', bg: '#fef2f2', isPass: false };
+        quality = { label: 'ต้องปรับปรุง', eng: 'Needs Work', color: '#b91c1c', bg: '#fef2f2', isPass: false };
       }
     }
 
@@ -260,6 +260,36 @@ const PlanScoring = () => {
     if (!planid) return;
     if (alreadyScored) {
       Swal.fire('ข้อมูล', 'แผนการสอนนี้ถูกบันทึกคะแนนเรียบร้อยแล้ว', 'info');
+      return;
+    }
+
+    const activeRole = profile?.level || profile?.level_id || '';
+    const isAdminUser = activeRole === 'admin' || activeRole === 'root';
+    const assignedCommittees = [
+      plan?.committee1,
+      plan?.committee2,
+      plan?.committee3,
+      plan?.committee4,
+      plan?.committee5,
+    ]
+      .filter(Boolean)
+      .map((c) => String(c).trim());
+
+    if (!isAdminUser && (!userId || !assignedCommittees.includes(String(userId).trim()))) {
+      Swal.fire(
+        'ไม่มีสิทธิ์ประเมินแผนนี้',
+        'ท่านไม่ได้รับแต่งตั้งให้เป็นคณะกรรมการประเมินของแผนการสอนนี้ จึงไม่สามารถบันทึกผลคะแนนได้',
+        'error'
+      );
+      return;
+    }
+
+    if (!isAdminUser && Number(plan?.plan_status || 0) < 5) {
+      Swal.fire(
+        'ยังไม่ถึงขั้นตอนการประเมิน',
+        'กรุณารอให้ครูผู้สอนแนบคลิปการสอนก่อน จึงจะสามารถบันทึกผลการประเมินได้',
+        'warning'
+      );
       return;
     }
 
@@ -477,7 +507,7 @@ const PlanScoring = () => {
       <div className="row g-4">
         {/* LEFT COLUMN: Sticky Media & Teaching Reflection Panel */}
         <div className="col-lg-5 col-12">
-          <div style={{ position: 'sticky', top: '76px', zIndex: 10 }}>
+          <div className="lmss-sticky-lg">
             <div className="card shadow-sm border-0 overflow-hidden mb-3" style={{ borderRadius: '12px' }}>
               <div className="card-header bg-white border-bottom p-0">
                 <ul className="nav nav-tabs border-0" role="tablist">
@@ -763,7 +793,7 @@ const PlanScoring = () => {
                 <textarea
                   className="form-control"
                   rows={4}
-                  placeholder="กรอกข้อเสนอแนะ เทคนิควิธีการสอน หรือจุดเด่นจุดควรพัฒนาสำหรับครูผู้สอน..."
+                  aria-label="กรอกข้อเสนอแนะ เทคนิควิธีการสอน หรือจุดเด่นจุดควรพัฒนาสำหรับครูผู้สอน" placeholder="กรอกข้อเสนอแนะ เทคนิควิธีการสอน หรือจุดเด่นจุดควรพัฒนาสำหรับครูผู้สอน..."
                   value={comment}
                   onChange={handleCommentChange}
                   disabled={alreadyScored}

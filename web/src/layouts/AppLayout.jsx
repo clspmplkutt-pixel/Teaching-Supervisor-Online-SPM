@@ -5,6 +5,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import PendingWorkAlert from '../components/PendingWorkAlert';
 import BottomNav from '../components/BottomNav';
+import ErrorBoundary from '../components/ErrorBoundary';
 import { useAuth } from '../contexts/AuthContext';
 import { NotificationProvider } from '../contexts/NotificationContext';
 import { moduleLabels } from '../config/roleModules';
@@ -198,7 +199,10 @@ const AppLayout = () => {
           <section className={`content ${!showStandardHeader ? 'pt-3' : ''}`}>
             <div className="container-fluid">
               <PendingWorkAlert />
-              <Outlet />
+              {/* A page that fails to render must not take the menu down with it */}
+              <ErrorBoundary resetKey={`${location.pathname}${location.search}`}>
+                <Outlet />
+              </ErrorBoundary>
             </div>
           </section>
         </main>

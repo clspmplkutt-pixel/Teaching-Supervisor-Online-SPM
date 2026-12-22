@@ -7,6 +7,9 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import StatusBadge from '../components/StatusBadge';
 import { maskThaiId } from '../utils/scoreCalculator';
+import Pager from '../components/Pager';
+import usePagination from '../hooks/usePagination';
+import { mapPage } from '../utils/pagination';
 
 const getRoleId = (user, profile) =>
   profile?.level ||
@@ -25,7 +28,6 @@ const PlanCheck = () => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('pending_director'); // 'pending_director' | 'approved_director' | 'committee'
-  const [viewMode, setViewMode] = useState('auto'); // 'auto', 'card', 'table'
 
   // Lookups
   const [lookups, setLookups] = useState({
@@ -202,10 +204,6 @@ const PlanCheck = () => {
     return directorPlans.filter((p) => ['2', '5', '6', '7', 2, 5, 6, 7].includes(p.plan_status));
   }, [directorPlans]);
 
-  const rejectedDirectorPlans = useMemo(() => {
-    return directorPlans.filter((p) => ['3', 3].includes(p.plan_status));
-  }, [directorPlans]);
-
   // Committee KPI summary
   const committeeKPI = useMemo(() => {
     const total = committeePlans.length;
@@ -257,129 +255,9 @@ const PlanCheck = () => {
   const filteredApprovedDirector = useMemo(() => filterList(approvedDirectorPlans), [approvedDirectorPlans, searchTerm, teacherMap]);
   const filteredCommittee = useMemo(() => filterList(committeePlans), [committeePlans, searchTerm, teacherMap]);
 
-  const renderDirectorPendingCard = (row, idx) => {
-    const tInfo = teacherMap[row.people_id] || {};
-    const teacherName = tInfo.name || (row.people_id ? maskThaiId(row.people_id) : '-');
-
-    return (
-      <div key={`m-dpen-${row.planid}`} className="card shadow-sm border mb-3 rounded-lg overflow-hidden">
-        <div className="card-header bg-light d-flex justify-content-between align-items-center py-2 px-3 border-bottom">
-          <div className="d-flex align-items-center">
-            <span className="badge badge-warning text-dark mr-2">#{idx + 1}</span>
-            <span className="font-weight-bold text-dark">{teacherName}</span>
-          </div>
-          <StatusBadge status={row.plan_status} short />
-        </div>
-        <div className="card-body p-3">
-          <h5 className="font-weight-bold text-primary mb-1" style={{ fontSize: '0.95rem' }}>
-            {row.subject_name_plan || '-'}
-          </h5>
-          <div className="small text-muted mb-2">
-            {row.subject_name} ({row.subject_code}) • {lookups.gradeLevel[row.grade_level_id] || '-'} • {lookups.teachSubjectShort[row.teach_subject_id] || '-'}
-          </div>
-          {row.subject_content && (
-            <div className="small text-secondary mb-2">
-              <strong>หน่วย:</strong> {row.subject_content}
-            </div>
-          )}
-          <div className="d-flex justify-content-between align-items-center small text-muted pt-2 border-top">
-            <span>ปี {row.edu_year}/{row.edu_term}</span>
-            <div className="d-flex" style={{ gap: '8px' }}>
-              {row.plan_file && (
-                <a href={row.plan_file} target="_blank" rel="noreferrer" className="text-danger font-weight-bold">
-                  <i className="fa-regular fa-file-pdf mr-1"></i>ดู PDF
-                </a>
-              )}
-              {row.plan_clip && (
-                <a href={`https://www.youtube.com/watch?v=${row.plan_clip}`} target="_blank" rel="noreferrer" className="text-danger font-weight-bold ml-2">
-                  <i className="fa-brands fa-youtube mr-1"></i>คลิป
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="card-footer bg-white p-2 border-top">
-          <Link
-            to={`/appointment?planid=${row.planid}&from=Plan_Check`}
-            className="btn btn-primary btn-block btn-sm font-weight-bold shadow-sm"
-          >
-            <i className="fa-solid fa-file-signature mr-1"></i> ตรวจและอนุมัติแผนนี้
-          </Link>
-        </div>
-      </div>
-    );
-  };
-
-  const renderCommitteeCard = (row, index) => {
-    let committee = '';
-    if (row.committee1 === userId) committee = 'committee1';
-    if (row.committee2 === userId) committee = 'committee2';
-    if (row.committee3 === userId) committee = 'committee3';
-    if (row.committee4 === userId) committee = 'committee4';
-    if (row.committee5 === userId) committee = 'committee5';
-
-    const scored = scoreSet.has(String(row.planid));
-    const canScore = Number(row.plan_status) >= 5;
-    const tInfo = teacherMap[row.people_id] || {};
-    const teacherName = tInfo.name || (row.people_id ? maskThaiId(row.people_id) : '-');
-
-    return (
-      <div key={`m-comm-${row.planid}`} className="card shadow-sm border mb-3 rounded-lg overflow-hidden">
-        <div className="card-header bg-light d-flex justify-content-between align-items-center py-2 px-3 border-bottom">
-          <div className="d-flex align-items-center">
-            <span className="badge badge-info mr-2">#{index + 1}</span>
-            <span className="font-weight-bold text-dark">{teacherName}</span>
-          </div>
-          <StatusBadge status={row.plan_status} short />
-        </div>
-        <div className="card-body p-3">
-          {tInfo.school && (
-            <div className="small text-muted mb-1">
-              <i className="fa-solid fa-school mr-1 text-secondary"></i> โรงเรียน{tInfo.school}
-              {tInfo.standing && ` • ${tInfo.standing}`}
-            </div>
-          )}
-          <h5 className="font-weight-bold text-primary mb-1" style={{ fontSize: '0.95rem' }}>
-            {row.subject_name_plan || '-'}
-          </h5>
-          <div className="small text-muted mb-2">
-            {row.subject_name} ({row.subject_code || '-'}) • {lookups.gradeLevel[row.grade_level_id] || ''} • {lookups.teachSubjectShort[row.teach_subject_id] || ''}
-            {row.subject_content && ` • หน่วย: ${row.subject_content}`}
-          </div>
-          <div className="d-flex justify-content-between align-items-center small text-muted pt-2 border-top">
-            <span>ปี {row.edu_year}/{row.edu_term}</span>
-            <div className="d-flex" style={{ gap: '8px' }}>
-              {row.plan_file && (
-                <a href={row.plan_file} target="_blank" rel="noreferrer" className="text-danger font-weight-bold">
-                  <i className="fa-regular fa-file-pdf mr-1"></i> ดู PDF
-                </a>
-              )}
-              {row.plan_clip && (
-                <a href={`https://www.youtube.com/watch?v=${row.plan_clip}`} target="_blank" rel="noreferrer" className="text-danger font-weight-bold ml-2">
-                  <i className="fa-brands fa-youtube mr-1"></i> คลิปสอน
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="card-footer bg-white p-2 border-top">
-          {scored ? (
-            <Link to={`/view_scoring?planid=${row.planid}`} className="btn btn-outline-success btn-block btn-sm font-weight-bold">
-              <i className="fa-solid fa-check mr-1"></i> ประเมินแล้ว (ดูผลคะแนน)
-            </Link>
-          ) : canScore ? (
-            <Link to={`/Plan_scoring?committee=${committee}&planid=${row.planid}`} className="btn btn-danger btn-block btn-sm font-weight-bold shadow-sm">
-              <i className="fa-solid fa-pen-to-square mr-1"></i> ประเมินแผนและคลิป
-            </Link>
-          ) : (
-            <button type="button" className="btn btn-light border btn-block btn-sm text-muted font-weight-bold" disabled>
-              <i className="fa-solid fa-clock mr-1 text-warning"></i> รอครูส่งคลิปการสอน
-            </button>
-          )}
-        </div>
-      </div>
-    );
-  };
+  const pendingPager = usePagination(filteredPendingDirector, { resetKey: searchTerm });
+  const approvedPager = usePagination(filteredApprovedDirector, { resetKey: searchTerm });
+  const committeePager = usePagination(filteredCommittee, { resetKey: searchTerm });
 
   if (loading || profileLoading) {
     return <LoadingSpinner message="กำลังโหลดรายการแผนการสอน..." fullPage={false} />;
@@ -534,7 +412,7 @@ const PlanCheck = () => {
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="ค้นหาชื่อครู, รหัสวิชา, แผน..."
+                    aria-label="ค้นหาชื่อครู, รหัสวิชา, แผน" placeholder="ค้นหาชื่อครู, รหัสวิชา, แผน..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -569,7 +447,7 @@ const PlanCheck = () => {
                         </td>
                       </tr>
                     ) : (
-                      filteredPendingDirector.map((row, idx) => {
+                      mapPage(pendingPager, (row, idx) => {
                         const tInfo = teacherMap[row.people_id] || {};
                         const teacherName = tInfo.name || maskThaiId(row.people_id);
 
@@ -619,6 +497,7 @@ const PlanCheck = () => {
                     )}
                   </tbody>
                 </table>
+                <Pager pager={pendingPager} unit="แผน" />
               </div>
             )}
 
@@ -645,7 +524,7 @@ const PlanCheck = () => {
                         </td>
                       </tr>
                     ) : (
-                      filteredApprovedDirector.map((row, idx) => {
+                      mapPage(approvedPager, (row, idx) => {
                         const tInfo = teacherMap[row.people_id] || {};
                         const comms = [row.committee1, row.committee2, row.committee3, row.committee4, row.committee5].filter(Boolean);
 
@@ -689,6 +568,7 @@ const PlanCheck = () => {
                     )}
                   </tbody>
                 </table>
+                <Pager pager={approvedPager} unit="แผน" />
               </div>
             )}
 
@@ -715,7 +595,7 @@ const PlanCheck = () => {
                         </td>
                       </tr>
                     ) : (
-                      filteredCommittee.map((row, idx) => {
+                      mapPage(committeePager, (row, idx) => {
                         const tInfo = teacherMap[row.people_id] || {};
                         const scored = scoreSet.has(String(row.planid));
                         const canScore = Number(row.plan_status) >= 5;
@@ -769,6 +649,7 @@ const PlanCheck = () => {
                     )}
                   </tbody>
                 </table>
+                <Pager pager={committeePager} unit="แผน" />
               </div>
             )}
           </div>
@@ -836,7 +717,7 @@ const PlanCheck = () => {
               <input
                 type="text"
                 className="form-control"
-                placeholder="ค้นหาชื่อครู, โรงเรียน, วิชา..."
+                aria-label="ค้นหาชื่อครู, โรงเรียน, วิชา" placeholder="ค้นหาชื่อครู, โรงเรียน, วิชา..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -869,7 +750,7 @@ const PlanCheck = () => {
                     </td>
                   </tr>
                 ) : (
-                  filteredCommittee.map((row, idx) => {
+                  mapPage(committeePager, (row, idx) => {
                     const tInfo = teacherMap[row.people_id] || {};
                     const scored = scoreSet.has(String(row.planid));
                     const canScore = Number(row.plan_status) >= 5;
@@ -933,6 +814,7 @@ const PlanCheck = () => {
                 )}
               </tbody>
             </table>
+            <Pager pager={committeePager} unit="แผน" />
           </div>
         </div>
       </div>

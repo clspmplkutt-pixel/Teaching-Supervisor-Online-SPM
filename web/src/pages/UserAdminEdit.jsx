@@ -98,12 +98,12 @@ const UserAdminEdit = () => {
               <form onSubmit={handleSubmit}>
                 <div className="row">
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">ชื่อผู้ใช้งาน (Username):</label>
-                    <input type="text" className="form-control" name="user" value={form.user} readOnly disabled />
+                    <label htmlFor="fld-user-admin-edit-1" className="font-weight-bold small text-muted">ชื่อผู้ใช้งาน (Username):</label>
+                    <input id="fld-user-admin-edit-1" type="text" className="form-control" name="user" value={form.user} readOnly disabled />
                   </div>
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">ชื่อ - นามสกุล:</label>
-                    <input
+                    <label htmlFor="fld-user-admin-edit-2" className="font-weight-bold small text-muted">ชื่อ - นามสกุล:</label>
+                    <input id="fld-user-admin-edit-2"
                       type="text"
                       className="form-control"
                       name="name"
@@ -113,8 +113,8 @@ const UserAdminEdit = () => {
                     />
                   </div>
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">อีเมล:</label>
-                    <input
+                    <label htmlFor="fld-user-admin-edit-3" className="font-weight-bold small text-muted">อีเมล:</label>
+                    <input id="fld-user-admin-edit-3"
                       type="email"
                       className="form-control"
                       name="email"
@@ -123,8 +123,8 @@ const UserAdminEdit = () => {
                     />
                   </div>
                   <div className="col-md-6 mb-3">
-                    <label className="font-weight-bold small text-muted">เบอร์โทรศัพท์:</label>
-                    <input
+                    <label htmlFor="fld-user-admin-edit-4" className="font-weight-bold small text-muted">เบอร์โทรศัพท์:</label>
+                    <input id="fld-user-admin-edit-4"
                       type="tel"
                       className="form-control"
                       name="telephone"

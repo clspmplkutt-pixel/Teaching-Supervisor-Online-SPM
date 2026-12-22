@@ -482,14 +482,14 @@ const ConfirmUser = () => {
           <hr className="my-3" />
           <div className="row align-items-end">
             <div className="col-lg-4 col-md-6 mb-2">
-              <label className="small text-muted font-weight-bold mb-1">ค้นหาผู้สมัคร</label>
+              <label htmlFor="fld-confirm-user-1" className="small text-muted font-weight-bold mb-1">ค้นหาผู้สมัคร</label>
               <div className="input-group">
                 <div className="input-group-prepend">
                   <span className="input-group-text bg-white">
                     <i className="fa-solid fa-magnifying-glass text-muted"></i>
                   </span>
                 </div>
-                <input
+                <input id="fld-confirm-user-1"
                   type="text"
                   className="form-control"
                   placeholder="ชื่อ-นามสกุล, เลขบัตร, ตำแหน่ง, เบอร์โทร..."
@@ -515,6 +515,7 @@ const ConfirmUser = () => {
               {isSchoolScoped ? (
                 <input
                   type="text"
+                  aria-label="สถานศึกษา"
                   className="form-control bg-light"
                   value={lookups.school[scopedSchool] || scopedSchool}
                   readOnly
@@ -576,8 +577,7 @@ const ConfirmUser = () => {
               className="form-control form-control-sm"
               style={{ width: '75px' }}
               value={pageSize}
-              onChange={(e) => setPageSize(Number(e.target.value))}
-            >
+              onChange={(e) => setPageSize(Number(e.target.value))} aria-label="25">
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>
@@ -623,6 +623,7 @@ const ConfirmUser = () => {
                         type="checkbox"
                         checked={allFilteredSelected}
                         onChange={handleToggleSelectAllFiltered}
+                        aria-label="เลือกทุกรายการที่แสดง"
                         title="เลือกทั้งหมดตามตัวกรอง"
                       />
                     </th>
@@ -653,6 +654,7 @@ const ConfirmUser = () => {
                             type="checkbox"
                             checked={isSelected}
                             onChange={(e) => handleSelectRow(row.id, e.target.checked)}
+                            aria-label={`เลือก ${row.name || ''} ${row.lastname || ''}`.trim()}
                           />
                         </td>
                         <td className="text-center text-muted small">{rowNum}</td>
@@ -791,7 +793,7 @@ const ConfirmUser = () => {
               >
                 <i className="fa-solid fa-chevron-left"></i> ก่อนหน้า
               </button>
-              <span className="btn btn-light disabled font-weight-bold">
+              <span className="btn btn-light font-weight-bold text-dark" style={{ pointerEvents: 'none' }}>
                 หน้า {safePage} / {totalPages}
               </span>
               <button

@@ -246,8 +246,8 @@ const SchoolSize = () => {
                 <div className="modal-body">
                   <div className="row">
                     <div className="col-4 form-group mb-3">
-                      <label className="form-label">รหัสขนาด</label>
-                      <input
+                      <label htmlFor="fld-school-size-1" className="form-label">รหัสขนาด</label>
+                      <input id="fld-school-size-1"
                         type="text"
                         className="form-control bg-light"
                         value={editModal.form.schoolsize_id}
@@ -255,8 +255,8 @@ const SchoolSize = () => {
                       />
                     </div>
                     <div className="col-8 form-group mb-3">
-                      <label className="form-label">ชื่อขนาดโรงเรียน</label>
-                      <input
+                      <label htmlFor="fld-school-size-2" className="form-label">ชื่อขนาดโรงเรียน</label>
+                      <input id="fld-school-size-2"
                         type="text"
                         className="form-control bg-light"
                         value={editModal.form.schoolsize_name}
@@ -266,8 +266,8 @@ const SchoolSize = () => {
                   </div>
 
                   <div className="form-group mb-3">
-                    <label className="form-label">คำอธิบายเกณฑ์</label>
-                    <input
+                    <label htmlFor="fld-school-size-3" className="form-label">คำอธิบายเกณฑ์</label>
+                    <input id="fld-school-size-3"
                       type="text"
                       className="form-control"
                       value={editModal.form.schoolsize_details}
@@ -283,8 +283,8 @@ const SchoolSize = () => {
 
                   <div className="row">
                     <div className="col-md-6 form-group mb-3">
-                      <label className="form-label">จำนวนนักเรียนน้อยสุด (คน)</label>
-                      <input
+                      <label htmlFor="fld-school-size-4" className="form-label">จำนวนนักเรียนน้อยสุด (คน)</label>
+                      <input id="fld-school-size-4"
                         type="number"
                         min="0"
                         className="form-control"
@@ -299,8 +299,8 @@ const SchoolSize = () => {
                       />
                     </div>
                     <div className="col-md-6 form-group mb-0">
-                      <label className="form-label">จำนวนนักเรียนมากสุด (คน)</label>
-                      <input
+                      <label htmlFor="fld-school-size-5" className="form-label">จำนวนนักเรียนมากสุด (คน)</label>
+                      <input id="fld-school-size-5"
                         type="number"
                         min="0"
                         className="form-control"

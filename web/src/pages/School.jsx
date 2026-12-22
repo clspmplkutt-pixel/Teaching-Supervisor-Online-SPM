@@ -10,6 +10,9 @@ import EmptyState from '../components/EmptyState';
 import { showToast } from '../utils/toast';
 import LoadError from '../components/LoadError';
 import { toThaiError } from '../utils/errorMessage';
+import Pager from '../components/Pager';
+import usePagination from '../hooks/usePagination';
+import { mapPage } from '../utils/pagination';
 
 const toNum = (value) => {
   const n = Number(value);
@@ -260,6 +263,10 @@ const School = () => {
     }
   };
 
+  const pager = usePagination(filteredRows, {
+    resetKey: `${search}|${provinceFilter}|${khetFilter}|${sizeFilter}|${statusFilter}`,
+  });
+
   if (loading || schoolLookupLoading || userLookupLoading || yearLoading) {
     return <LoadingSpinner message="กำลังโหลดข้อมูลสถานศึกษาและสถิตินักเรียน..." />;
   }
@@ -427,7 +434,7 @@ const School = () => {
                 <input
                   type="text"
                   className="form-control border-left-0"
-                  placeholder="ค้นหาชื่อโรงเรียน, รหัส MOECODE, ผอ., สหวิทยาเขต..."
+                  aria-label="ค้นหาชื่อโรงเรียน, รหัส MOECODE, ผอ., สหวิทยาเขต" placeholder="ค้นหาชื่อโรงเรียน, รหัส MOECODE, ผอ., สหวิทยาเขต..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -445,8 +452,7 @@ const School = () => {
               <select
                 className="custom-select custom-select-sm"
                 value={provinceFilter}
-                onChange={(e) => setProvinceFilter(e.target.value)}
-              >
+                onChange={(e) => setProvinceFilter(e.target.value)} aria-label="ทุกจังหวัด">
                 <option value="">ทุกจังหวัด</option>
                 {provinceOptions.map((p) => (
                   <option key={p.province_id} value={p.province_id}>
@@ -460,8 +466,7 @@ const School = () => {
               <select
                 className="custom-select custom-select-sm"
                 value={khetFilter}
-                onChange={(e) => setKhetFilter(e.target.value)}
-              >
+                onChange={(e) => setKhetFilter(e.target.value)} aria-label="ทุกสหวิทยาเขต">
                 <option value="">ทุกสหวิทยาเขต</option>
                 {(schoolLists.khet || []).map((k) => (
                   <option key={k.khet_code} value={k.khet_code}>
@@ -475,8 +480,7 @@ const School = () => {
               <select
                 className="custom-select custom-select-sm"
                 value={sizeFilter}
-                onChange={(e) => setSizeFilter(e.target.value)}
-              >
+                onChange={(e) => setSizeFilter(e.target.value)} aria-label="ทุกขนาดโรงเรียน">
                 <option value="">ทุกขนาดโรงเรียน</option>
                 {(schoolLists.schoolSize || []).map((s) => (
                   <option key={s.schoolsize_id} value={s.schoolsize_id}>
@@ -527,7 +531,7 @@ const School = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredRows.map((row) => {
+                  {mapPage(pager, (row) => {
                     const active = String(row.school_flag) === '1';
                     return (
                       <tr key={row.school_id} className={!active ? 'text-muted bg-light' : ''}>
@@ -583,6 +587,7 @@ const School = () => {
                   })}
                 </tbody>
               </table>
+              <Pager pager={pager} unit="โรงเรียน" />
             </div>
           )}
         </div>

@@ -3,7 +3,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
-import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeWatchUrl } from '../utils/scoreCalculator';
+import { getYouTubeEmbedUrl, getYouTubeWatchUrl } from '../utils/scoreCalculator';
 
 const useQuery = () => {
   const { search } = useLocation();
@@ -42,8 +42,8 @@ const PlanClip = () => {
 
         const [teacherRes, prefixRes, subjectRes, gradeRes, schoolRes] = await Promise.all([
           planData?.people_id
-            ? supabase.from('tbl_Users').select('*').eq('people_id', planData.people_id).maybeSingle()
-            : Promise.resolve({ data: null }),
+            ? supabase.from('tbl_Users').select('*').eq('people_id', planData.people_id).order('id', { ascending: false }).limit(1)
+            : Promise.resolve({ data: [] }),
           supabase.from('tbl_system_prefix').select('prefix_id, prefix'),
           supabase.from('tbl_system_Teach_Subject').select('teach_subject_id, teach_subject'),
           supabase.from('tbl_system_GradeLevel').select('grade_level_id, grade_level_name'),
@@ -61,7 +61,7 @@ const PlanClip = () => {
 
         if (mounted) {
           setPlan(planData || null);
-          setTeacher(teacherRes.data || null);
+          setTeacher(teacherRes.data?.[0] || null);
           setLookups({
             prefix: prefixMap,
             teachSubject: teachSubjectMap,

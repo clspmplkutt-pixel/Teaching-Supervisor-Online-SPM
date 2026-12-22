@@ -98,7 +98,7 @@ const ManageUserAdmin = () => {
               <input
                 type="text"
                 className="form-control form-control-sm"
-                placeholder="ค้นหาชื่อ, username, อีเมล..."
+                aria-label="ค้นหาชื่อ, username, อีเมล" placeholder="ค้นหาชื่อ, username, อีเมล..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />

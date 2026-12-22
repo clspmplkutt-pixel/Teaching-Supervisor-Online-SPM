@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { cleanThaiId, formatThaiId, isValidThaiId, maskThaiId } from '../src/utils/thaiId.js';
 import { thaiYear, thaiDateFull } from '../src/utils/thaiDate.js';
-import { extractYouTubeId, getYouTubeWatchUrl, getYouTubeEmbedUrl } from '../src/utils/scoreCalculator.js';
+import { extractYouTubeId, getYouTubeWatchUrl, getYouTubeEmbedUrl, getQualityBadge, calculatePlanScoreFromRows } from '../src/utils/scoreCalculator.js';
 import { birthdayPasswordForms, matchUserPassword, pickBestMatch } from '../src/utils/userLookup.js';
 import { encryptLegacyPassword, encryptLegacyPasswordPHP } from '../src/utils/legacyCrypto.js';
 import {
@@ -114,4 +114,45 @@ test('errors: one failed response fails the whole load', () => {
   assert.doesNotThrow(() => throwIfAnyError([{ data: [] }, { data: null, error: null }]));
   // The Supabase error object itself is thrown, so callers can read its message and code
   assert.throws(() => throwIfAnyError([{ data: [] }, { error: { message: 'boom' } }]), (e) => e.message === 'boom');
+});
+
+test('scores: a quality badge always exists, including for plans with no score', () => {
+  for (const score of [0, null, undefined, 'abc', -5, 1, 59.9, 60, 70, 80, 90, 100]) {
+    const badge = getQualityBadge(score);
+    assert.ok(badge && typeof badge.label === 'string' && badge.label.length > 0, `score ${score}`);
+    assert.ok(badge.color && badge.textClass && badge.badgeClass, `score ${score}`);
+  }
+  assert.equal(getQualityBadge(0).label, 'ยังไม่มีคะแนน');
+  assert.equal(getQualityBadge(95).label, 'ดีเยี่ยม');
+  assert.equal(getQualityBadge(45).label, 'ควรปรับปรุง');
+});
+
+test('scores: averages only evaluators who scored, and is 0 with no rows', () => {
+  assert.deepEqual(calculatePlanScoreFromRows([]), { percentage: 0, evaluatorCount: 0, byEvaluator: {} });
+  const rows = [
+    { supervision: 'a', score: 4, score_weight: 4 }, { supervision: 'a', score: 2, score_weight: 4 },
+    { supervision: 'b', score: 4, score_weight: 4 }, { supervision: 'b', score: 4, score_weight: 4 },
+  ];
+  const result = calculatePlanScoreFromRows(rows);
+  assert.equal(result.evaluatorCount, 2);
+  assert.deepEqual(result.byEvaluator, { a: 75, b: 100 });
+  assert.equal(result.percentage, 87.5);
+});
+
+test('paging: slices the list, clamps the page, and numbers rows across pages', async () => {
+  const { paginate, pageNumbers } = await import('../src/utils/pagination.js');
+  const items = Array.from({ length: 184 }, (_, i) => i + 1);
+  const first = paginate(items, 1);
+  assert.deepEqual([first.rows.length, first.from, first.to, first.totalPages, first.offset], [25, 1, 25, 8, 0]);
+  const last = paginate(items, 8);
+  assert.deepEqual([last.rows.length, last.from, last.to, last.rows[0]], [9, 176, 184, 176]);
+  assert.equal(paginate(items, 99).page, 8);
+  assert.equal(paginate(items, -3).page, 1);
+  const empty = paginate([], 1);
+  assert.deepEqual([empty.rows.length, empty.from, empty.to, empty.totalPages], [0, 0, 0, 1]);
+  assert.equal(paginate(null, 1).total, 0);
+  assert.deepEqual(pageNumbers(1, 8), [1, 2, 3, 4, 5]);
+  assert.deepEqual(pageNumbers(5, 8), [3, 4, 5, 6, 7]);
+  assert.deepEqual(pageNumbers(8, 8), [4, 5, 6, 7, 8]);
+  assert.deepEqual(pageNumbers(1, 2), [1, 2]);
 });

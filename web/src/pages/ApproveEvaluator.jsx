@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { supabase } from '../supabaseClient';
 import Swal from 'sweetalert2';
+import Pager from '../components/Pager';
+import usePagination from '../hooks/usePagination';
+import { mapPage } from '../utils/pagination';
 
 const ApproveEvaluator = () => {
     const [nominations, setNominations] = useState([]);
@@ -233,9 +236,13 @@ const ApproveEvaluator = () => {
         );
     }, [historyNoms, searchHistory]);
 
+    const pendingPager = usePagination(filteredPendingNoms, { resetKey: searchPending });
+    const historyPager = usePagination(filteredHistoryNoms, { resetKey: searchHistory });
+
+    // "Select all" covers the rows on screen only: nothing off-page gets approved unseen
     const handleSelectAll = (e) => {
         if (e.target.checked) {
-            setSelectedIds(filteredPendingNoms.map(n => n.id));
+            setSelectedIds(pendingPager.rows.map(n => n.id));
         } else {
             setSelectedIds([]);
         }
@@ -301,7 +308,7 @@ const ApproveEvaluator = () => {
                         <input
                             type="text"
                             className="form-control form-control-sm"
-                            placeholder="ค้นหาชื่อ, โรงเรียน..."
+                            aria-label="ค้นหาชื่อ, โรงเรียน" placeholder="ค้นหาชื่อ, โรงเรียน..."
                             style={{ maxWidth: '220px' }}
                             value={searchPending}
                             onChange={(e) => setSearchPending(e.target.value)}
@@ -318,7 +325,8 @@ const ApproveEvaluator = () => {
                                         <input
                                             type="checkbox"
                                             onChange={handleSelectAll}
-                                            checked={filteredPendingNoms.length > 0 && selectedIds.length === filteredPendingNoms.length}
+                                            aria-label="เลือกทุกรายการในหน้านี้"
+                                            checked={pendingPager.rows.length > 0 && pendingPager.rows.every((n) => selectedIds.includes(n.id))}
                                             disabled={filteredPendingNoms.length === 0}
                                         />
                                     </th>
@@ -338,13 +346,14 @@ const ApproveEvaluator = () => {
                                         </td>
                                     </tr>
                                 ) : (
-                                    filteredPendingNoms.map((nom) => (
+                                    mapPage(pendingPager, (nom) => (
                                         <tr key={nom.id}>
                                             <td className="text-center">
                                                 <input
                                                     type="checkbox"
                                                     checked={selectedIds.includes(nom.id)}
                                                     onChange={() => handleSelectRow(nom.id)}
+                                                    aria-label={`เลือก ${nom.nominee_name || 'รายการนี้'}`}
                                                 />
                                             </td>
                                             <td>
@@ -398,6 +407,7 @@ const ApproveEvaluator = () => {
                                 )}
                             </tbody>
                         </table>
+                        <Pager pager={pendingPager} unit="รายการ" />
                     </div>
                 </div>
             </div>
@@ -412,7 +422,7 @@ const ApproveEvaluator = () => {
                     <input
                         type="text"
                         className="form-control form-control-sm"
-                        placeholder="ค้นหาประวัติ..."
+                        aria-label="ค้นหาประวัติ" placeholder="ค้นหาประวัติ..."
                         style={{ maxWidth: '220px' }}
                         value={searchHistory}
                         onChange={(e) => setSearchHistory(e.target.value)}
@@ -440,7 +450,7 @@ const ApproveEvaluator = () => {
                                         </td>
                                     </tr>
                                 ) : (
-                                    filteredHistoryNoms.map((nom, idx) => (
+                                    mapPage(historyPager, (nom, idx) => (
                                         <tr key={nom.id}>
                                             <td className="text-center text-muted small">{idx + 1}</td>
                                             <td>
@@ -462,6 +472,7 @@ const ApproveEvaluator = () => {
                                 )}
                             </tbody>
                         </table>
+                        <Pager pager={historyPager} unit="รายการ" />
                     </div>
                 </div>
             </div>

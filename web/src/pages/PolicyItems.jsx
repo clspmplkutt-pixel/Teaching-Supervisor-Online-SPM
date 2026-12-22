@@ -252,8 +252,8 @@ const PolicyItems = () => {
           {/* Cascading Filter Controls */}
           <div className="row mb-4">
             <div className="col-md-4 mb-2">
-              <label className="font-weight-bold small text-muted">1. วิทยฐานะ:</label>
-              <select
+              <label htmlFor="fld-policy-items-1" className="font-weight-bold small text-muted">1. วิทยฐานะ:</label>
+              <select id="fld-policy-items-1"
                 className="form-control form-control-sm"
                 value={academicId}
                 onChange={(e) => updateParams({ academic_id: e.target.value || '', policy_side: policySide, policy_id: '' })}
@@ -266,8 +266,8 @@ const PolicyItems = () => {
             </div>
 
             <div className="col-md-4 mb-2">
-              <label className="font-weight-bold small text-muted">2. ด้านการประเมิน:</label>
-              <select
+              <label htmlFor="fld-policy-items-2" className="font-weight-bold small text-muted">2. ด้านการประเมิน:</label>
+              <select id="fld-policy-items-2"
                 className="form-control form-control-sm"
                 value={policySide}
                 onChange={(e) => updateParams({ academic_id: academicId, policy_side: e.target.value || '', policy_id: '' })}
@@ -280,8 +280,8 @@ const PolicyItems = () => {
             </div>
 
             <div className="col-md-4 mb-2">
-              <label className="font-weight-bold small text-muted">3. ตัวชี้วัด/องค์ประกอบ:</label>
-              <select
+              <label htmlFor="fld-policy-items-3" className="font-weight-bold small text-muted">3. ตัวชี้วัด/องค์ประกอบ:</label>
+              <select id="fld-policy-items-3"
                 className="form-control form-control-sm"
                 value={policyId}
                 onChange={(e) => updateParams({ academic_id: academicId, policy_side: policySide, policy_id: e.target.value || '' })}
@@ -378,8 +378,8 @@ const PolicyItems = () => {
               <form onSubmit={handleModalSubmit}>
                 <div className="modal-body p-4">
                   <div className="mb-3">
-                    <label className="font-weight-bold small text-muted">ลำดับข้อที่ (no_order):</label>
-                    <input
+                    <label htmlFor="fld-policy-items-101" className="font-weight-bold small text-muted">ลำดับข้อที่ (no_order):</label>
+                    <input id="fld-policy-items-101"
                       type="number"
                       className="form-control"
                       value={modalForm.no_order}
@@ -389,11 +389,11 @@ const PolicyItems = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="font-weight-bold small text-muted">รายละเอียดเกณฑ์การให้คะแนน:</label>
-                    <textarea
+                    <label htmlFor="fld-policy-items-102" className="font-weight-bold small text-muted">รายละเอียดเกณฑ์การให้คะแนน:</label>
+                    <textarea id="fld-policy-items-102"
                       rows={4}
                       className="form-control"
-                      placeholder="ระบุข้อความเกณฑ์การพิจารณา..."
+                      aria-label="ระบุข้อความเกณฑ์การพิจารณา" placeholder="ระบุข้อความเกณฑ์การพิจารณา..."
                       value={modalForm.text}
                       onChange={(e) => setModalForm(prev => ({ ...prev, text: e.target.value }))}
                       required
