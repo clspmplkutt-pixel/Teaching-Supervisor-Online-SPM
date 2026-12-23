@@ -426,7 +426,7 @@ const Login = () => {
             {/* Right Login Form Panel */}
             <div className="col-lg-7 bg-white p-4 p-md-5">
               <div className="mb-4">
-                <h4 className="font-weight-bold text-dark mb-1">เข้าสู่ระบบผู้ใช้งาน</h4>
+                <h1 className="font-weight-bold text-dark mb-1" style={{ fontSize: '1.4rem' }}>เข้าสู่ระบบผู้ใช้งาน</h1>
                 <p className="text-muted small mb-0">
                   กรอกเลขประจำตัวประชาชนและรหัสผ่านเพื่อเข้าใช้งานระบบนิเทศออนไลน์
                 </p>

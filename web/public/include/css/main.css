@@ -932,6 +932,40 @@ main:focus {
 .text-danger-emphasis  { color: #b91c1c !important; }
 .border-light-subtle   { border-color: #e2e8f0 !important; }
 
+/* WCAG 2.1 AA Contrast Guarantees on Light Surfaces (>= 4.5:1) */
+.card .text-warning,
+.bg-white .text-warning,
+.bg-light .text-warning,
+.table .text-warning {
+  color: #b45309 !important;
+}
+
+.card .text-info,
+.bg-white .text-info,
+.bg-light .text-info,
+.table .text-info {
+  color: #0369a1 !important;
+}
+
+.card .text-danger,
+.bg-white .text-danger,
+.bg-light .text-danger,
+.table .text-danger {
+  color: #b91c1c !important;
+}
+
+/* Respect OS Reduced-Motion Preference (stops infinite pulse/shimmer loops) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .badge.bg-success   { color: #fff; }
 .badge.bg-primary   { color: #fff; }
 .badge.bg-danger    { color: #fff; }

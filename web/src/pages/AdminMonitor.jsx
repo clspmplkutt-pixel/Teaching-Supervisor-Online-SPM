@@ -743,8 +743,70 @@ const AdminMonitor = () => {
                                 </div>
                             </div>
 
-                            {/* School Table */}
-                            <div className="table-responsive">
+                            {/* Mobile Card View (< 768px) — Schools */}
+                            <div className="d-block d-md-none">
+                                {filteredSchools.length === 0 ? (
+                                    <EmptyState message="ไม่พบข้อมูลโรงเรียนที่ตรงตามเงื่อนไขการค้นหา" />
+                                ) : (
+                                    mapPage(schoolPager, (s, idx) => (
+                                        <div key={`m-mon-sch-${s.id}`} className="card border shadow-none mb-3" style={{ borderRadius: '12px' }}>
+                                            <div className="card-body p-3">
+                                                <div className="d-flex justify-content-between align-items-start mb-2" style={{ gap: '8px' }}>
+                                                    <div>
+                                                        <span className="badge badge-light border mr-1">#{idx + 1}</span>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setSelectedSchoolModal(s)}
+                                                            className="btn btn-link p-0 text-primary font-weight-bold text-left align-baseline"
+                                                            style={{ lineHeight: 1.4 }}
+                                                        >
+                                                            {s.name}
+                                                        </button>
+                                                        <div className="small text-muted mt-1">
+                                                            {s.province} (อ.{s.district}) • {s.khet}
+                                                        </div>
+                                                    </div>
+                                                    {s.usageStatus === 'submitted' ? (
+                                                        <span className="badge badge-success px-2 py-1 flex-shrink-0">ส่งแผนแล้ว</span>
+                                                    ) : s.usageStatus === 'registered' ? (
+                                                        <span className="badge badge-warning text-dark px-2 py-1 flex-shrink-0">รอส่งแผน</span>
+                                                    ) : (
+                                                        <span className="badge badge-danger px-2 py-1 flex-shrink-0">ยังไม่เข้าใช้</span>
+                                                    )}
+                                                </div>
+                                                <div className="d-flex flex-wrap small py-2 border-top border-bottom mb-2" style={{ gap: '12px' }}>
+                                                    <span>ครูในระบบ: <strong>{s.usersCount} คน</strong></span>
+                                                    <span>แผนที่ส่ง: <strong className="text-primary">{s.plansTotal} แผน</strong></span>
+                                                    <span>ประเมินครบ: <strong className="text-success">{s.plansEvaluated} แผน</strong></span>
+                                                </div>
+                                                <div className="d-flex" style={{ gap: '8px' }}>
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-sm btn-outline-info font-weight-bold flex-fill"
+                                                        style={{ minHeight: '38px' }}
+                                                        onClick={() => setSelectedSchoolModal(s)}
+                                                    >
+                                                        <i className="fa-solid fa-eye mr-1"></i> ดูรายละเอียด
+                                                    </button>
+                                                    {s.plansTotal === 0 && (
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-sm btn-success font-weight-bold px-3"
+                                                            onClick={() => handleRemindSchool(s)}
+                                                            style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a', minHeight: '38px' }}
+                                                        >
+                                                            <i className="fa-brands fa-line mr-1"></i> ติดตาม
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+
+                            {/* School Table (>= 768px) */}
+                            <div className="table-responsive d-none d-md-block">
                                 <table className="table table-bordered table-striped table-hover monitor-table">
                                     <thead>
                                         <tr className="text-center bg-light">
@@ -786,7 +848,13 @@ const AdminMonitor = () => {
                                                             type="button"
                                                             onClick={() => setSelectedSchoolModal(s)}
                                                             className="btn btn-link p-0 text-primary font-weight-bold text-left"
-                                                            title="คลิกเพื่อดูรายละเอียดโรงเรียนและรายการแผน"
+                                                            style={{
+                                                                display: '-webkit-box',
+                                                                WebkitLineClamp: 2,
+                                                                WebkitBoxOrient: 'vertical',
+                                                                overflow: 'hidden',
+                                                            }}
+                                                            title={s.name}
                                                         >
                                                             {s.name}
                                                         </button>
@@ -837,8 +905,8 @@ const AdminMonitor = () => {
                                         )}
                                     </tbody>
                                 </table>
-                                <Pager pager={schoolPager} unit="โรงเรียน" />
                             </div>
+                            <Pager pager={schoolPager} unit="โรงเรียน" />
                         </>
                     )}
 
@@ -885,8 +953,64 @@ const AdminMonitor = () => {
                                 </div>
                             </div>
 
-                            {/* Committee Table */}
-                            <div className="table-responsive">
+                            {/* Mobile Card View (< 768px) — Committees */}
+                            <div className="d-block d-md-none">
+                                {filteredCommittees.length === 0 ? (
+                                    <EmptyState message="ไม่พบข้อมูลกรรมการนิเทศที่ตรงตามเงื่อนไข" />
+                                ) : (
+                                    mapPage(committeePager, (c, idx) => {
+                                        const percent = c.total > 0 ? (c.scored / c.total) * 100 : 0;
+                                        return (
+                                            <div key={`m-mon-comm-${c.people_id}`} className="card border shadow-none mb-3" style={{ borderRadius: '12px' }}>
+                                                <div className="card-body p-3">
+                                                    <div className="d-flex justify-content-between align-items-start mb-2" style={{ gap: '8px' }}>
+                                                        <div>
+                                                            <span className="badge badge-light border mr-1">#{idx + 1}</span>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setSelectedCommitteeModal(c)}
+                                                                className="btn btn-link p-0 text-primary font-weight-bold text-left align-baseline"
+                                                            >
+                                                                {c.name}
+                                                            </button>
+                                                        </div>
+                                                        <span className="badge badge-light border">{c.level}</span>
+                                                    </div>
+                                                    <div className="d-flex flex-wrap small py-2 border-top border-bottom mb-2" style={{ gap: '12px' }}>
+                                                        <span>มอบหมาย: <strong>{c.total} แผน</strong></span>
+                                                        <span>ตรวจแล้ว: <strong className="text-success">{c.scored} แผน</strong></span>
+                                                        <span>ค้างตรวจ: <strong className="text-danger">{c.pending} แผน</strong></span>
+                                                        <span>ความก้าวหน้า: <strong>{percent.toFixed(0)}%</strong></span>
+                                                    </div>
+                                                    <div className="d-flex" style={{ gap: '8px' }}>
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-sm btn-outline-info font-weight-bold flex-fill"
+                                                            style={{ minHeight: '38px' }}
+                                                            onClick={() => setSelectedCommitteeModal(c)}
+                                                        >
+                                                            <i className="fa-solid fa-eye mr-1"></i> ดูภาระงาน
+                                                        </button>
+                                                        {c.pending > 0 && (
+                                                            <button
+                                                                type="button"
+                                                                className="btn btn-sm btn-success font-weight-bold px-3"
+                                                                onClick={() => handleRemindCommittee(c)}
+                                                                style={{ backgroundColor: '#06C755', borderColor: '#06C755', color: '#0f172a', minHeight: '38px' }}
+                                                            >
+                                                                <i className="fa-brands fa-line mr-1"></i> เตือน
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })
+                                )}
+                            </div>
+
+                            {/* Committee Table (>= 768px) */}
+                            <div className="table-responsive d-none d-md-block">
                                 <table className="table table-bordered table-striped table-hover monitor-table">
                                     <thead>
                                         <tr className="text-center bg-light">
@@ -973,8 +1097,8 @@ const AdminMonitor = () => {
                                         )}
                                     </tbody>
                                 </table>
-                                <Pager pager={committeePager} unit="ท่าน" />
                             </div>
+                            <Pager pager={committeePager} unit="ท่าน" />
                         </>
                     )}
                 </div>

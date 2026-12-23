@@ -513,82 +513,152 @@ const School = () => {
               />
             </div>
           ) : (
-            <div className="table-responsive">
-              <table className="table table-hover mb-0">
-                <thead>
-                  <tr>
-                    <th className="text-center">รหัส MOECODE</th>
-                    <th>ชื่อสถานศึกษา</th>
-                    <th>ผู้อำนวยการ</th>
-                    <th>สหวิทยาเขต</th>
-                    <th className="text-center">จังหวัด</th>
-                    <th className="text-center">ขนาด</th>
-                    <th className="text-center">ผอ./รอง</th>
-                    <th className="text-right">ครู</th>
-                    <th className="text-right">นักเรียนรวม</th>
-                    <th className="text-center" style={{ width: '130px' }}>สถานะใช้งาน</th>
-                    <th className="text-center" style={{ width: '90px' }}>แก้ไข</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {mapPage(pager, (row) => {
-                    const active = String(row.school_flag) === '1';
-                    return (
-                      <tr key={row.school_id} className={!active ? 'text-muted bg-light' : ''}>
-                        <td className="text-center">
-                          <code>{row.school_id}</code>
-                        </td>
-                        <td className="font-weight-semibold">{row.school_name}</td>
-                        <td>
-                          {row.directorName || <span className="text-muted small">-</span>}
-                        </td>
-                        <td>{schoolLookups.khet[row.khet_code] || '-'}</td>
-                        <td className="text-center">{schoolLookups.provinces[row.school_province] || '-'}</td>
-                        <td className="text-center">
-                          <span className="badge bg-info-subtle text-info px-2 py-1">
+            <>
+              {/* Mobile Card View (< 768px) — prevents 11-column Thai word crushing */}
+              <div className="d-block d-md-none p-3">
+                {mapPage(pager, (row) => {
+                  const active = String(row.school_flag) === '1';
+                  return (
+                    <div
+                      key={`m-school-${row.school_id}`}
+                      className={`card border shadow-none mb-3 ${!active ? 'bg-light text-muted' : ''}`}
+                      style={{ borderRadius: '12px' }}
+                    >
+                      <div className="card-body p-3">
+                        <div className="d-flex justify-content-between align-items-start mb-2" style={{ gap: '8px' }}>
+                          <div>
+                            <h6 className="font-weight-bold text-dark mb-1" style={{ lineHeight: 1.4 }}>
+                              {row.school_name}
+                            </h6>
+                            <div className="small text-muted">
+                              <code>{row.school_id}</code> • {schoolLookups.provinces[row.school_province] || '-'}
+                            </div>
+                          </div>
+                          <span className="badge bg-info-subtle text-info-emphasis px-2 py-1 flex-shrink-0">
                             {schoolLookups.schoolSize[row.school_size] || row.school_size || '-'}
                           </span>
-                        </td>
-                        <td className="text-center small">
-                          {row.directorCount} / {row.deputyCount}
-                        </td>
-                        <td className="text-right">{numberFormatter.format(row.teacherCount)}</td>
-                        <td
-                          className="text-right font-weight-bold text-primary"
-                          title={`อ.: ${row.stdA} | ป.: ${row.stdP} | ม.: ${row.stdM} | ปวช.: ${row.stdV}`}
-                        >
-                          {numberFormatter.format(row.totalStudents)}
-                        </td>
-                        <td className="text-center">
+                        </div>
+
+                        <div className="small text-secondary mb-2">
+                          <div>
+                            <strong>สหวิทยาเขต:</strong> {schoolLookups.khet[row.khet_code] || '-'}
+                          </div>
+                          <div>
+                            <strong>ผู้อำนวยการ:</strong> {row.directorName || '-'}
+                          </div>
+                        </div>
+
+                        <div className="d-flex flex-wrap small py-2 border-top border-bottom mb-2" style={{ gap: '12px' }}>
+                          <span>ผอ./รอง: <strong>{row.directorCount}/{row.deputyCount}</strong></span>
+                          <span>ครู: <strong>{numberFormatter.format(row.teacherCount)}</strong></span>
+                          <span>นักเรียน: <strong className="text-primary">{numberFormatter.format(row.totalStudents)}</strong></span>
+                        </div>
+
+                        <div className="d-flex justify-content-between align-items-center" style={{ gap: '8px' }}>
                           <button
                             type="button"
                             onClick={() => handleToggleSchoolFlag(row)}
-                            className={`btn btn-xs px-2 py-1 font-weight-bold ${
-                              active ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-muted'
+                            className={`btn btn-sm px-3 font-weight-bold ${
+                              active ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-muted'
                             }`}
-                            style={{ borderRadius: '999px', border: 'none', minWidth: '88px' }}
-                            title="คลิกเพื่อเปิด/ปิดการใช้งานสถานศึกษา"
+                            style={{ borderRadius: '999px', border: 'none', minHeight: '38px' }}
                           >
                             <i className={`fa-solid ${active ? 'fa-toggle-on' : 'fa-toggle-off'} mr-1`}></i>
                             {active ? 'เปิดใช้งาน' : 'ปิดใช้งาน'}
                           </button>
-                        </td>
-                        <td className="text-center">
                           <Link
                             to={`/school_edit?school_id=${encodeURIComponent(row.school_id)}`}
-                            className="btn btn-sm btn-outline-primary py-1 px-2"
-                            title="แก้ไขข้อมูลสถานศึกษา"
+                            className="btn btn-sm btn-outline-primary font-weight-bold px-3 d-inline-flex align-items-center"
+                            style={{ minHeight: '38px' }}
                           >
-                            <i className="fa-solid fa-pen-to-square"></i>
+                            <i className="fa-solid fa-pen-to-square mr-1"></i> แก้ไข
                           </Link>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table View (>= 768px) */}
+              <div className="table-responsive d-none d-md-block">
+                <table className="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th className="text-center">รหัส MOECODE</th>
+                      <th>ชื่อสถานศึกษา</th>
+                      <th>ผู้อำนวยการ</th>
+                      <th>สหวิทยาเขต</th>
+                      <th className="text-center">จังหวัด</th>
+                      <th className="text-center">ขนาด</th>
+                      <th className="text-center">ผอ./รอง</th>
+                      <th className="text-right">ครู</th>
+                      <th className="text-right">นักเรียนรวม</th>
+                      <th className="text-center" style={{ width: '130px' }}>สถานะใช้งาน</th>
+                      <th className="text-center" style={{ width: '90px' }}>แก้ไข</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {mapPage(pager, (row) => {
+                      const active = String(row.school_flag) === '1';
+                      return (
+                        <tr key={row.school_id} className={!active ? 'text-muted bg-light' : ''}>
+                          <td className="text-center">
+                            <code>{row.school_id}</code>
+                          </td>
+                          <td className="font-weight-semibold">{row.school_name}</td>
+                          <td>
+                            {row.directorName || <span className="text-muted small">-</span>}
+                          </td>
+                          <td>{schoolLookups.khet[row.khet_code] || '-'}</td>
+                          <td className="text-center">{schoolLookups.provinces[row.school_province] || '-'}</td>
+                          <td className="text-center">
+                            <span className="badge bg-info-subtle text-info-emphasis px-2 py-1">
+                              {schoolLookups.schoolSize[row.school_size] || row.school_size || '-'}
+                            </span>
+                          </td>
+                          <td className="text-center small">
+                            {row.directorCount} / {row.deputyCount}
+                          </td>
+                          <td className="text-right">{numberFormatter.format(row.teacherCount)}</td>
+                          <td
+                            className="text-right font-weight-bold text-primary"
+                            title={`อ.: ${row.stdA} | ป.: ${row.stdP} | ม.: ${row.stdM} | ปวช.: ${row.stdV}`}
+                          >
+                            {numberFormatter.format(row.totalStudents)}
+                          </td>
+                          <td className="text-center">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleSchoolFlag(row)}
+                              className={`btn btn-xs px-2 py-1 font-weight-bold ${
+                                active ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-muted'
+                              }`}
+                              style={{ borderRadius: '999px', border: 'none', minWidth: '88px' }}
+                              title="คลิกเพื่อเปิด/ปิดการใช้งานสถานศึกษา"
+                            >
+                              <i className={`fa-solid ${active ? 'fa-toggle-on' : 'fa-toggle-off'} mr-1`}></i>
+                              {active ? 'เปิดใช้งาน' : 'ปิดใช้งาน'}
+                            </button>
+                          </td>
+                          <td className="text-center">
+                            <Link
+                              to={`/school_edit?school_id=${encodeURIComponent(row.school_id)}`}
+                              className="btn btn-sm btn-outline-primary py-1 px-2"
+                              title="แก้ไขข้อมูลสถานศึกษา"
+                              aria-label={`แก้ไข ${row.school_name}`}
+                            >
+                              <i className="fa-solid fa-pen-to-square"></i>
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
               <Pager pager={pager} unit="โรงเรียน" />
-            </div>
+            </>
           )}
         </div>
       </div>

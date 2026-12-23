@@ -769,16 +769,16 @@
 }
 
 .ed-btn-warning:hover {
-  background: #d97706;
+  background: #92400e;
 }
 
 .ed-btn-success {
-  background: var(--ed-emerald);
+  background: #047857;
   color: #ffffff !important;
 }
 
 .ed-btn-success:hover {
-  background: #059669;
+  background: #065f46;
 }
 
 .ed-btn-outline {

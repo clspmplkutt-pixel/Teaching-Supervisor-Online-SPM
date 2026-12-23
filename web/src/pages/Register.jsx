@@ -379,9 +379,9 @@ const Register = () => {
           <div className="d-inline-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm p-2 mb-2" style={{ width: '60px', height: '60px' }}>
             <img src="/images/obec.png" alt="OBEC" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
-          <h3 className="font-weight-bold text-dark mb-1" style={{ fontSize: '1.55rem' }}>
+          <h1 className="font-weight-bold text-dark mb-1" style={{ fontSize: '1.55rem' }}>
             ลงทะเบียนบุคลากรเข้าสู่ระบบนิเทศออนไลน์ (LMSS)
-          </h3>
+          </h1>
           <p className="text-muted small mb-0">
             สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาพิษณุโลก อุตรดิตถ์
           </p>

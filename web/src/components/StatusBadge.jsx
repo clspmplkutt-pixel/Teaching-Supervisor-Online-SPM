@@ -14,7 +14,7 @@ export const PLAN_STATUS_CONFIG = {
     pillBorder: '#fde68a',
     icon: 'fa-solid fa-clock',
     step: 2,
-    color: '#d97706',
+    color: '#b45309',
   },
   '2': {
     label: 'ผอ. อนุมัติแล้ว • รอแนบคลิป',
@@ -80,7 +80,7 @@ export const PLAN_STATUS_CONFIG = {
     pillBorder: '#a7f3d0',
     icon: 'fa-solid fa-award',
     step: 4,
-    color: '#059669',
+    color: '#047857',
   },
 };
 
@@ -159,11 +159,11 @@ export const PlanTimelineStepper = ({ currentStatus }) => {
           let icon = st.num;
 
           if (isRejected && st.num === 2) {
-            circleBg = '#ef4444';
-            textColor = '#dc2626';
+            circleBg = '#b91c1c';
+            textColor = '#b91c1c';
             icon = <i className="fa-solid fa-xmark text-white" />;
           } else if (st.num < activeStep || (st.num === 4 && statusStr === '7')) {
-            circleBg = '#10b981';
+            circleBg = '#047857';
             textColor = '#047857';
             icon = <i className="fa-solid fa-check text-white" />;
           } else if (st.num === activeStep) {

@@ -318,7 +318,70 @@ const ApproveEvaluator = () => {
                 </div>
 
                 <div className="card-body p-0">
-                    <div className="table-responsive">
+                    {/* Mobile Card View (< 768px) */}
+                    <div className="d-block d-md-none p-3">
+                        {filteredPendingNoms.length === 0 ? (
+                            <div className="text-center py-4 text-muted">
+                                {searchPending ? 'ไม่พบข้อมูลที่ตรงกับคำค้นหา' : 'ไม่มีรายการรอการอนุมัติในขณะนี้'}
+                            </div>
+                        ) : (
+                            mapPage(pendingPager, (nom) => (
+                                <div key={`m-nom-${nom.id}`} className="card border shadow-none mb-3" style={{ borderRadius: '12px' }}>
+                                    <div className="card-body p-3">
+                                        <div className="d-flex justify-content-between align-items-start mb-2" style={{ gap: '8px' }}>
+                                            <label className="d-flex align-items-start mb-0" style={{ gap: '8px', cursor: 'pointer' }}>
+                                                <input
+                                                    type="checkbox"
+                                                    className="mt-1"
+                                                    checked={selectedIds.includes(nom.id)}
+                                                    onChange={() => handleSelectRow(nom.id)}
+                                                    aria-label={`เลือก ${nom.nominee_name || 'รายการนี้'}`}
+                                                />
+                                                <div>
+                                                    <div className="font-weight-bold text-dark">{nom.nominee_name}</div>
+                                                    <div className="text-muted small">{nom.nominee_people_id}</div>
+                                                </div>
+                                            </label>
+                                            <span className="badge badge-light border text-dark">
+                                                {nom.nominee_academic}
+                                            </span>
+                                        </div>
+                                        <div className="small text-secondary mb-2">
+                                            <div><strong>กลุ่มสาระฯ:</strong> {nom.nominee_subject || '-'}</div>
+                                            <div><strong>สถานศึกษา:</strong> {nom.nominee_school || '-'}</div>
+                                            <div>
+                                                <strong>ผู้เสนอชื่อ:</strong> {nom.nominator_name || '-'}{' '}
+                                                {nom.created_at ? `(${new Date(nom.created_at).toLocaleDateString('th-TH')})` : ''}
+                                            </div>
+                                        </div>
+                                        <div className="d-flex" style={{ gap: '8px' }}>
+                                            <button
+                                                type="button"
+                                                className="btn btn-sm btn-success font-weight-bold flex-fill"
+                                                style={{ minHeight: '38px' }}
+                                                disabled={actionLoading}
+                                                onClick={() => handleAction(nom, 'approved')}
+                                            >
+                                                <i className="fa-solid fa-check mr-1"></i> อนุมัติแต่งตั้ง
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="btn btn-sm btn-outline-danger font-weight-bold px-3"
+                                                style={{ minHeight: '38px' }}
+                                                disabled={actionLoading}
+                                                onClick={() => handleAction(nom, 'rejected')}
+                                            >
+                                                <i className="fa-solid fa-xmark mr-1"></i> ปฏิเสธ
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    {/* Desktop Table View (>= 768px) */}
+                    <div className="table-responsive d-none d-md-block">
                         <table className="table table-hover align-middle mb-0">
                             <thead className="bg-light">
                                 <tr>
@@ -408,8 +471,8 @@ const ApproveEvaluator = () => {
                                 )}
                             </tbody>
                         </table>
-                        <Pager pager={pendingPager} unit="รายการ" />
                     </div>
+                    <Pager pager={pendingPager} unit="รายการ" />
                 </div>
             </div>
 
@@ -431,7 +494,41 @@ const ApproveEvaluator = () => {
                 </div>
 
                 <div className="card-body p-0">
-                    <div className="table-responsive">
+                    {/* Mobile Card View (< 768px) — History */}
+                    <div className="d-block d-md-none p-3">
+                        {filteredHistoryNoms.length === 0 ? (
+                            <div className="text-center py-4 text-muted">
+                                {searchHistory ? 'ไม่พบข้อมูลที่ตรงกับคำค้นหา' : 'ยังไม่มีประวัติการพิจารณา'}
+                            </div>
+                        ) : (
+                            mapPage(historyPager, (nom, idx) => (
+                                <div key={`m-hist-${nom.id}`} className="card border shadow-none mb-2" style={{ borderRadius: '10px' }}>
+                                    <div className="card-body p-3">
+                                        <div className="d-flex justify-content-between align-items-start mb-1" style={{ gap: '8px' }}>
+                                            <div>
+                                                <span className="text-muted small mr-1">#{idx + 1}</span>
+                                                <strong className="text-dark">{nom.nominee_name}</strong>
+                                                <div className="text-muted small">
+                                                    {nom.nominee_academic} • {nom.nominee_subject}
+                                                </div>
+                                            </div>
+                                            {getStatusBadge(nom.status)}
+                                        </div>
+                                        <div className="small text-secondary">
+                                            <div><strong>สถานศึกษา:</strong> {nom.nominee_school || '-'}</div>
+                                            <div>
+                                                <strong>ผู้เสนอ:</strong> {nom.nominator_name || '-'}{' '}
+                                                {nom.updated_at ? `• ${new Date(nom.updated_at).toLocaleDateString('th-TH')}` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    {/* Desktop Table View (>= 768px) — History */}
+                    <div className="table-responsive d-none d-md-block">
                         <table className="table table-hover align-middle mb-0">
                             <thead className="bg-light">
                                 <tr>
@@ -473,8 +570,8 @@ const ApproveEvaluator = () => {
                                 )}
                             </tbody>
                         </table>
-                        <Pager pager={historyPager} unit="รายการ" />
                     </div>
+                    <Pager pager={historyPager} unit="รายการ" />
                 </div>
             </div>
         </div>

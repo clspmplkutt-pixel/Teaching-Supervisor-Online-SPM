@@ -288,15 +288,15 @@ const BottomNav = () => {
 
         .bottom-nav-badge {
           position: absolute;
-          top: -4px;
-          right: -4px;
+          top: -5px;
+          right: -6px;
           background: #b91c1c;
           color: #fff;
-          font-size: 11px;
+          font-size: 12px;
           font-weight: 700;
-          min-width: 16px;
-          height: 16px;
-          padding: 0 4px;
+          min-width: 18px;
+          height: 18px;
+          padding: 0 5px;
           border-radius: 99px;
           display: flex;
           align-items: center;

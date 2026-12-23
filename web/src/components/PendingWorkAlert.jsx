@@ -83,7 +83,7 @@ const PendingWorkAlert = () => {
           <button
             type="button"
             className="btn btn-link text-muted p-1 d-inline-flex align-items-center justify-content-center"
-            style={{ minWidth: '32px', minHeight: '32px' }}
+            style={{ minWidth: '44px', minHeight: '44px' }}
             onClick={handleDismiss}
             title="ซ่อนการแจ้งเตือนชั่วคราว"
             aria-label="ซ่อนการแจ้งเตือนนี้"
@@ -110,7 +110,7 @@ const PendingWorkAlert = () => {
 
   if (teacherRejectedCount > 0) {
     return renderBanner({
-      accent: '#dc2626',
+      accent: '#b91c1c',
       bg: 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)',
       textColor: '#991b1b',
       icon: 'fa-rotate-left',
