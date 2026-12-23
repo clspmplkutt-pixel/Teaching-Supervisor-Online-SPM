@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -170,7 +171,7 @@ const PolicyItems = () => {
   const handleDeleteItem = async (item) => {
     const result = await Swal.fire({
       title: 'ยืนยันการลบเกณฑ์ประเมิน?',
-      html: `คุณต้องการลบข้อที่ ${item.no_order}: <b>${item.text}</b> ใช่หรือไม่?`,
+      html: safeHtml`คุณต้องการลบข้อที่ ${item.no_order}: <b>${item.text}</b> ใช่หรือไม่?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: 'ใช่, ลบรายการ',

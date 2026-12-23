@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import useUserLookups from '../hooks/useUserLookups';
 import UserDirectoryTable from '../components/UserDirectoryTable';
@@ -60,7 +61,7 @@ const UserChairman = () => {
 
     const confirm = await Swal.fire({
       title: 'ถอดถอนตำแหน่งประธานสหวิทยาเขต?',
-      html: `ต้องการยกเลิกสถานะประธานสหวิทยาเขต (${khetName}) ของ <strong>${fullName}</strong> ใช่หรือไม่?`,
+      html: safeHtml`ต้องการยกเลิกสถานะประธานสหวิทยาเขต (${khetName}) ของ <strong>${fullName}</strong> ใช่หรือไม่?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d97706',

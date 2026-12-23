@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
@@ -139,14 +140,14 @@ const ContentStandards = () => {
       Swal.fire({
         icon: 'warning',
         title: 'ไม่สามารถลบมาตรฐานการเรียนรู้นี้ได้',
-        html: `มาตรฐาน <b>${row.content_s_name}</b> มีตัวชี้วัดผูกอยู่ <b>${count} ตัวชี้วัด</b><br/>กรุณาลบตัวชี้วัดภายใต้มาตรฐานนี้ก่อน`,
+        html: safeHtml`มาตรฐาน <b>${row.content_s_name}</b> มีตัวชี้วัดผูกอยู่ <b>${count} ตัวชี้วัด</b><br/>กรุณาลบตัวชี้วัดภายใต้มาตรฐานนี้ก่อน`,
       });
       return;
     }
 
     const result = await Swal.fire({
       title: 'ยืนยันการลบมาตรฐานการเรียนรู้?',
-      html: `ต้องการลบมาตรฐาน <b>${row.content_s_name}</b> ใช่หรือไม่?`,
+      html: safeHtml`ต้องการลบมาตรฐาน <b>${row.content_s_name}</b> ใช่หรือไม่?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#dc2626',

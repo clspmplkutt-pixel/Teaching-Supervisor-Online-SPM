@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import useUserLookups from '../hooks/useUserLookups';
 import useAppConfig from '../hooks/useAppConfig';
@@ -63,7 +64,7 @@ const UserSchoolAdmin = () => {
 
     const confirm = await Swal.fire({
       title: 'ยกเลิกสิทธิ์ School Admin?',
-      html: `ต้องการปรับสิทธิ์ของ <strong>${fullName}</strong> (${schoolName}) กลับเป็น <strong>ครูผู้สอน (teacher)</strong> ใช่หรือไม่?`,
+      html: safeHtml`ต้องการปรับสิทธิ์ของ <strong>${fullName}</strong> (${schoolName}) กลับเป็น <strong>ครูผู้สอน (teacher)</strong> ใช่หรือไม่?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d97706',

@@ -3,6 +3,7 @@
  * รองรับการสร้างข้อความแจ้งเตือนที่จัดรูปแบบสวยงาม และเปิดแอป LINE ใน 1 คลิก
  */
 import Swal from 'sweetalert2';
+import { escapeHtml } from './safeHtml';
 
 export const generateTeacherToDirectorMessage = ({
   teacherName,
@@ -160,8 +161,8 @@ export const showLineShareDialog = ({
       <i class="fa-brands fa-line mr-2" style="font-size: 26px;"></i> ${title}
     </div>`,
     html: `
-      <p style="font-size: 13px; color: #6b7280; margin-bottom: 12px;">${subtitle}</p>
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 13px; text-align: left; max-height: 200px; overflow-y: auto; white-space: pre-wrap; font-family: sans-serif; line-height: 1.5; color: #1e293b;">${messageText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+      <p style="font-size: 13px; color: #6b7280; margin-bottom: 12px;">${escapeHtml(subtitle)}</p>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 13px; text-align: left; max-height: 200px; overflow-y: auto; white-space: pre-wrap; font-family: sans-serif; line-height: 1.5; color: #1e293b;">${escapeHtml(messageText)}</div>
       <div style="margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
         <button id="swal-line-share-btn" class="btn btn-success font-weight-bold px-3 py-2" style="background-color: #047857; border-color: #047857; border-radius: 6px;">
           <i class="fa-brands fa-line mr-1"></i> เปิดแอป LINE และส่งข้อความ

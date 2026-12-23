@@ -193,7 +193,8 @@ const PlanCheck = () => {
     if (!profileLoading) loadData();
 
     return () => { mounted = false; };
-  }, [userId, profile?.school, isDirector, profileLoading]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, profile?.school, user?.user_metadata?.school, isDirector, profileLoading]);
 
   // Director categorized plans
   const pendingDirectorPlans = useMemo(() => {
@@ -229,31 +230,34 @@ const PlanCheck = () => {
   }, [committeePlans, scoreSet]);
 
   // Search filter
-  const filterList = (list) => {
-    if (!searchTerm) return list;
-    const term = searchTerm.toLowerCase();
-    return list.filter((p) => {
-      const tInfo = teacherMap[p.people_id] || {};
-      const teacherName = (tInfo.name || '').toLowerCase();
-      const schoolName = (tInfo.school || '').toLowerCase();
-      const subjectName = (p.subject_name || '').toLowerCase();
-      const subjectCode = (p.subject_code || '').toLowerCase();
-      const planName = (p.subject_name_plan || '').toLowerCase();
-      const content = (p.subject_content || '').toLowerCase();
-      return (
-        teacherName.includes(term) ||
-        schoolName.includes(term) ||
-        subjectName.includes(term) ||
-        subjectCode.includes(term) ||
-        planName.includes(term) ||
-        content.includes(term)
-      );
-    });
-  };
+  const filterList = React.useCallback(
+    (list) => {
+      if (!searchTerm) return list;
+      const term = searchTerm.toLowerCase();
+      return list.filter((p) => {
+        const tInfo = teacherMap[p.people_id] || {};
+        const teacherName = (tInfo.name || '').toLowerCase();
+        const schoolName = (tInfo.school || '').toLowerCase();
+        const subjectName = (p.subject_name || '').toLowerCase();
+        const subjectCode = (p.subject_code || '').toLowerCase();
+        const planName = (p.subject_name_plan || '').toLowerCase();
+        const content = (p.subject_content || '').toLowerCase();
+        return (
+          teacherName.includes(term) ||
+          schoolName.includes(term) ||
+          subjectName.includes(term) ||
+          subjectCode.includes(term) ||
+          planName.includes(term) ||
+          content.includes(term)
+        );
+      });
+    },
+    [searchTerm, teacherMap]
+  );
 
-  const filteredPendingDirector = useMemo(() => filterList(pendingDirectorPlans), [pendingDirectorPlans, searchTerm, teacherMap]);
-  const filteredApprovedDirector = useMemo(() => filterList(approvedDirectorPlans), [approvedDirectorPlans, searchTerm, teacherMap]);
-  const filteredCommittee = useMemo(() => filterList(committeePlans), [committeePlans, searchTerm, teacherMap]);
+  const filteredPendingDirector = useMemo(() => filterList(pendingDirectorPlans), [filterList, pendingDirectorPlans]);
+  const filteredApprovedDirector = useMemo(() => filterList(approvedDirectorPlans), [filterList, approvedDirectorPlans]);
+  const filteredCommittee = useMemo(() => filterList(committeePlans), [filterList, committeePlans]);
 
   const pendingPager = usePagination(filteredPendingDirector, { resetKey: searchTerm });
   const approvedPager = usePagination(filteredApprovedDirector, { resetKey: searchTerm });

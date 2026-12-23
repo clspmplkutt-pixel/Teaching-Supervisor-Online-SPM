@@ -102,6 +102,7 @@ const InfoDirectorSchool = () => {
     if (!profileLoading && profile?.school) {
       loadDashboardData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile, profileLoading]);
 
   // Available Academic Years from Plans

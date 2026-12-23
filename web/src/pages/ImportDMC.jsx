@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -105,7 +106,7 @@ const ImportDMC = () => {
 
     const confirm = await Swal.fire({
       title: 'ยืนยันการนำเข้าข้อมูล?',
-      html: `ต้องการดึงข้อมูลนักเรียน DMC จากระบบกลาง<br/>ปีการศึกษา <b>${yearEdu}</b> รอบที่ <b>${dmcRound}</b> ใช่หรือไม่?`,
+      html: safeHtml`ต้องการดึงข้อมูลนักเรียน DMC จากระบบกลาง<br/>ปีการศึกษา <b>${yearEdu}</b> รอบที่ <b>${dmcRound}</b> ใช่หรือไม่?`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'ยืนยันดึงข้อมูล',
@@ -245,7 +246,7 @@ const ImportDMC = () => {
 
       Swal.fire({
         title: 'นำเข้าข้อมูลสำเร็จ',
-        html: `
+        html: safeHtml`
           <div class="text-left py-2" style="font-size: 14px;">
             <div>• โรงเรียนทั้งหมด: <b>${totalRows}</b> โรงเรียน</div>
             <div>• เพิ่มข้อมูลใหม่: <b class="text-success">${insertCount}</b> โรงเรียน</div>
@@ -266,7 +267,7 @@ const ImportDMC = () => {
   const handleRemove = async (eduYear, eduSec) => {
     const result = await Swal.fire({
       title: 'ยืนยันการลบข้อมูล?',
-      html: `ต้องการลบข้อมูลสถิตินักเรียน DMC<br/>ปีการศึกษา <b>${eduYear}</b> รอบที่ <b>${eduSec}</b> ใช่หรือไม่?`,
+      html: safeHtml`ต้องการลบข้อมูลสถิตินักเรียน DMC<br/>ปีการศึกษา <b>${eduYear}</b> รอบที่ <b>${eduSec}</b> ใช่หรือไม่?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: 'ใช่, ลบข้อมูล',

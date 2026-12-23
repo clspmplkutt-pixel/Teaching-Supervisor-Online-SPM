@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import useUserLookups from '../hooks/useUserLookups';
 import { formatThaiId } from '../utils/thaiId';
@@ -189,7 +190,7 @@ const CheckupUserDuplicate = () => {
     const fullName = `${lookups.prefix[targetRow.prefix] || ''}${targetRow.name || ''} ${targetRow.lastname || ''}`.trim();
     const confirm = await Swal.fire({
       title: `ยืนยันการลบระเบียนซ้ำ #${targetRow.id}?`,
-      html: `
+      html: safeHtml`
         <div class="text-left small">
           <div class="p-3 rounded bg-light border mb-2">
             <div><strong>รหัสอ้างอิงที่จะลบ:</strong> <span class="text-danger font-weight-bold">#${targetRow.id}</span></div>

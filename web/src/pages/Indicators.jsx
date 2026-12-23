@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -106,7 +107,7 @@ const Indicators = () => {
   const handleDelete = async (row) => {
     const result = await Swal.fire({
       title: 'ยืนยันการลบตัวชี้วัด?',
-      html: `ต้องการลบตัวชี้วัด <b>${row.indicators_name}</b> (${row.content_s_name}) ใช่หรือไม่?<br/><span class="text-danger small">การลบนี้จะมีผลต่อแผนการสอนที่อ้างอิงตัวชี้วัดนี้</span>`,
+      html: safeHtml`ต้องการลบตัวชี้วัด <b>${row.indicators_name}</b> (${row.content_s_name}) ใช่หรือไม่?<br/><span class="text-danger small">การลบนี้จะมีผลต่อแผนการสอนที่อ้างอิงตัวชี้วัดนี้</span>`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: 'ใช่, ลบข้อมูล',

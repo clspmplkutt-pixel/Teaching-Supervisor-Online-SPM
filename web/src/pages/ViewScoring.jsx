@@ -320,16 +320,19 @@ const ViewScoring = () => {
   }, [scores]);
 
   // Average per indicator only considering submitted scores for that cell
-  const getIndicatorAvg = (autoId) => {
-    const vals = [];
-    committeeList.forEach((c) => {
-      const val = scoreMap[`${autoId}_${c}`];
-      if (val !== undefined && val !== null) {
-        vals.push(Number(val));
-      }
-    });
-    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
-  };
+  const getIndicatorAvg = React.useCallback(
+    (autoId) => {
+      const vals = [];
+      committeeList.forEach((c) => {
+        const val = scoreMap[`${autoId}_${c}`];
+        if (val !== undefined && val !== null) {
+          vals.push(Number(val));
+        }
+      });
+      return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+    },
+    [committeeList, scoreMap]
+  );
 
   const policySide1Totals = useMemo(() => {
     let sum = 0;
@@ -337,7 +340,7 @@ const ViewScoring = () => {
       sum += getIndicatorAvg(p.auto_id);
     });
     return sum;
-  }, [policySide1, scoreMap, committeeList]);
+  }, [policySide1, getIndicatorAvg]);
 
   const policySide2Totals = useMemo(() => {
     let sum = 0;
@@ -345,7 +348,7 @@ const ViewScoring = () => {
       sum += getIndicatorAvg(p.auto_id);
     });
     return sum;
-  }, [policySide2, scoreMap, committeeList]);
+  }, [policySide2, getIndicatorAvg]);
 
   const overallAverage = useMemo(() => {
     if (calcResult.totalScore > 0) return calcResult.totalScore;

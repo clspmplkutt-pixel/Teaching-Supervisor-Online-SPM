@@ -7,6 +7,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
 import { showLineShareDialog } from '../utils/lineNotifyHelper';
 import { getYouTubeEmbedUrl, getYouTubeWatchUrl } from '../utils/scoreCalculator';
+import { escapeHtml } from '../utils/safeHtml';
 
 const useQuery = () => {
   const { search } = useLocation();
@@ -315,8 +316,8 @@ const PlanScoring = () => {
         <div class="text-left p-2">
           <div class="mb-2">คะแนนรวมที่ได้: <strong>${scoreStats.currentWeightedSum} / ${scoreStats.maxWeightedSum} คะแนน</strong></div>
           <div class="mb-2">คิดเป็นร้อยละ: <strong class="text-primary">${scoreStats.percentage}%</strong></div>
-          <div class="mb-2">ระดับคุณภาพ: <strong style="color: ${scoreStats.quality.color}">${scoreStats.quality.label}</strong></div>
-          ${comment.trim() ? `<div class="small text-muted border-top pt-2 mt-2">ข้อเสนอแนะ: ${comment.trim()}</div>` : ''}
+          <div class="mb-2">ระดับคุณภาพ: <strong style="color: ${escapeHtml(scoreStats.quality.color)}">${escapeHtml(scoreStats.quality.label)}</strong></div>
+          ${comment.trim() ? `<div class="small text-muted border-top pt-2 mt-2">ข้อเสนอแนะ: ${escapeHtml(comment.trim())}</div>` : ''}
         </div>
       `,
       icon: 'question',

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import useUserLookups from '../hooks/useUserLookups';
 import useAppConfig from '../hooks/useAppConfig';
@@ -305,7 +306,7 @@ const CheckupUser = () => {
     const fullName = `${lookups.prefix[row.prefix] || ''}${row.name || ''} ${row.lastname || ''}`.trim();
     const result = await Swal.fire({
       title: 'ยืนยันแปลงปีเกิด พ.ศ. → ค.ศ.',
-      html: `ต้องการแปลงวันเกิดของ <strong>${fullName}</strong> (#${row.id})<br/>จาก <code class="text-danger">${row.birthday}</code> เป็น <code class="text-success font-weight-bold">${convertedDate}</code> หรือไม่?`,
+      html: safeHtml`ต้องการแปลงวันเกิดของ <strong>${fullName}</strong> (#${row.id})<br/>จาก <code class="text-danger">${row.birthday}</code> เป็น <code class="text-success font-weight-bold">${convertedDate}</code> หรือไม่?`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#16a34a',
@@ -339,7 +340,7 @@ const CheckupUser = () => {
 
     const result = await Swal.fire({
       title: `แปลงปีเกิด พ.ศ. → ค.ศ. ทั้งหมด (${buddhistRows.length} คน)?`,
-      html: `ระบบจะปรับปีเกิดลบด้วย 543 ให้เป็นปี ค.ศ. มาตรฐาน (YYYY-MM-DD) สำหรับบุคลากรจำนวน <strong>${buddhistRows.length} รายการ</strong>`,
+      html: safeHtml`ระบบจะปรับปีเกิดลบด้วย 543 ให้เป็นปี ค.ศ. มาตรฐาน (YYYY-MM-DD) สำหรับบุคลากรจำนวน <strong>${buddhistRows.length} รายการ</strong>`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#16a34a',
@@ -395,7 +396,7 @@ const CheckupUser = () => {
 
     const confirm = await Swal.fire({
       title: 'ยืนยันการลบรายการข้อมูลผิดพลาด?',
-      html: `
+      html: safeHtml`
         <div class="text-left small">
           <div class="p-3 rounded bg-light border mb-2">
             <div><strong>รหัสอ้างอิง (ID):</strong> #${row.id}</div>

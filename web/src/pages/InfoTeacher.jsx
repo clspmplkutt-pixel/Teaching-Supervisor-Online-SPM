@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo, useCallback, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import { useUserProfile } from '../hooks/useUserProfile';
@@ -318,7 +319,7 @@ const InfoTeacher = () => {
     const result = await Swal.fire({
       icon: 'warning',
       title: 'ลบคลิปการสอน?',
-      html: `<p>คลิปวิดีโอของแผน <strong>${plan.subject_name}</strong> จะถูกลบ</p><p style="color:#64748b;font-size:0.9em">สถานะจะกลับเป็น "รอส่งคลิป" เพื่อให้คุณส่งคลิปใหม่ได้</p>`,
+      html: safeHtml`<p>คลิปวิดีโอของแผน <strong>${plan.subject_name}</strong> จะถูกลบ</p><p style="color:#64748b;font-size:0.9em">สถานะจะกลับเป็น "รอส่งคลิป" เพื่อให้คุณส่งคลิปใหม่ได้</p>`,
       showCancelButton: true,
       confirmButtonText: 'ลบคลิป',
       cancelButtonText: 'ยกเลิก',

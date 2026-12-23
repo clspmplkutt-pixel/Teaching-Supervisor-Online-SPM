@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -33,7 +34,7 @@ const ManageUserAdmin = () => {
   const handleRemove = async (username, name) => {
     const result = await Swal.fire({
       title: 'ยืนยันการลบผู้ดูแลระบบ?',
-      html: `คุณต้องการลบผู้ดูแลระบบ <b>${name || username}</b> (@${username}) ใช่หรือไม่?<br/><span class="text-danger small">การกระทำนี้ไม่สามารถยกเลิกได้</span>`,
+      html: safeHtml`คุณต้องการลบผู้ดูแลระบบ <b>${name || username}</b> (@${username}) ใช่หรือไม่?<br/><span class="text-danger small">การกระทำนี้ไม่สามารถยกเลิกได้</span>`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: 'ใช่, ลบข้อมูล',

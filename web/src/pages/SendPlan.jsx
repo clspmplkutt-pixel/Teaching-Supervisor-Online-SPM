@@ -5,6 +5,7 @@ import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import { useUserProfile } from '../hooks/useUserProfile';
 import ThaiDatePicker from '../components/ThaiDatePicker';
+import Time24Input from '../components/Time24Input';
 import SearchableSelect from '../components/SearchableSelect';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
@@ -23,6 +24,7 @@ import {
   detectPlanFormWarnings,
   inferObecGradeFromSubjectCode,
 } from '../utils/planGuardrails';
+import { escapeHtml } from '../utils/safeHtml';
 import ProfileMissing from '../components/ProfileMissing';
 import './SendPlan.css';
 
@@ -957,7 +959,7 @@ const SendPlan = () => {
     setAiParsing(true);
     setAiStatus(null);
     try {
-      const { extracted, model, mode } = await parseLessonPlanPdfWithAi(file, options);
+      const { extracted, model, mode } = await parseLessonPlanPdfWithAi(file, options, profile?.people_id);
       const { nextForm, filledLabels, missingLabels } = mergeExtractedIntoForm(form, extracted, mergeMode);
 
       // If indicators for the target subject+grade are already loaded, match immediately
@@ -1064,7 +1066,7 @@ const SendPlan = () => {
         <div class="text-left small" style="line-height: 1.65;">
           <div class="mb-2 text-muted">ระบบตรวจพบจุดที่อาจคลาดเคลื่อน กรุณาตรวจสอบก่อนบันทึก:</div>
           <ul class="pl-3 mb-0">
-            ${formWarnings.map((w) => `<li class="mb-1 text-dark"><strong>${w.message}</strong></li>`).join('')}
+            ${formWarnings.map((w) => `<li class="mb-1 text-dark"><strong>${escapeHtml(w.message)}</strong></li>`).join('')}
           </ul>
         </div>
       `;
@@ -1889,28 +1891,28 @@ const SendPlan = () => {
                       </div>
 
                       <div className="col-lg-2 col-sm-6 mb-3">
-                        <label htmlFor="teach_timestart" className="font-weight-semibold">
-                          เริ่มเวลา <span className="text-danger">*</span>
+                        <label className="font-weight-semibold">
+                          เริ่มเวลา (24 ชม.) <span className="text-danger">*</span>
                         </label>
-                        <input
-                          type="time"
+                        <Time24Input
                           id="teach_timestart"
                           name="teach_timestart"
-                          className={`form-control ${isStep1Validated && !form.teach_timestart ? 'sendplan-invalid-field' : ''}`}
+                          ariaLabelPrefix="เริ่มเวลาสอน"
+                          invalid={isStep1Validated && !form.teach_timestart}
                           value={form.teach_timestart}
                           onChange={handleChange}
                         />
                       </div>
 
                       <div className="col-lg-2 col-sm-6 mb-3">
-                        <label htmlFor="teach_timeend" className="font-weight-semibold">
-                          เสร็จเวลา <span className="text-danger">*</span>
+                        <label className="font-weight-semibold">
+                          เสร็จเวลา (24 ชม.) <span className="text-danger">*</span>
                         </label>
-                        <input
-                          type="time"
+                        <Time24Input
                           id="teach_timeend"
                           name="teach_timeend"
-                          className={`form-control ${isStep1Validated && !form.teach_timeend ? 'sendplan-invalid-field' : ''}`}
+                          ariaLabelPrefix="เสร็จเวลาสอน"
+                          invalid={isStep1Validated && !form.teach_timeend}
                           value={form.teach_timeend}
                           onChange={handleChange}
                         />

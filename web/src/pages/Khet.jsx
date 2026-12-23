@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import useSchoolLookups from '../hooks/useSchoolLookups';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -180,7 +181,7 @@ const Khet = () => {
       Swal.fire({
         icon: 'warning',
         title: 'ไม่สามารถลบสหวิทยาเขตนี้ได้',
-        html: `สหวิทยาเขต <b>${row.khet_name} (${row.khet_code})</b> มีสถานศึกษาสังกัดอยู่ <b>${localCount} แห่ง</b><br/>กรุณาย้ายสังกัดสถานศึกษาก่อนดำเนินการลบ`,
+        html: safeHtml`สหวิทยาเขต <b>${row.khet_name} (${row.khet_code})</b> มีสถานศึกษาสังกัดอยู่ <b>${localCount} แห่ง</b><br/>กรุณาย้ายสังกัดสถานศึกษาก่อนดำเนินการลบ`,
         confirmButtonText: 'รับทราบ',
       });
       return;
@@ -208,7 +209,7 @@ const Khet = () => {
 
     const result = await Swal.fire({
       title: `ยืนยันการลบสหวิทยาเขต?`,
-      html: `ต้องการลบ <b>${row.khet_name}</b> (รหัส <code>${row.khet_code}</code>) ใช่หรือไม่?<br/><small class="text-danger">การดำเนินการนี้ไม่สามารถเรียกคืนได้</small>`,
+      html: safeHtml`ต้องการลบ <b>${row.khet_name}</b> (รหัส <code>${row.khet_code}</code>) ใช่หรือไม่?<br/><small class="text-danger">การดำเนินการนี้ไม่สามารถเรียกคืนได้</small>`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#dc2626',

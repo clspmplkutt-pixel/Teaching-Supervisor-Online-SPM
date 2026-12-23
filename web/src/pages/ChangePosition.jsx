@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../supabaseClient';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import LoadingSpinner from '../components/LoadingSpinner';
 
 const levelOptions = [
@@ -139,7 +140,7 @@ const ChangePosition = () => {
 
         const result = await Swal.fire({
             title: 'ยืนยันการเปลี่ยนตำแหน่ง/สิทธิ์?',
-            html: `
+            html: safeHtml`
                 <div class="text-left py-2" style="font-size: 14px; line-height: 1.8;">
                     <strong>ผู้ใช้งาน:</strong> ${lookups.prefix[selectedUser.prefix] || ''}${selectedUser.name} ${selectedUser.lastname}<br/>
                     <strong>สังกัด:</strong> ${lookups.school[selectedUser.school] || selectedUser.school || '-'}<hr/>

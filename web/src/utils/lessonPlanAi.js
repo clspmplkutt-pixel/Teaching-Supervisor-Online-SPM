@@ -217,13 +217,18 @@ export const formatThaiCountdown = (totalSeconds) => {
 /**
  * End-to-end call: prepare PDF -> POST /api/parse-lesson-plan -> sanitize.
  */
-export const parseLessonPlanPdfWithAi = async (file, options) => {
+export const parseLessonPlanPdfWithAi = async (file, options, peopleId = '') => {
   const prepared = await preparePdfForAi(file);
+  const cleanPid = String(peopleId || '').trim();
 
   const response = await fetch('/api/parse-lesson-plan', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(cleanPid ? { 'X-LMSS-People-Id': cleanPid } : {}),
+    },
     body: JSON.stringify({
+      peopleId: cleanPid,
       fileName: file.name,
       pdfBase64: prepared.pdfBase64 || '',
       extractedText: prepared.extractedText || '',

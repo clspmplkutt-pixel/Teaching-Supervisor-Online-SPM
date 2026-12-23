@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import { useUserProfile } from '../hooks/useUserProfile';
@@ -83,7 +84,7 @@ const UserHeadDepartment = () => {
 
     const confirm = await Swal.fire({
       title: 'ถอดถอนตำแหน่งหัวหน้ากลุ่มสาระฯ?',
-      html: `ต้องการยกเลิกสถานะหัวหน้ากลุ่มสาระการเรียนรู้ (${subjName}) ของ <strong>${fullName}</strong> ใช่หรือไม่?`,
+      html: safeHtml`ต้องการยกเลิกสถานะหัวหน้ากลุ่มสาระการเรียนรู้ (${subjName}) ของ <strong>${fullName}</strong> ใช่หรือไม่?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d97706',

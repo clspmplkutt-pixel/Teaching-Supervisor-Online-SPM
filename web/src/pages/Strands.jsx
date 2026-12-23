@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
@@ -110,14 +111,14 @@ const Strands = () => {
       Swal.fire({
         icon: 'warning',
         title: 'ไม่สามารถลบสาระการเรียนรู้นี้ได้',
-        html: `สาระที่ ${row.strands_order} <b>${row.strands_name}</b> มีมาตรฐานการเรียนรู้ผูกอยู่ <b>${childCount} มาตรฐาน</b><br/>กรุณาลบมาตรฐานภายใต้สาระนี้ก่อน`,
+        html: safeHtml`สาระที่ ${row.strands_order} <b>${row.strands_name}</b> มีมาตรฐานการเรียนรู้ผูกอยู่ <b>${childCount} มาตรฐาน</b><br/>กรุณาลบมาตรฐานภายใต้สาระนี้ก่อน`,
       });
       return;
     }
 
     const result = await Swal.fire({
       title: 'ยืนยันการลบสาระการเรียนรู้?',
-      html: `ต้องการลบ <b>สาระที่ ${row.strands_order}: ${row.strands_name}</b> (รหัส <code>${row.strands_id}</code>) ใช่หรือไม่?`,
+      html: safeHtml`ต้องการลบ <b>สาระที่ ${row.strands_order}: ${row.strands_name}</b> (รหัส <code>${row.strands_id}</code>) ใช่หรือไม่?`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#dc2626',

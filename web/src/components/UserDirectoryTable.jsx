@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import { useUserProfile } from '../hooks/useUserProfile';
@@ -402,7 +403,7 @@ const UserDirectoryTable = ({
     const fullName = `${lookups.prefix[target.prefix] || ''}${target.name || ''} ${target.lastname || ''}`.trim();
     const confirm = await Swal.fire({
       title: 'ยืนยันการรีเซ็ตรหัสผ่าน?',
-      html: `ต้องการตั้งรหัสผ่านใหม่ให้แก่<br/><strong>${fullName}</strong><br/><span class="text-muted small">รหัสผ่านใหม่: <code>${resolvedNewPassword}</code></span>`,
+      html: safeHtml`ต้องการตั้งรหัสผ่านใหม่ให้แก่<br/><strong>${fullName}</strong><br/><span class="text-muted small">รหัสผ่านใหม่: <code>${resolvedNewPassword}</code></span>`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#4f46e5',
@@ -479,7 +480,7 @@ const UserDirectoryTable = ({
       if (planCount > 0 && duplicateCount <= 1) {
         const suspendResult = await Swal.fire({
           title: 'ไม่สามารถลบบัญชีที่มีประวัติส่งแผนได้',
-          html: `
+          html: safeHtml`
             <div class="text-left small">
               <p class="mb-2">บุคลากร <strong>${fullName}</strong> (${schoolName}) มีข้อมูลแผนการจัดการเรียนรู้ในระบบจำนวน <strong class="text-danger">${planCount} แผน</strong></p>
               <div class="p-2 rounded bg-warning-subtle border mb-2">
@@ -508,7 +509,7 @@ const UserDirectoryTable = ({
 
       const confirmDelete = await Swal.fire({
         title: 'ยืนยันการลบรายชื่อบุคลากร?',
-        html: `
+        html: safeHtml`
           <div class="text-left small">
             <div class="p-3 rounded bg-light border mb-2">
               <div><strong>ชื่อ-นามสกุล:</strong> ${fullName || '-'}</div>

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import { useUserProfile } from '../hooks/useUserProfile';
@@ -254,7 +255,7 @@ const ConfirmUser = () => {
     if (!valid) {
       const warn = await Swal.fire({
         title: 'เลขบัตรประชาชนไม่ผ่านการตรวจสอบ 13 หลัก',
-        html: `ผู้สมัคร <strong>${fullName}</strong> มีเลขบัตร <code>${row.people_id || 'ไม่ระบุ'}</code> ซึ่งไม่ถูกต้องตามหลัก Checksum<br/>ท่านยังต้องการยืนยันอนุมัติบัญชีนี้หรือไม่?`,
+        html: safeHtml`ผู้สมัคร <strong>${fullName}</strong> มีเลขบัตร <code>${row.people_id || 'ไม่ระบุ'}</code> ซึ่งไม่ถูกต้องตามหลัก Checksum<br/>ท่านยังต้องการยืนยันอนุมัติบัญชีนี้หรือไม่?`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#16a34a',
@@ -376,7 +377,7 @@ const ConfirmUser = () => {
 
       const confirm = await Swal.fire({
         title: 'ปฏิเสธและลบคำขอสมัครสมาชิก?',
-        html: `
+        html: safeHtml`
           <div class="text-left small">
             <div class="p-3 rounded bg-light border mb-2">
               <div><strong>ชื่อ-นามสกุล:</strong> ${fullName || '-'}</div>

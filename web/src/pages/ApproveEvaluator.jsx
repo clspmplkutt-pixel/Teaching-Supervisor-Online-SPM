@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { supabase } from '../supabaseClient';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import Pager from '../components/Pager';
 import usePagination from '../hooks/usePagination';
 import { mapPage } from '../utils/pagination';
@@ -156,7 +157,7 @@ const ApproveEvaluator = () => {
 
         const result = await Swal.fire({
             title: `ยืนยันการ${actionText} ${targetIds.length} รายการ?`,
-            html: `คุณต้องการ${actionText}การเสนอแต่งตั้งผู้นิเทศที่เลือกจำนวน <b>${targetIds.length}</b> ท่านใช่หรือไม่?`,
+            html: safeHtml`คุณต้องการ${actionText}การเสนอแต่งตั้งผู้นิเทศที่เลือกจำนวน <b>${targetIds.length}</b> ท่านใช่หรือไม่?`,
             icon: isApprove ? 'question' : 'warning',
             showCancelButton: true,
             confirmButtonColor: isApprove ? '#28a745' : '#dc3545',

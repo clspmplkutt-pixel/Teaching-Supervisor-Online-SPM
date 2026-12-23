@@ -308,7 +308,8 @@ const Appointment = ({ readOnly = false }) => {
     if (!profileLoading) loadData();
 
     return () => { mounted = false; };
-  }, [planid, profileLoading]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planid, profileLoading, profile?.school]);
 
   // ── Select2 สำหรับ dropdown กรรมการ ──
   const select2InitRef = useRef(false);
@@ -352,6 +353,7 @@ const Appointment = ({ readOnly = false }) => {
       });
       select2InitRef.current = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, committeeGroups.length]);
 
   // sync React form state → Select2 UI เมื่อ form.committeeX เปลี่ยน

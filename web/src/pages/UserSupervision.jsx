@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import useUserLookups from '../hooks/useUserLookups';
@@ -135,7 +136,7 @@ const UserSupervision = () => {
     if (row.level === 'supervisor' || row.level === 'districdirector') {
       Swal.fire({
         title: 'ผู้ประเมินโดยตำแหน่ง',
-        html: `<strong>${fullName}</strong> เป็นกรรมการนิเทศโดยตำแหน่ง (${
+        html: safeHtml`<strong>${fullName}</strong> เป็นกรรมการนิเทศโดยตำแหน่ง (${
           row.level === 'supervisor' ? 'ศึกษานิเทศก์' : 'ผู้บริหารเขตพื้นที่ฯ'
         })<br/><small class="text-muted">หากต้องการปรับเปลี่ยนตำแหน่ง กรุณาใช้เมนู "ปรับเปลี่ยนตำแหน่ง/สิทธิ์"</small>`,
         icon: 'info',
@@ -146,7 +147,7 @@ const UserSupervision = () => {
 
     const confirm = await Swal.fire({
       title: 'ถอดถอนรายชื่อผู้ทรงคุณวุฒินิเทศ?',
-      html: `
+      html: safeHtml`
         <div class="text-left small">
           <p class="mb-2">ต้องการยกเลิกการแต่งตั้ง <strong>${fullName}</strong> (${schoolName}) จากทำเนียบผู้ประเมินใช่หรือไม่?</p>
           <div class="p-2 rounded bg-info-subtle text-info-emphasis border">

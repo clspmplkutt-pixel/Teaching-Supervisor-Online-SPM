@@ -16,6 +16,95 @@ const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
 const MAX_TEXT_CHARS = 45000;
 const MAX_PDF_BASE64_CHARS = 4_600_000; // ~3.4 MB binary
 
+// Per-instance sliding-window rate limiter & verified-user cache (protects Free Tier quota)
+const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const MAX_REQUESTS_PER_WINDOW = 8;
+const requestLogByKey = new Map();
+const verifiedUserCache = new Map(); // peopleId -> expiresAt
+
+const checkSlidingWindowLimit = (key, now = Date.now()) => {
+  if (!key) return { allowed: true, retryAfterSeconds: 0 };
+  const recent = (requestLogByKey.get(key) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
+    const oldest = recent[0];
+    const retryAfterSeconds = Math.max(15, Math.ceil((oldest + RATE_WINDOW_MS - now) / 1000));
+    requestLogByKey.set(key, recent);
+    return { allowed: false, retryAfterSeconds };
+  }
+  recent.push(now);
+  requestLogByKey.set(key, recent);
+  return { allowed: true, retryAfterSeconds: 0 };
+};
+
+const isAllowedOrigin = (request) => {
+  const origin = request.headers.get('origin') || '';
+  const referer = request.headers.get('referer') || '';
+  const host = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').toLowerCase();
+  if (!origin && !referer) return true; // non-browser test or same-origin stripped referer
+
+  const checkUrl = (raw) => {
+    try {
+      const u = new URL(raw);
+      const h = u.host.toLowerCase();
+      if (host && h === host) return true;
+      if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return true;
+      if (u.hostname.endsWith('.vercel.app')) return true;
+      return false;
+    } catch {
+      return false;
+    }
+  };
+
+  if (origin && !checkUrl(origin)) return false;
+  if (!origin && referer && !checkUrl(referer)) return false;
+  return true;
+};
+
+const verifyRegisteredUser = async (peopleId) => {
+  const cleanId = String(peopleId || '').trim();
+  if (!cleanId || cleanId.length > 40 || !/^[A-Za-z0-9_-]+$/.test(cleanId)) return false;
+
+  const cachedUntil = verifiedUserCache.get(cleanId);
+  if (cachedUntil && cachedUntil > Date.now()) return true;
+
+  const supaUrl = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
+  const supaKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
+  if (!supaUrl || !supaKey) {
+    // If Supabase env vars aren't injected into the serverless runtime, fall back to format validation
+    return /^\d{12,13}$/.test(cleanId) || cleanId === 'admin' || cleanId === 'root';
+  }
+
+  const headers = { apikey: supaKey, Authorization: `Bearer ${supaKey}` };
+  try {
+    const uRes = await fetch(
+      `${supaUrl}/rest/v1/tbl_Users?select=id&people_id=eq.${encodeURIComponent(cleanId)}&limit=1`,
+      { headers }
+    );
+    if (uRes.ok) {
+      const rows = await uRes.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        verifiedUserCache.set(cleanId, Date.now() + 10 * 60 * 1000);
+        return true;
+      }
+    }
+    const aRes = await fetch(
+      `${supaUrl}/rest/v1/tbl_user?select=id&user=eq.${encodeURIComponent(cleanId)}&limit=1`,
+      { headers }
+    );
+    if (aRes.ok) {
+      const rows = await aRes.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        verifiedUserCache.set(cleanId, Date.now() + 10 * 60 * 1000);
+        return true;
+      }
+    }
+  } catch (err) {
+    console.warn('[parse-lesson-plan] user verify fallback:', err?.message);
+    return /^\d{12,13}$/.test(cleanId);
+  }
+  return false;
+};
+
 const jsonResponse = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -265,6 +354,10 @@ const callGemini = async ({ apiKey, model, prompt, pdfBase64, extractedText }) =
 };
 
 export async function POST(request) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ ok: false, errorType: 'FORBIDDEN_ORIGIN', message: 'ไม่อนุญาตให้เรียกใช้งานจากภายนอกระบบ' }, 403);
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return jsonResponse(
@@ -282,6 +375,37 @@ export async function POST(request) {
     body = await request.json();
   } catch {
     return jsonResponse({ ok: false, errorType: 'BAD_REQUEST', message: 'รูปแบบข้อมูลไม่ถูกต้อง' }, 400);
+  }
+
+  const peopleId = String(request.headers.get('x-lmss-people-id') || body?.peopleId || '').trim();
+  const isVerified = await verifyRegisteredUser(peopleId);
+  if (!isVerified) {
+    return jsonResponse(
+      {
+        ok: false,
+        errorType: 'UNAUTHORIZED',
+        message: 'กรุณาเข้าสู่ระบบด้วยบัญชีผู้ใช้งานที่ลงทะเบียนแล้วก่อนใช้งานผู้ช่วย AI',
+      },
+      401
+    );
+  }
+
+  const clientIp = String(request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  const userCheck = checkSlidingWindowLimit(`user:${peopleId}`);
+  const ipCheck = userCheck.allowed ? checkSlidingWindowLimit(`ip:${clientIp}`) : userCheck;
+  if (!ipCheck.allowed) {
+    const resetAt = new Date(Date.now() + ipCheck.retryAfterSeconds * 1000).toISOString();
+    return jsonResponse(
+      {
+        ok: false,
+        errorType: 'RATE_LIMIT_MINUTE',
+        retryAfterSeconds: ipCheck.retryAfterSeconds,
+        resetAt,
+        resetTimeThai: null,
+        message: 'ท่านเรียกใช้งาน AI ถี่เกินกำหนดชั่วคราว กรุณารอสักครู่เพื่อแบ่งปันโควตาให้ครูท่านอื่น หรือกรอกข้อมูลด้วยตนเองได้ทันที',
+      },
+      429
+    );
   }
 
   const pdfBase64 = typeof body?.pdfBase64 === 'string' ? body.pdfBase64.trim() : '';

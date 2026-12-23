@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import { useUserProfile } from '../hooks/useUserProfile';
@@ -353,7 +354,7 @@ const StatusPlan = () => {
     }
     const result = await Swal.fire({
       title: 'ยืนยันการลบแผนการสอน',
-      html: `คุณต้องการลบแผน <strong>"${row.subject_name_plan || row.subject_content || row.subject_name}"</strong> ใช่หรือไม่?<br/><span class="text-danger small">การลบข้อมูลไม่สามารถกู้คืนได้</span>`,
+      html: safeHtml`คุณต้องการลบแผน <strong>"${row.subject_name_plan || row.subject_content || row.subject_name}"</strong> ใช่หรือไม่?<br/><span class="text-danger small">การลบข้อมูลไม่สามารถกู้คืนได้</span>`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#dc2626',
@@ -417,7 +418,7 @@ const StatusPlan = () => {
 
     const { value: note, isConfirmed } = await Swal.fire({
       title: `ส่งคืนแผน #${row.planid} ให้ครูแก้ไข`,
-      html: `
+      html: safeHtml`
         <div class="text-left small mb-2">
           ครูผู้สอน: <strong>${row.teacher_name || row.people_id}</strong><br/>
           แผนการสอน: <strong>${row.subject_name_plan || row.subject_name || '-'}</strong>

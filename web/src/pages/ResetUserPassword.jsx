@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import Swal from 'sweetalert2';
+import { safeHtml } from '../utils/safeHtml';
 import { supabase } from '../supabaseClient';
 import { encryptLegacyPassword } from '../utils/legacyCrypto';
 import { useSearchParams } from 'react-router-dom';
@@ -119,7 +120,7 @@ const ResetUserPassword = () => {
         const fullName = `${lookups.prefix[selected.prefix] || ''}${selected.name} ${selected.lastname}`;
         const confirm = await Swal.fire({
             title: 'ยืนยันการตั้งรหัสผ่านใหม่?',
-            html: `
+            html: safeHtml`
                 <div class="text-left py-2" style="font-size: 14px;">
                     <div>ผู้ใช้งาน: <b>${fullName}</b></div>
                     <div>เลข ปชช.: <code>${selected.people_id}</code></div>
@@ -150,7 +151,7 @@ const ResetUserPassword = () => {
 
             await Swal.fire({
                 title: 'รีเซ็ตรหัสผ่านสำเร็จ',
-                html: `
+                html: safeHtml`
                     <div>ได้เปลี่ยนรหัสผ่านของ <b>${fullName}</b> เรียบร้อยแล้ว</div>
                     <div class="alert alert-info mt-3 p-2 font-mono">รหัสผ่านใหม่: <b>${newPwd}</b></div>
                 `,
