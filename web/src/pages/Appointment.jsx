@@ -308,7 +308,6 @@ const Appointment = ({ readOnly = false }) => {
     if (!profileLoading) loadData();
 
     return () => { mounted = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [planid, profileLoading, profile?.school]);
 
   // ── Select2 สำหรับ dropdown กรรมการ ──

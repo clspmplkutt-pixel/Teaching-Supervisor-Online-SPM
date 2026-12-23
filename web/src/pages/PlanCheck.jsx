@@ -193,7 +193,6 @@ const PlanCheck = () => {
     if (!profileLoading) loadData();
 
     return () => { mounted = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId, profile?.school, user?.user_metadata?.school, isDirector, profileLoading]);
 
   // Director categorized plans

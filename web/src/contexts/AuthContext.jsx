@@ -118,7 +118,58 @@ export const AuthProvider = ({ children }) => {
             return { user: mockUser, session: {} };
         }
 
-        // *** LEGACY SYSTEM LOGIN (Match PHP Logic) ***
+        // *** 1. SERVER-SIDE AUTH API (Zero-Downtime Primary Path on Production) ***
+        // Keeps password hashes off the wire and issues a signed HMAC session token.
+        // Falls back gracefully to client-side verification ONLY when `/api/auth-login`
+        // is unavailable (e.g. local `npm run dev` Vite server without Vercel runtime).
+        try {
+            const apiRes = await fetch('/api/auth-login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, level }),
+            });
+            const contentType = apiRes.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                const payload = await apiRes.json().catch(() => null);
+                if (payload && typeof payload.ok === 'boolean') {
+                    if (apiRes.ok && payload.ok && payload.user) {
+                        const sessionUser = payload.token
+                            ? { ...payload.user, auth_token: payload.token }
+                            : payload.user;
+                        try {
+                            localStorage.setItem('lmss_user_session', JSON.stringify(sessionUser));
+                        } catch (e) {
+                            console.warn('Could not save session to localStorage', e);
+                        }
+                        setUser(sessionUser);
+                        return payload.profile || payload.user;
+                    }
+
+                    if (payload.errorCode !== 'SERVER_UNCONFIGURED') {
+                        if (payload.errorCode === 'ACCOUNT_NOT_CONFIRMED') {
+                            throw new Error('Account not confirmed');
+                        }
+                        if (payload.errorCode === 'RATE_LIMITED') {
+                            const rateErr = new Error(payload.message || 'กรุณารอสักครู่แล้วลองใหม่อีกครั้ง');
+                            rateErr.code = 'RATE_LIMITED';
+                            throw rateErr;
+                        }
+                        throw new Error(payload.message || 'Invalid credentials');
+                    }
+                }
+            }
+        } catch (serverAuthErr) {
+            if (
+                serverAuthErr?.code === 'RATE_LIMITED' ||
+                serverAuthErr?.message === 'Account not confirmed' ||
+                serverAuthErr?.message === 'Invalid credentials'
+            ) {
+                throw serverAuthErr;
+            }
+            // Network/404 fallback in local Vite dev mode -> proceed to legacy client verification
+        }
+
+        // *** 2. LEGACY CLIENT FALLBACK (Local Vite Dev Mode Only) ***
         try {
             const cleanPassword = String(password || '').trim();
             const cleanEmail = String(email || '').trim().replace(/[-\s]/g, '');

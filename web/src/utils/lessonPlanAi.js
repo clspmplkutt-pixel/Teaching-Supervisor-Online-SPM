@@ -214,18 +214,32 @@ export const formatThaiCountdown = (totalSeconds) => {
   return `${s} วินาที`;
 };
 
+const readStoredAuthToken = () => {
+  try {
+    if (typeof localStorage === 'undefined') return '';
+    const raw = localStorage.getItem('lmss_user_session');
+    if (!raw) return '';
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.auth_token === 'string' ? parsed.auth_token.trim() : '';
+  } catch {
+    return '';
+  }
+};
+
 /**
  * End-to-end call: prepare PDF -> POST /api/parse-lesson-plan -> sanitize.
  */
 export const parseLessonPlanPdfWithAi = async (file, options, peopleId = '') => {
   const prepared = await preparePdfForAi(file);
   const cleanPid = String(peopleId || '').trim();
+  const authToken = readStoredAuthToken();
 
   const response = await fetch('/api/parse-lesson-plan', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       ...(cleanPid ? { 'X-LMSS-People-Id': cleanPid } : {}),
+      ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
     },
     body: JSON.stringify({
       peopleId: cleanPid,

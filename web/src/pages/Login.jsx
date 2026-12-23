@@ -294,6 +294,8 @@ const Login = () => {
         setError('ระดับการใช้งานที่เลือกไม่ตรงกับบัญชีของคุณ ลองเลือกระดับอื่น หรือเว้นว่างไว้เพื่อให้ระบบตรวจอัตโนมัติ');
       } else if (err.message === 'Account not confirmed') {
         setError('บัญชีของคุณยังไม่ได้รับการอนุมัติจากผู้ดูแลระบบสถานศึกษา กรุณารอการยืนยัน');
+      } else if (err.code === 'RATE_LIMITED') {
+        setError(err.message);
       } else if (err.message === 'Invalid credentials') {
         setError('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่ หรือกดปุ่ม "ลืมรหัสผ่าน?" เพื่อรีเซ็ตรหัสผ่านด้วยตนเอง');
       } else {

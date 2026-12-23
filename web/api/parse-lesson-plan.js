@@ -12,6 +12,12 @@
  *   GEMINI_MODELS   — Comma-separated fallback list (default: "gemini-3.5-flash-lite,gemini-3.5-flash")
  */
 
+import {
+  extractBearerToken,
+  verifySessionToken,
+  isAllowedRequestOrigin,
+} from './_lib/authToken.js';
+
 const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
 const MAX_TEXT_CHARS = 45000;
 const MAX_PDF_BASE64_CHARS = 4_600_000; // ~3.4 MB binary
@@ -34,30 +40,6 @@ const checkSlidingWindowLimit = (key, now = Date.now()) => {
   recent.push(now);
   requestLogByKey.set(key, recent);
   return { allowed: true, retryAfterSeconds: 0 };
-};
-
-const isAllowedOrigin = (request) => {
-  const origin = request.headers.get('origin') || '';
-  const referer = request.headers.get('referer') || '';
-  const host = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').toLowerCase();
-  if (!origin && !referer) return true; // non-browser test or same-origin stripped referer
-
-  const checkUrl = (raw) => {
-    try {
-      const u = new URL(raw);
-      const h = u.host.toLowerCase();
-      if (host && h === host) return true;
-      if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return true;
-      if (u.hostname.endsWith('.vercel.app')) return true;
-      return false;
-    } catch {
-      return false;
-    }
-  };
-
-  if (origin && !checkUrl(origin)) return false;
-  if (!origin && referer && !checkUrl(referer)) return false;
-  return true;
 };
 
 const verifyRegisteredUser = async (peopleId) => {
@@ -354,7 +336,7 @@ const callGemini = async ({ apiKey, model, prompt, pdfBase64, extractedText }) =
 };
 
 export async function POST(request) {
-  if (!isAllowedOrigin(request)) {
+  if (!isAllowedRequestOrigin(request)) {
     return jsonResponse({ ok: false, errorType: 'FORBIDDEN_ORIGIN', message: 'ไม่อนุญาตให้เรียกใช้งานจากภายนอกระบบ' }, 403);
   }
 
@@ -377,8 +359,13 @@ export async function POST(request) {
     return jsonResponse({ ok: false, errorType: 'BAD_REQUEST', message: 'รูปแบบข้อมูลไม่ถูกต้อง' }, 400);
   }
 
-  const peopleId = String(request.headers.get('x-lmss-people-id') || body?.peopleId || '').trim();
-  const isVerified = await verifyRegisteredUser(peopleId);
+  // Prefer cryptographically signed HMAC session token; gracefully support existing pre-upgrade sessions
+  const bearerToken = extractBearerToken(request);
+  const verifiedClaims = bearerToken ? verifySessionToken(bearerToken) : null;
+  const peopleId = verifiedClaims?.sub
+    ? String(verifiedClaims.sub).trim()
+    : String(request.headers.get('x-lmss-people-id') || body?.peopleId || '').trim();
+  const isVerified = verifiedClaims?.sub ? true : await verifyRegisteredUser(peopleId);
   if (!isVerified) {
     return jsonResponse(
       {
